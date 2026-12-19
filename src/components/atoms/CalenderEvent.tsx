@@ -1,5 +1,5 @@
 import * as React from 'react';
-import {EventContentArg} from '@fullcalendar/core';
+import type {EventDisplayInfo} from '@fullcalendar/react';
 import styled from 'styled-components';
 
 const EventWrapper = styled.div`
@@ -13,11 +13,11 @@ const EventWrapper = styled.div`
 /**
  * Full calender event input element.
  *
- * @param {EventContentArg} eventContent
+ * @param {EventDisplayInfo} eventContent
  * @returns {React.JSX.Element}
  */
-const RenderEventContent = (eventContent: EventContentArg): React.JSX.Element => (
-   <EventWrapper style={{background: `${eventContent.event.backgroundColor}`}}>
+const RenderEventContent = (eventContent: EventDisplayInfo): React.JSX.Element => (
+   <EventWrapper style={{background: eventContent.color}}>
       <p>{eventContent.event.title}</p>
       <p>{eventContent.event.extendedProps.bookedTime}</p>
       <p>{eventContent.event.extendedProps.bookedSize}</p>

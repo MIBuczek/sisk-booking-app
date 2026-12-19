@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Vite 8 + React 18 + TypeScript 5 booking calendar for SISK.
+Vite 8 + React 19 + TypeScript 6 booking calendar for SISK.
 
 ## Commands
 
@@ -31,7 +31,10 @@ Commits run `lint-staged` from a husky 9 pre-commit hook (`.husky/pre-commit`): 
 - `moduleResolution` is `bundler`, which is what Vite's own resolution does and what `import.meta` needs. `vite.config.mts` sits outside the TS project, so it is ignored by both `tsc` and eslint.
 - TypeScript 7 (the native compiler) is the next hop; 6.0.3 still ships the JS implementation.
 - Vite does not run autoprefixer and the `browserslist` field was dropped with CRA. Add postcss + autoprefixer if older browsers need prefixed CSS.
-- `@fullcalendar/*` is pinned to 6.1.x; v7 is a rewrite (headless, plugins merged, Temporal instead of Date) and needs a separate migration.
+- `@fullcalendar/react` is v7: a headless rewrite where plugins are merged into subpath exports. Import the React package plus the plugins you use (`@fullcalendar/react/list`, `/daygrid`, `/timegrid`, `/interaction`), the theme as a plugin (`@fullcalendar/react/themes/classic`) and its stylesheets (`/skeleton.css`, `/themes/classic/theme.css`, `/themes/classic/palette.css`). Locales are objects (`@fullcalendar/react/locales/pl`) passed to the `locale` prop, not names.
+- v7 events take Temporal values; `temporal-polyfill` supplies `Temporal` and `src/utils/functions/calender-functions.ts` only builds `YYYY-MM-DDTHH:mm:ss` strings. Set `timeZone="local"` and `Temporal` parses those strings as wall-clock time. Do not switch to `Date` objects or UTC strings, they shift every booking by the UTC offset.
+- v7 theme knobs replace the v6 class overrides. There is no `.fc` root class; pass `className` and colour the parts through the `--fc-classic-*` custom properties in the `CalenderWrapper` styled component. Buttons, events and day lanes are styled via `buttonClass`, `eventClass`, `rowEventClass`, `columnEventClass`, `listItemEventClass` and `dayLaneClass`. `headerToolbar` takes `start`/`center`/`end`, and the event background is `color` (not `backgroundColor`).
+- v7 types come from `@fullcalendar/react` (`EventClickInfo`, `EventDisplayInfo`, `ButtonInfo`); the click handler reads the public `arg.event.id`, not `_def.publicId`. Toolbar titles and day headers are formatted by the Intl API, so week titles need an explicit `views.timeGridWeek.titleFormat` to show a date range.
 - Remaining `npm audit` findings are transitive (`websocket-driver` and `yaml` via firebase, `@babel/runtime`); tracked in #90.
 
 ## Store conventions

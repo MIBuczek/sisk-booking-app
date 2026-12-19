@@ -156,9 +156,9 @@ const NaviAnchor = styled(Anchor)`
 /**
  * Top navigation component.
  *
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const TopNav = (): JSX.Element => {
+const TopNav = (): React.JSX.Element => {
    const [isTop, setIsTop] = React.useState<boolean>(true);
 
    const dispatch = useDispatch();

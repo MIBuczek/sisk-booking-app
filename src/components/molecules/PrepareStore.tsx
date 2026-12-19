@@ -16,7 +16,7 @@ export interface IProps {
  * @param {IProps} props
  * @returns
  */
-const PrepareStore: React.FC<IProps> = ({children}): JSX.Element | null => {
+const PrepareStore: React.FC<IProps> = ({children}): React.JSX.Element | null => {
    const [storeReady, setStoreReady] = React.useState<boolean>(true);
 
    const dispatch = useDispatch();

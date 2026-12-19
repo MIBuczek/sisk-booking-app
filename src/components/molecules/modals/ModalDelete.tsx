@@ -21,13 +21,13 @@ interface IProps {
  * Modal delete record confirmation content on database.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const ModalDelete: React.FunctionComponent<IProps> = ({
    message,
    callback,
    cancelCallback
-}): JSX.Element => (
+}): React.JSX.Element => (
    <DeleteWrapper>
       <ConfirmAction message={message} callback={callback} cancelCallback={cancelCallback} />
    </DeleteWrapper>

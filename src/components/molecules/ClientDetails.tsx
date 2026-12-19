@@ -29,12 +29,12 @@ interface IProps {
  * Display assigned client information to selected booking.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const ClientDetails: React.FunctionComponent<IProps> = ({
    currentBooking,
    editedSubItemIndex
-}): JSX.Element => (
+}): React.JSX.Element => (
    <ClientStatusDetails>
       <DetailsSpan>
          <strong>Klient: </strong>

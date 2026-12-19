@@ -39,13 +39,13 @@ interface IProps {
  * Modal to change selected booking date in booking list.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const ModalSingleBookingTime: React.FunctionComponent<IProps> = ({
    bookingsList,
    editedItemIndex,
    editedSubItemIndex
-}): JSX.Element => {
+}): React.JSX.Element => {
    const [currentBooking, setCurrentBooking] = React.useState<IBooking | undefined>(undefined);
 
    const dispatch = useDispatch();

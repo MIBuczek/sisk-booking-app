@@ -81,7 +81,7 @@ interface IProp {
  * It's handle multiple booking time selection.
  *
  * @param {IProp} prop
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const BookingTimeStatusForm: React.FunctionComponent<IProp> = ({
    confirmationClass = '',
@@ -89,7 +89,7 @@ const BookingTimeStatusForm: React.FunctionComponent<IProp> = ({
    bookingTimeIndex,
    hasRights,
    submitHandler
-}): JSX.Element => {
+}): React.JSX.Element => {
    const [displayConfirmation, setDisplayConfirmation] = React.useState(false);
    const [bookingData, setBookingData] = React.useState<IBooking | undefined>(undefined);
 

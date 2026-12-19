@@ -197,9 +197,12 @@ interface IProps {
  * Contains full calendar to display events and dispatch click actions.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const BookingCalender: React.FunctionComponent<IProps> = ({mainState, hasRights}): JSX.Element => {
+const BookingCalender: React.FunctionComponent<IProps> = ({
+   mainState,
+   hasRights
+}): React.JSX.Element => {
    const [events, setEvents] = React.useState<EventInput[]>([]);
    const [loading, setLoading] = React.useState(true);
 

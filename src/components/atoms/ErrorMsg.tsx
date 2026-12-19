@@ -28,9 +28,9 @@ interface IProps {
  * Error Message Component.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const ErrorMsg: React.FC<IProps> = ({innerText = ''}): JSX.Element => (
+const ErrorMsg: React.FC<IProps> = ({innerText = ''}): React.JSX.Element => (
    <ErrorTextContent>
       {innerText} <BsExclamationCircle />
    </ErrorTextContent>

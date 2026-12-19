@@ -92,14 +92,14 @@ interface IProps {
  * Dispatch action after user selection.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const ConfirmAction: React.FunctionComponent<IProps> = ({
    message,
    callback,
    cancelCallback,
    additionalClass = ''
-}): JSX.Element => (
+}): React.JSX.Element => (
    <ConfirmationWrapper className={`${additionalClass}`}>
       <ConfirmationContent>
          <ConfirmationParagraph>

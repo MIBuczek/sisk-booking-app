@@ -134,13 +134,13 @@ interface IProps {
  * React functional component to handle edition extra option added to reservation.
  *
  * @param {IProps} props
- * @return {JSX.Element}
+ * @return {React.JSX.Element}
  */
 const BookingExtraOptions: React.FunctionComponent<IProps> = ({
    extraOptions,
    setExtraOptions,
    disabled
-}): JSX.Element => {
+}): React.JSX.Element => {
    const [editedIndex, setEditedIndex] = React.useState<number | undefined>(undefined);
    const {handleSubmit, control, watch, reset} = useForm<IExtraOptionForm>();
    const {lights: lightValue, toilets: toiletsValue} = watch();

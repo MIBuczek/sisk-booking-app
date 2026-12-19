@@ -130,7 +130,7 @@ interface IProps {
  * Contains information about added buildings and assigned employee.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const Building: React.FunctionComponent<IProps> = ({mainState}) => {
    const [currentCity, setCurrentCity] = React.useState<IBuilding | undefined>(undefined);

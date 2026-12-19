@@ -4,8 +4,8 @@ import FormMessage from 'components/molecules/forms/message/FormMessage';
 /**
  * Modal to display form message.
  *
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const ModalMessage = (): JSX.Element => <FormMessage />;
+const ModalMessage = (): React.JSX.Element => <FormMessage />;
 
 export default ModalMessage;

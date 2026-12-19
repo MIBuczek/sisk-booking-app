@@ -74,9 +74,9 @@ const OpenClientModalButton = styled(Button)`
  * Client tab component.
  * Contains information and logic about app clients
  *
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const Clients = (): JSX.Element => {
+const Clients = (): React.JSX.Element => {
    const [clientList, setClientList] = React.useState<IClient[]>([]);
    const [isEditing, setIsEditing] = React.useState(false);
    const [editedItemIndex, setEditedItemIndex] = React.useState<number | undefined>(undefined);

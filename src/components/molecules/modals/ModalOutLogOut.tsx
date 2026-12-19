@@ -28,9 +28,9 @@ const LogOutMessage = styled(Paragraph)`
 /**
  * Modal to display user information about auto logout if no action register.
  *
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const ModalOutLogOut = (): JSX.Element => {
+const ModalOutLogOut = (): React.JSX.Element => {
    const [countDown, setCountDown] = React.useState(20);
 
    const dispatch = useDispatch();

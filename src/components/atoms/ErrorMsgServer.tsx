@@ -27,9 +27,9 @@ interface IProps {
  * Error Message If Server Failed.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const ErrorMsgServer: React.FC<IProps> = ({innerText}): JSX.Element => (
+const ErrorMsgServer: React.FC<IProps> = ({innerText}): React.JSX.Element => (
    <ErrorServerTextContent>
       {innerText}
       <BsExclamationCircle />

@@ -80,14 +80,14 @@ interface IProps {
  * Add / Edit client data.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const ClientForm: React.FunctionComponent<IProps> = ({
    isEditing,
    editedItemIndex,
    initialEditingState,
    clientList
-}): JSX.Element => {
+}): React.JSX.Element => {
    const [clientData, setClientData] = React.useState<IClient | undefined>(undefined);
    const [clientId, setClientId] = React.useState<string | undefined>(undefined);
    const [displayConfirmation, setDisplayConfirmation] = React.useState(false);

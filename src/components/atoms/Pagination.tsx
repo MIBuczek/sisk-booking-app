@@ -45,14 +45,14 @@ interface IProps {
  * Table Pagination Component.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const Pagination: React.FunctionComponent<IProps> = ({
    currentPage,
    postPerPage,
    totalPost,
    nextPage
-}): JSX.Element => (
+}): React.JSX.Element => (
    <PaginationWrapper>
       {paginationItems(totalPost, postPerPage).map((number) => (
          <PaginationBtn

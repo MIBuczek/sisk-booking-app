@@ -144,7 +144,7 @@ interface IProps {
  * Multiple Records Component
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const MultipleRecords: React.FunctionComponent<IProps> = ({
    headers,
@@ -160,7 +160,7 @@ const MultipleRecords: React.FunctionComponent<IProps> = ({
    emptyText,
    editHandler,
    deleteHandler
-}): JSX.Element => {
+}): React.JSX.Element => {
    const [currentPage, setCurrentPage] = React.useState<number>(1);
    const [postPerPage, setPostPerPage] = React.useState<number>(20);
 

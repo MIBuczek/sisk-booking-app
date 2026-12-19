@@ -14,9 +14,9 @@ const EventWrapper = styled.div`
  * Full calender event input element.
  *
  * @param {EventContentArg} eventContent
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const RenderEventContent = (eventContent: EventContentArg): JSX.Element => (
+const RenderEventContent = (eventContent: EventContentArg): React.JSX.Element => (
    <EventWrapper style={{background: `${eventContent.event.backgroundColor}`}}>
       <p>{eventContent.event.title}</p>
       <p>{eventContent.event.extendedProps.bookedTime}</p>

@@ -45,7 +45,7 @@ interface IProps {
  * Search Input Component.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const SearchInputField: React.FunctionComponent<IProps> = ({
    type,
@@ -53,7 +53,7 @@ const SearchInputField: React.FunctionComponent<IProps> = ({
    searchContent,
    searchProperty,
    searchContentHandler
-}): JSX.Element => {
+}): React.JSX.Element => {
    const [searchPhase, setSearchPhase] = React.useState('');
 
    /**

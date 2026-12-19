@@ -247,7 +247,7 @@ interface IProps {
  * It's handle general booking information with booking time list.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const BookingForm: React.FunctionComponent<IProps> = ({
    bookingsList,
@@ -258,7 +258,7 @@ const BookingForm: React.FunctionComponent<IProps> = ({
    isEditing,
    editedItemIndex,
    initialEditingState
-}): JSX.Element => {
+}): React.JSX.Element => {
    const [bookingData, setBookingData] = React.useState<IBooking | undefined>(undefined);
    const [extraOptions, setExtraOptions] = React.useState<ISelectedExtraOptions[]>([]);
    const [bookingTime, setBookingTime] = React.useState<ISingleBookingDate[]>([]);

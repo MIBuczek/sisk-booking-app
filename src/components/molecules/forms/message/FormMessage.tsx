@@ -102,9 +102,9 @@ const ErrorServer = styled.span`
  * Form message component.
  * It's handle user messages for app administrators.
  *
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const FormMessage = (): JSX.Element => {
+const FormMessage = (): React.JSX.Element => {
    const [message, setMessage] = React.useState<IMessageForm | undefined>();
    const [police, setPolice] = React.useState<boolean>(false);
    const [displayConfirmation, setDisplayConfirmation] = React.useState(false);

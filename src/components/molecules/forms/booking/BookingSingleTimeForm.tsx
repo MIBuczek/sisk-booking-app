@@ -71,14 +71,14 @@ interface IProps {
  * Booking single time form component.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const BookingSingleTimeForm: React.FunctionComponent<IProps> = ({
    currentBooking,
    bookingTimeIndex,
    hasRights,
    submitHandler
-}): JSX.Element => {
+}): React.JSX.Element => {
    const [displayConfirmation, setDisplayConfirmation] = React.useState(false);
    const [bookingData, setBookingData] = React.useState<IBooking | undefined>(undefined);
    const [errorMsg, setErrorMsg] = React.useState<string | undefined>(undefined);

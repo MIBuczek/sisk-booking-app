@@ -10,9 +10,9 @@ interface IProps {
  * Booking modal component - display booking form.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const ModalBooking: React.FunctionComponent<IProps> = ({mainState}): JSX.Element => (
+const ModalBooking: React.FunctionComponent<IProps> = ({mainState}): React.JSX.Element => (
    <BookingForm
       mainState={mainState}
       bookingsList={[]}

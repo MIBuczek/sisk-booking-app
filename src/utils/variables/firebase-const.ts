@@ -1,8 +1,4 @@
-/* eslint-disable import/no-duplicates */
-import firebase from 'firebase/compat/app';
-import 'firebase/compat/auth';
-import 'firebase/compat/firestore';
-
+import {initializeApp} from 'firebase/app';
 import {getAuth} from 'firebase/auth';
 import {getFirestore} from 'firebase/firestore';
 
@@ -28,7 +24,7 @@ if (process.env.NODE_ENV === 'production') {
    };
 }
 
-const firebaseApp = firebase.initializeApp(SKD);
+const firebaseApp = initializeApp(SKD);
 
 const auth = getAuth(firebaseApp);
 const db = getFirestore(firebaseApp);

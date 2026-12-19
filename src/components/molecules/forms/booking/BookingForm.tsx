@@ -41,7 +41,7 @@ import Checkbox from 'components/atoms/Checkbox';
 import TextInputField from 'components/atoms/TextInputField';
 import Anchor from 'components/atoms/Anchor';
 import Button from 'components/atoms/Button';
-import pl from 'date-fns/locale/pl';
+import {pl} from 'date-fns/locale';
 import {cloneDeep} from 'lodash';
 import {BsFillExclamationCircleFill, BsQuestionCircleFill} from 'react-icons/bs';
 import Paragraph from 'components/atoms/Paragraph';

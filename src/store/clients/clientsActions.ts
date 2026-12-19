@@ -1,5 +1,4 @@
-import {Dispatch} from 'redux';
-import {IClient, IClientsActions, IModalAction, IReduxState} from 'models';
+import {IClient, IClientsActions, AppThunk} from 'models';
 import {CLIENTS_STATE, db, MODAL_TYPES, parseFirebaseClientData, SAVING_STAGE} from 'utils';
 import {openModal} from 'store';
 import {addDoc, collection, deleteDoc, doc, getDocs, updateDoc} from 'firebase/firestore';
@@ -58,8 +57,8 @@ const fetchingClientsError = (errorMessage: string): IClientsActions => ({
  * Client store action to get all clients records from firebase clients collections.
  */
 export const getClientsData =
-   () =>
-   async (dispatch: Dispatch<IClientsActions>): Promise<void> => {
+   (): AppThunk<Promise<void>> =>
+   async (dispatch): Promise<void> => {
       dispatch(fetchingClients());
       try {
          const clientsCollection = await collection(db, CLIENT_COLLECTION_KEY);
@@ -78,11 +77,8 @@ export const getClientsData =
  * Client store action to add client records to firebase clients collections.
  */
 export const addClient =
-   (clientData: IClient) =>
-   async (
-      dispatch: Dispatch<IClientsActions | IModalAction>,
-      getStore: () => IReduxState
-   ): Promise<void> => {
+   (clientData: IClient): AppThunk<Promise<void>> =>
+   async (dispatch, getStore): Promise<void> => {
       try {
          const addedDocument = await addDoc(collection(db, CLIENT_COLLECTION_KEY), clientData);
          const {clients} = getStore().clientStore;
@@ -105,11 +101,8 @@ export const addClient =
  * Client store action to update client records to firebase clients collections.
  */
 export const updateClient =
-   (clientData: IClient) =>
-   async (
-      dispatch: Dispatch<IClientsActions | IModalAction>,
-      getStore: () => IReduxState
-   ): Promise<void> => {
+   (clientData: IClient): AppThunk<Promise<void>> =>
+   async (dispatch, getStore): Promise<void> => {
       try {
          if (!clientData.id) return;
          await updateDoc(doc(db, CLIENT_COLLECTION_KEY, clientData.id), clientData);
@@ -130,11 +123,8 @@ export const updateClient =
  * Client store action to delete client records to firebase clients collections.
  */
 export const deleteClient =
-   (id: string) =>
-   async (
-      dispatch: Dispatch<IClientsActions | IModalAction>,
-      getStore: () => IReduxState
-   ): Promise<void> => {
+   (id: string): AppThunk<Promise<void>> =>
+   async (dispatch, getStore): Promise<void> => {
       try {
          await deleteDoc(doc(db, CLIENT_COLLECTION_KEY, id));
          const {clients} = getStore().clientStore;

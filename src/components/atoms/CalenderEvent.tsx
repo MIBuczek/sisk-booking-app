@@ -1,5 +1,5 @@
 import * as React from 'react';
-import {EventContentArg} from '@fullcalendar/common';
+import {EventContentArg} from '@fullcalendar/core';
 import styled from 'styled-components';
 
 const EventWrapper = styled.div`

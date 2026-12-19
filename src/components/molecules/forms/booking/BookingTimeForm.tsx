@@ -2,9 +2,7 @@
 import * as React from 'react';
 import styled from 'styled-components';
 import {Controller, SubmitHandler, useForm} from 'react-hook-form';
-import addMonths from 'date-fns/addMonths';
-import setHours from 'date-fns/setHours';
-import setMinutes from 'date-fns/setMinutes';
+import {addMonths, setHours, setMinutes} from 'date-fns';
 import {BsFillFileTextFill, BsRepeat, BsTrashFill, BsXLg} from 'react-icons/bs';
 import {cloneDeep, isEmpty} from 'lodash';
 import {fadeIn} from 'style/animation';
@@ -371,7 +369,7 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                            shouldCloseOnSelect
                            placeholderText="Wybierz"
                            locale="pl"
-                           minDate={!isAdmin ? new Date() : null}
+                           minDate={!isAdmin ? new Date() : undefined}
                            maxDate={addMonths(generateMaxRangDate(isAdmin), 8)}
                            dateFormat="dd-MM-yyyy"
                            invalid={!!errors.startDay}
@@ -404,7 +402,7 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                               shouldCloseOnSelect
                               placeholderText="Wybierz"
                               locale="pl"
-                              minDate={!isAdmin ? new Date() : null}
+                              minDate={!isAdmin ? new Date() : undefined}
                               maxDate={addMonths(generateMaxRangDate(isAdmin), 8)}
                               dateFormat="dd-MM-yyyy"
                               invalid={!!errors.endDay}

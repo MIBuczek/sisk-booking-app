@@ -6,9 +6,9 @@ interface IModal {
    type?: MODAL_TYPES;
 }
 
-interface IModalAction {
+type IModalAction = {
    type: MODAL_STATE;
    payload: IModal;
-}
+};
 
 export type {IModal, IModalAction};

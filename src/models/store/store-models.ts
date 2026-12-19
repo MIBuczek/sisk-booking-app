@@ -1,3 +1,5 @@
+import {UnknownAction} from 'redux';
+import {ThunkAction} from 'redux-thunk';
 import {
    IModal,
    IAuthPayload,
@@ -22,4 +24,11 @@ interface IReduxState {
    modal: IModal;
 }
 
-export type {IReduxState, IPayload};
+type AppThunk<ReturnType = void> = ThunkAction<
+   ReturnType,
+   IReduxState,
+   unknown,
+   UnknownAction
+>;
+
+export type {IReduxState, IPayload, AppThunk};

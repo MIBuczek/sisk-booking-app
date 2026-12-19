@@ -15,9 +15,9 @@ interface IUserPayload extends IPayload {
    user?: IUser;
 }
 
-interface IUserAction {
+type IUserAction = {
    type: string;
    payload: IUserPayload;
-}
+};
 
 export type {IUser, IUserPayload, IUserAction};

@@ -1,5 +1,4 @@
-import {Dispatch} from 'react';
-import {IAuth, IAuthAction} from 'models';
+import {IAuth, IAuthAction, AppThunk} from 'models';
 import {auth, LOGIN_STATE, SAVING_STAGE} from 'utils';
 import {signInWithEmailAndPassword, signOut} from 'firebase/auth';
 
@@ -57,8 +56,8 @@ export const fetchingAuthError = (errorMessage: string): IAuthAction => ({
  * @param  password
  */
 export const logInUser =
-   (email: string, password: string) =>
-   async (dispatch: Dispatch<IAuthAction>): Promise<void> => {
+   (email: string, password: string): AppThunk<Promise<void>> =>
+   async (dispatch): Promise<void> => {
       dispatch(fetchingAuth());
       try {
          const resp = (await signInWithEmailAndPassword(auth, email, password)).user?.uid;
@@ -81,8 +80,8 @@ export const logInUser =
 
 /* Dispatch store logout user action. */
 export const logOutUser =
-   () =>
-   async (dispatch: Dispatch<IAuthAction>): Promise<void> => {
+   (): AppThunk<Promise<void>> =>
+   async (dispatch): Promise<void> => {
       dispatch(fetchingAuth());
       try {
          await signOut(auth);

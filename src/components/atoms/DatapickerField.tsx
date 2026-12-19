@@ -1,7 +1,8 @@
 /* eslint-disable no-nested-ternary */
+import * as React from 'react';
 import 'react-datepicker/dist/react-datepicker.css';
 import styled from 'styled-components';
-import ReactDatePicker from 'react-datepicker';
+import ReactDatePicker, {DatePickerProps} from 'react-datepicker';
 
 type DataPickerType = {
    invalid?: boolean;
@@ -11,7 +12,11 @@ type DataPickerType = {
 /**
  * React Data Picker Element
  */
-export const DataPickerField = styled(ReactDatePicker)<DataPickerType>`
+const BaseDatePicker = ReactDatePicker as unknown as React.ComponentType<
+   DatePickerProps & DataPickerType
+>;
+
+export const DataPickerField = styled(BaseDatePicker)`
    width: 190px;
    height: 35px;
    border-radius: 10px;

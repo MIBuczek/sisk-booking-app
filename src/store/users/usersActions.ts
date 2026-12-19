@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import {Dispatch} from 'redux';
-import {IReduxState, IUser, IUserAction} from 'models';
+import {IUser, IUserAction, AppThunk} from 'models';
 import {db, SAVING_STAGE, USER_STATE} from 'utils';
 import {doc, getDoc} from 'firebase/firestore';
 
@@ -57,8 +56,8 @@ const fetchingUserError = (errorMessage: string): IUserAction => ({
  * User store action to get already logged user.
  */
 const getUserData =
-   () =>
-   async (dispatch: Dispatch<IUserAction>, getState: () => IReduxState): Promise<void> => {
+   (): AppThunk<Promise<void>> =>
+   async (dispatch, getState): Promise<void> => {
       dispatch(fetchingUserStart());
       try {
          const {auth} = getState().authStore;

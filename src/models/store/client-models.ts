@@ -19,9 +19,9 @@ interface IClientsPayload extends IPayload {
    clients: IClient[];
 }
 
-interface IClientsActions {
+type IClientsActions = {
    type: string;
    payload: IClientsPayload;
-}
+};
 
 export type {IClient, IClientsPayload, IClientsActions};

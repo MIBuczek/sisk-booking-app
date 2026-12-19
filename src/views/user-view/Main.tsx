@@ -31,7 +31,7 @@ const MainWrapper = styled.section`
    }
 `;
 
-export interface IProps {}
+export type IProps = Record<string, never>;
 
 /**
  * User panel component
@@ -61,15 +61,15 @@ const Main: React.FC<IProps> = (): JSX.Element => {
       }
    };
 
-   if (auth) {
-      return <Navigate to="/admin" />;
-   }
-
    React.useEffect(() => {
-      if (isEmpty(bookings) && bookingSavingStatus === SAVING_STAGE.INITIAL) {
+      if (!auth && isEmpty(bookings) && bookingSavingStatus === SAVING_STAGE.INITIAL) {
          dispatch(getBookingDataForUser());
       }
    }, []);
+
+   if (auth) {
+      return <Navigate to="/admin" />;
+   }
 
    return (
       <MainWrapper>

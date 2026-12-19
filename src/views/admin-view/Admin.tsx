@@ -49,7 +49,7 @@ const Admin = (): JSX.Element => {
 
    // TODO - Client change requirement - level it for later purpose.
    /* Register last user click action */
-   // const lastMouseClick = userMouseClick();
+   // const lastMouseClick = useUserMouseClick();
    const dispatch = useDispatch();
 
    const {

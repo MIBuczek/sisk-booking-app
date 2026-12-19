@@ -1,4 +1,3 @@
-/* eslint-disable import/no-duplicates */
 import {DataPickerField} from 'components/atoms/DatapickerField';
 import Label from 'components/atoms/Label';
 import * as React from 'react';

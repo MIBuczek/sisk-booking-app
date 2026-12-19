@@ -87,14 +87,13 @@ Views available:
 │       └── user-view
 ├── .dockerignore
 ├── .env
-├── .eslintignore
-├── .eslintrc
 ├── .gitignore
 ├── .jshintrc
 ├── .prettierignore
 ├── .prettierrc
 ├── docker-compose.yml
 ├── Dockerfile
+├── eslint.config.mjs
 ├── package-lock.json
 ├── package.json
 ├── README.md
@@ -149,12 +148,13 @@ Every pull request and every push to `main` runs the same checks in GitHub Actio
 
 ```sh
 npm ci              # install exactly what package-lock.json pins
-npm run lint:check  # eslint without --fix
+npm run lint        # eslint 9 with the flat config in eslint.config.mjs
+npm run format:check
 npm run typecheck   # tsc --noEmit
 npm run build       # production build
 ```
 
-`npm run lint` and `npm run format` are the local variants that rewrite files.
+`npm run lint:fix` and `npm run format` are the local variants that rewrite files.
 
 <!-- LICENSE -->
 

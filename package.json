@@ -10,17 +10,11 @@
     "docker:up": "docker compose up",
     "format": "prettier --config .prettierrc --write .",
     "format:check": "prettier --config .prettierrc --check .",
-    "lint": "eslint --fix --ext .js,.jsx,.ts,.tsx src --color",
-    "lint:check": "eslint --ext .js,.jsx,.ts,.tsx src",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",
     "isready": "npm run format && npm run lint && npm run build && firebase deploy --only hosting",
     "prepare": "husky install"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
   },
   "browserslist": {
     "production": [
@@ -74,17 +68,10 @@
     "@types/react-csv": "^1.1.10",
     "@types/react-dom": "^18.3.7",
     "@types/react-redux": "^7.1.35",
-    "@typescript-eslint/eslint-plugin": "^5.62.0",
-    "@typescript-eslint/parser": "^5.62.0",
-    "eslint": "^8.57.1",
-    "eslint-config-airbnb": "^19.0.4",
-    "eslint-config-airbnb-typescript": "^17.0.0",
-    "eslint-config-prettier": "^8.5.0",
-    "eslint-plugin-import": "^2.25.4",
-    "eslint-plugin-jsx-a11y": "^6.5.1",
+    "eslint": "^9.39.5",
+    "eslint-config-airbnb-extended": "^3.3.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
-    "eslint-plugin-react": "^7.29.4",
-    "eslint-plugin-react-hooks": "^4.4.0",
     "husky": "^8.0.3",
     "prettier": "^3.10.3"
   }

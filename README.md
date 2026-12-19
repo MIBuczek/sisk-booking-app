@@ -140,6 +140,22 @@ _The following instruction allows you to launch the application locally, but for
    npm start
    ```
 
+<!-- CHECKS -->
+
+### Checks
+
+Every pull request and every push to `main` runs the same checks in GitHub Actions
+(`.github/workflows/ci.yml`, Node 24):
+
+```sh
+npm ci              # install exactly what package-lock.json pins
+npm run lint:check  # eslint without --fix
+npm run typecheck   # tsc --noEmit
+npm run build       # production build
+```
+
+`npm run lint` and `npm run format` are the local variants that rewrite files.
+
 <!-- LICENSE -->
 
 ## License

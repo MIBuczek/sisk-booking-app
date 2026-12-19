@@ -119,7 +119,8 @@ lerna-debug.log
 firebase.json
 
 # Github
-/.github
+/.github/*
+!/.github/workflows/
 
 # build
 /public

@@ -10,6 +10,8 @@
     "docker:up": "docker compose up",
     "format": "prettier --config .prettierrc --write .",
     "lint": "eslint --fix --ext .js,.jsx,.ts,.tsx src --color",
+    "lint:check": "eslint --ext .js,.jsx,.ts,.tsx src",
+    "typecheck": "tsc --noEmit",
     "isready": "npm run format && npm run lint && npm run build && firebase deploy --only hosting",
     "prepare": "husky install"
   },

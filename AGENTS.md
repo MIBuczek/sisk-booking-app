@@ -8,8 +8,15 @@ Create React App (react-scripts 5) + React 18 + TypeScript 5 booking calendar fo
 - `npm start` - dev server on port 3000 (`PORT=12000 HOST=0.0.0.0 npm start` when previewing in a sandbox)
 - `npm run build` - production build into `build/` (runs `tsc` + webpack)
 - `npm run lint` - eslint with `--fix`
+- `npm run lint:check` - eslint without `--fix` (used by CI)
+- `npm run typecheck` - `tsc --noEmit` (used by CI)
 - `npm run format` - prettier `--write .` (reformats the whole repo; avoid in unrelated changes)
 - `npm run deploy` - firebase deploy
+
+## CI
+
+`.github/workflows/ci.yml` runs `npm ci`, `lint:check`, `typecheck` and `build` on Node 24 for every PR and push to `main`.
+The build step sets `CI=false` because the `react-datepicker` webpack warning would otherwise fail the build; remove that once Vite replaces react-scripts.
 
 ## Dependency constraints
 

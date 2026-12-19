@@ -253,7 +253,8 @@ const Footer = (): JSX.Element => {
          </FooterWrapper>
          <AppInfo>
             <span>
-               Wersja aplikacji {`${process.env.REACT_APP_NAME} ${process.env.REACT_APP_VERSION}`}
+               Wersja aplikacji{' '}
+               {`${import.meta.env.VITE_APP_NAME} ${import.meta.env.VITE_APP_VERSION}`}
             </span>
          </AppInfo>
       </>

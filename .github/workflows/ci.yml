@@ -41,9 +41,4 @@ jobs:
            run: npm run typecheck
 
          - name: Build
-           # react-datepicker@9 dynamically requires the optional date-fns-tz, which makes
-           # webpack emit a "Critical dependency" warning, and CRA fails the build on any
-           # warning when CI=true. Drop this override once Vite replaces react-scripts (#84).
-           env:
-              CI: false
            run: npm run build

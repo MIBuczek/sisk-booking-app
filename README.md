@@ -67,7 +67,7 @@ Views available:
 
 ```
 ├── .husky
-├── build
+├── dist
 ├── public
 ├── src
 │   ├── assets
@@ -94,11 +94,13 @@ Views available:
 ├── docker-compose.yml
 ├── Dockerfile
 ├── eslint.config.mjs
+├── index.html
 ├── package-lock.json
 ├── package.json
 ├── README.md
-├── storage.rule
-└── tsconfig
+├── storage.rules
+├── tsconfig.json
+└── vite.config.mts
 
 
 ```
@@ -115,7 +117,7 @@ This is an example of how to list things you need to use the software and how to
 
 - node & npm
    ```sh
-   https://nodejs.org/en (version 16 and higher)
+   https://nodejs.org/en (version 22.12 or newer - Vite 8)
    ```
 
 <!-- INSTALLATION -->

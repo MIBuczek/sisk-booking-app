@@ -9,9 +9,9 @@ export default [
          'dist/**',
          'public/**',
          'eslint.config.mjs',
-         'src/react-app-env.d.ts',
+         'vite.config.mts',
+         'src/vite-env.d.ts',
          'src/serviceWorker.ts',
-         'src/setupTests.js',
          'src/reportWebVitals.js'
       ]
    },

@@ -124,7 +124,7 @@ firebase.json
 
 # build
 /public
-/build
+/dist
 
 /admin_login_info
 

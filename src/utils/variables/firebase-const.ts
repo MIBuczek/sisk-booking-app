@@ -13,7 +13,7 @@ let SKD = {
 };
 
 /* SISK config */
-if (process.env.NODE_ENV === 'production') {
+if (import.meta.env.PROD) {
    SKD = {
       apiKey: 'AIzaSyBkpuumjGC7moYF4Nn9EFAf87WcbnHvWMQ',
       authDomain: 'sisk-booking-app.firebaseapp.com',

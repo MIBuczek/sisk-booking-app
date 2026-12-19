@@ -1,14 +1,7 @@
 {
   "compilerOptions": {
-    "experimentalDecorators": true,
     "target": "es6",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext",
-      "es5",
-      "es6"
-    ],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
@@ -17,26 +10,34 @@
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true,
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    "baseUrl": "src",
     "paths": {
-      "@assets/*": ["assets/*"],
-      "@components" : ["components/*"],
-      "@hooks": ["hooks/*"],
-      "@models" : ["models/*"],
-      "@providers" : ["providers/*"],
-      "@store" : ["store/*"],
-      "@style": ["style/*"],
-      "@theme": ["theme/*"],
-      "@utils": ["utils/*"],
-      "@views": ["views/*"]
+      "assets": ["./src/assets"],
+      "assets/*": ["./src/assets/*"],
+      "components": ["./src/components"],
+      "components/*": ["./src/components/*"],
+      "hooks": ["./src/hooks"],
+      "hooks/*": ["./src/hooks/*"],
+      "models": ["./src/models"],
+      "models/*": ["./src/models/*"],
+      "providers": ["./src/providers"],
+      "providers/*": ["./src/providers/*"],
+      "reportWebVitals": ["./src/reportWebVitals.js"],
+      "store": ["./src/store"],
+      "store/*": ["./src/store/*"],
+      "style": ["./src/style"],
+      "style/*": ["./src/style/*"],
+      "theme": ["./src/theme"],
+      "theme/*": ["./src/theme/*"],
+      "utils": ["./src/utils"],
+      "utils/*": ["./src/utils/*"],
+      "views": ["./src/views"],
+      "views/*": ["./src/views/*"]
     }
   },
-  "include": [
-    "src"
-  ]
+  "include": ["src"]
 }

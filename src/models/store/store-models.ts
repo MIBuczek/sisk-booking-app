@@ -24,11 +24,6 @@ interface IReduxState {
    modal: IModal;
 }
 
-type AppThunk<ReturnType = void> = ThunkAction<
-   ReturnType,
-   IReduxState,
-   unknown,
-   UnknownAction
->;
+type AppThunk<ReturnType = void> = ThunkAction<ReturnType, IReduxState, unknown, UnknownAction>;
 
 export type {IReduxState, IPayload, AppThunk};

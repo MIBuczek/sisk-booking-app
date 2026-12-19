@@ -60,11 +60,15 @@ interface IBooking {
    [x: string]: TBooking;
 }
 
-interface IBookingToApprove
-   extends Omit<IBooking, 'createdBy' | 'createdAt' | 'modifiedBy' | 'modifiedAt'> {}
+interface IBookingToApprove extends Omit<
+   IBooking,
+   'createdBy' | 'createdAt' | 'modifiedBy' | 'modifiedAt'
+> {}
 
-interface IBookingTimeStamp
-   extends Pick<IBooking, 'createdBy' | 'createdAt' | 'modifiedBy' | 'modifiedAt'> {}
+interface IBookingTimeStamp extends Pick<
+   IBooking,
+   'createdBy' | 'createdAt' | 'modifiedBy' | 'modifiedAt'
+> {}
 
 interface IBookingsPayload extends IPayload {
    booking?: IBooking;

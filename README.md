@@ -43,23 +43,23 @@ The application is designed to administer the booking of sports facilities in th
 
 Views available:
 
--  Calender - all reservation visible on week graphic view.
--  Reservations - table with all reservations per city and building.
--  Clients - table view of all save clients data.
--  Buildings - selected building information with basic info and available list of employee
--  Summary - option to generate selected client reservation summary per time and building.
+- Calender - all reservation visible on week graphic view.
+- Reservations - table with all reservations per city and building.
+- Clients - table view of all save clients data.
+- Buildings - selected building information with basic info and available list of employee
+- Summary - option to generate selected client reservation summary per time and building.
 
 <!-- BUILD STACK -->
 
 ### Built With
 
--  ![React][React.js]
--  ![Redux][Redux]
--  ![TypeScript][TypeScript]
--  ![StyleComponents][StyleComponents]
--  ![ReactHookForm][ReactHookForm]
--  ![Husky][Husky]
--  ![ReactIcon][ReactIcons]
+- ![React][React.js]
+- ![Redux][Redux]
+- ![TypeScript][TypeScript]
+- ![StyleComponents][StyleComponents]
+- ![ReactHookForm][ReactHookForm]
+- ![Husky][Husky]
+- ![ReactIcon][ReactIcons]
 
 <!-- FILE STRUCTURE -->
 
@@ -114,7 +114,7 @@ To install and fire up the project, you will need a database created in google f
 
 This is an example of how to list things you need to use the software and how to install them.
 
--  node & npm
+- node & npm
    ```sh
    https://nodejs.org/en (version 16 and higher)
    ```
@@ -166,9 +166,9 @@ Distributed under the MIT License. See `LICENSE.txt` for more information.
 
 ## Contact Me
 
--  [Linkedin](https://www.linkedin.com/in/miczelbuczek/)
--  [Email](michalbuczek@hotmail.com)
--  [GitHub Profile](https://github.com/MIBuczek)
+- [Linkedin](https://www.linkedin.com/in/miczelbuczek/)
+- [Email](michalbuczek@hotmail.com)
+- [GitHub Profile](https://github.com/MIBuczek)
 
 <p align="center">(<a href="#readme-top">back to top</a>)</p>
 

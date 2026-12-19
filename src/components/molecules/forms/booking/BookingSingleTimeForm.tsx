@@ -304,8 +304,7 @@ const BookingSingleTimeForm: React.FunctionComponent<IProps> = ({
                         <Button
                            role="button"
                            onClick={handleSubmit(onSubmit)}
-                           disabled={handlerDisabled() || !!errorMsg}
-                        >
+                           disabled={handlerDisabled() || !!errorMsg}>
                            Potwierdz
                         </Button>
                      )}

@@ -13,6 +13,8 @@ Create React App (react-scripts 5) + React 18 + TypeScript 5 booking calendar fo
 - `npm run format` - prettier `--write .` (reformats the whole repo; avoid in unrelated changes)
 - `npm run deploy` - firebase deploy
 
+Commits run `lint-staged` from a husky 9 pre-commit hook (`.husky/pre-commit`): prettier and `eslint --fix` on staged files only. `HUSKY=0 git commit` skips it.
+
 ## CI
 
 `.github/workflows/ci.yml` runs `npm ci`, `format:check`, `lint`, `typecheck` and `build` on Node 24 for every PR and push to `main`.

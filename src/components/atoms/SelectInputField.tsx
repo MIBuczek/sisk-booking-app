@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/indent */
 /* eslint-disable no-nested-ternary */
 import styled from 'styled-components';
 import Select, {StylesConfig} from 'react-select';

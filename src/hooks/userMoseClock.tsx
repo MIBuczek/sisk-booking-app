@@ -3,7 +3,7 @@ import {useEffect, useState} from 'react';
 /**
  * Hook function to track last user click action.
  */
-const userMouseClick = () => {
+const useUserMouseClick = () => {
    const [mouseClick, setMouseClick] = useState(new Date().getTime());
 
    /**
@@ -24,4 +24,4 @@ const userMouseClick = () => {
    return mouseClick;
 };
 
-export default userMouseClick;
+export default useUserMouseClick;

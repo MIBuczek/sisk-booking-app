@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-cycle
 import {IPayload, ISelectedExtraOptions} from 'models';
 import {CLIENT_TYPE, SIZE_OPTIONS} from 'utils';
 

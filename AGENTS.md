@@ -93,4 +93,5 @@ The CI job ends with `npm audit --omit=dev --audit-level=high` and copies the re
 - Redux slices live in `src/store/<domain>/`; thunks return `AppThunk<Promise<void>>` (`src/models/store/store-models.ts`).
 - `src/store/dispatch.d.ts` augments `Dispatch` so `useDispatch()` accepts thunks.
 - Action types are declared as type aliases (not interfaces) so they stay assignable to redux's `UnknownAction`.
+- `useSelector` selects one slice (`(state: IReduxState) => state.bookingStore`), never the whole state. Returning the root state subscribes the component to every action in the app, which react-redux reports as `Selector unknown returned the root state`; a slice keeps its reference until it changes, so no `shallowEqual` is needed.
 - Theme typing for styled-components lives in `src/styled.d.ts`.

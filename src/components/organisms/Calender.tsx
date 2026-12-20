@@ -181,10 +181,10 @@ const BookingCalender: React.FunctionComponent<IProps> = ({
    const [loading, setLoading] = React.useState(true);
 
    const dispatch = useDispatch();
-   const {
-      modal: {isOpen, type},
-      bookingStore: {bookings, errorMessage, selectedLoadedPeriod}
-   } = useSelector((state: IReduxState) => state);
+   const {isOpen, type} = useSelector((state: IReduxState) => state.modal);
+   const {bookings, errorMessage, selectedLoadedPeriod} = useSelector(
+      (state: IReduxState) => state.bookingStore
+   );
 
    /**
     * Calendar events built from the bookings of the picked city and building.

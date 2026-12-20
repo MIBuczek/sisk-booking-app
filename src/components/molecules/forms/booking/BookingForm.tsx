@@ -274,11 +274,9 @@ const BookingForm: React.FunctionComponent<IProps> = ({
 
    const dispatch = useDispatch();
 
-   const {
-      currentUserStore: {user},
-      clientStore: {clients},
-      buildingStore: {buildings}
-   } = useSelector((state: IReduxState): IReduxState => state);
+   const {user} = useSelector((state: IReduxState) => state.currentUserStore);
+   const {clients} = useSelector((state: IReduxState) => state.clientStore);
+   const {buildings} = useSelector((state: IReduxState) => state.buildingStore);
 
    const {
       handleSubmit,

@@ -17,9 +17,7 @@ export interface IProps {
  */
 const PrepareStore: React.FC<IProps> = ({children}): React.JSX.Element => {
    const dispatch = useDispatch();
-   const {
-      buildingStore: {buildings, savingStage}
-   } = useSelector((state: IReduxState): IReduxState => state);
+   const {buildings, savingStage} = useSelector((state: IReduxState) => state.buildingStore);
 
    /**
     * Effect to start loading data from firebase

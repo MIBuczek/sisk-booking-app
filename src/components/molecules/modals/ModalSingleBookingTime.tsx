@@ -53,9 +53,7 @@ const ModalSingleBookingTime: React.FunctionComponent<IProps> = ({
 
    const dispatch = useDispatch();
 
-   const {
-      currentUserStore: {user}
-   } = useSelector((store: IReduxState) => store);
+   const {user} = useSelector((store: IReduxState) => store.currentUserStore);
 
    /**
     * Function to dispatch update booking action with edited booking time value.

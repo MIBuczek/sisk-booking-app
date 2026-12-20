@@ -29,6 +29,7 @@ Commits run `lint-staged` from a husky 9 pre-commit hook (`.husky/pre-commit`): 
 - Store and domain models use the enums from `src/utils/variables` instead of `string`: `IPayload.savingStage` is `SAVING_STAGE`, `ISingleBookingDate.status` is `BOOKING_STATUS`, `IClient.type`/`IClientForm.type` are `CLIENT_TYPE` and every action `type` is its `*_STATE` enum. `no-unsafe-enum-comparison` keeps new comparisons honest.
 - `TSelect<T = string>` is generic. Option arrays that hold an enum declare it (`CLIENT_OPTIONS`, `BOOKING_STATUS_OPTIONS`) and `findSelectedOption` infers from its arguments, so `select.value === SOME_ENUM.MEMBER` stays type safe.
 - Forms read watched values with `useWatch({control, name})`, not `watch()`. `BookingForm` keeps one `watch(cb)` subscription: `useWatch` also fires on mount, which would reset the building and size fields of the booking being edited.
+- `eslint` stays on 9.x (#108): `eslint-config-airbnb-extended` 3.3.0, the current latest, peers `eslint ^9.0.0`, and forcing ESLint 10 through `--legacy-peer-deps` crashes at the first `react/*` rule because the bundled `eslint-plugin-react` calls `context.getFilename()`, which ESLint 10 removed. `npm ci` therefore rejects the bump; Dependabot ignores the major until the config package ships ESLint 10 support.
 - `react-hooks/set-state-in-effect` stays off. Ten effects call `setState` synchronously (PrepareStore, Cookies, Bookings, Clients, Calender, Building, RecordOpenItem and the three booking modals); clearing them means deriving that state, which changes behaviour and needs its own issue.
 
 ## Dependency updates
@@ -38,7 +39,7 @@ Automation lives in `.github/dependabot.yml`. Dependabot is used instead of Reno
 - Weekly on Monday: minor and patch updates arrive as one grouped PR per ecosystem (`minor-and-patch` for npm, `actions` for workflows). Every major gets its own PR.
 - `.github/workflows/dependabot-auto-merge.yml` runs `gh pr merge --auto --squash` for `version-update:semver-patch` only, so the merge waits for the "Lint, typecheck and build" check. It needs the repository setting `allow_auto_merge`.
 - Majors are never auto-merged. Handle one at a time: open an issue, branch, upgrade, run `format:check`, `lint`, `typecheck`, `build` plus a dev-server or container smoke test, then merge with `Closes #N`.
-- Ignored majors: `@types/node` (stays on the Node runtime major), `typescript` and `@typescript/native` (the 6.0 API / native 7 split is a manual migration, see Dependency constraints), `react`/`react-dom` (runtime and types have to move together).
+- Ignored majors: `@types/node` (stays on the Node runtime major), `eslint` (10 is blocked upstream, see Lint policy), `typescript` and `@typescript/native` (the 6.0 API / native 7 split is a manual migration, see Dependency constraints), `react`/`react-dom` (runtime and types have to move together).
 
 ### Audit budget
 

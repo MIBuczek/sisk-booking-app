@@ -185,8 +185,10 @@ TypeScript is installed twice through npm aliases: `typescript` resolves to
 
 Dependency updates are automated with Dependabot (`.github/dependabot.yml`): minor and patch
 updates arrive weekly as a single grouped PR per ecosystem, majors arrive one PR each and are
-never auto-merged, and patch updates are queued for auto-merge once CI passes. The audit result
-of every run is appended to the workflow summary.
+never auto-merged, and patch updates are queued for auto-merge once CI passes. Majors that a
+dependency of ours blocks upstream are ignored there with the reason recorded in `AGENTS.md`
+(currently ESLint 10 and TypeScript majors). The audit result of every run is appended to the
+workflow summary.
 
 Commits run [`lint-staged`](https://github.com/lint-staged/lint-staged) through a husky 9
 pre-commit hook (`.husky/pre-commit`): staged JS/TS files are formatted and linted

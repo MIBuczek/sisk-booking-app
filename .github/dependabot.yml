@@ -16,6 +16,11 @@ updates:
         # @types/node tracks the Node runtime major (see .nvmrc and engines).
         - dependency-name: '@types/node'
           update-types: ['version-update:semver-major']
+        # ESLint 10 cannot install: eslint-config-airbnb-extended@3.3.0 (latest)
+        # peers eslint ^9.0.0 and its bundled eslint-plugin-react breaks on the
+        # ESLint 10 rule context. See #108.
+        - dependency-name: eslint
+          update-types: ['version-update:semver-major']
         # `typescript` is the 6.0 API for tooling and `@typescript/native` the
         # native 7 compiler, so a major of either is a manual migration (#92).
         - dependency-name: typescript

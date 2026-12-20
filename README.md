@@ -156,6 +156,12 @@ npm run build       # production build
 
 `npm run lint:fix` and `npm run format` are the local variants that rewrite files.
 
+Commits run [`lint-staged`](https://github.com/lint-staged/lint-staged) through a husky 9
+pre-commit hook (`.husky/pre-commit`): staged JS/TS files are formatted and linted
+(`prettier --write`, `eslint --fix`), staged JSON/Markdown/YAML/CSS files are formatted.
+Only staged files are touched, and a lint error aborts the commit. `git commit --no-verify`
+or `HUSKY=0 git commit` skips the hook.
+
 <!-- LICENSE -->
 
 ## License

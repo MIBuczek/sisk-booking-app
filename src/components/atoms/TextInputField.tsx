@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import omitProps from 'style/styledProps';
 
 interface InputType {
    invalid?: boolean;
@@ -7,7 +8,9 @@ interface InputType {
 /**
  * Input type text - HTML Element.
  */
-const TextInputField = styled.input<InputType>`
+const TextInputField = styled.input.withConfig({
+   shouldForwardProp: omitProps('invalid')
+})<InputType>`
    width: 290px;
    height: 35px;
    border-radius: 5px;

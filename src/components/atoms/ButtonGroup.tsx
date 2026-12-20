@@ -1,6 +1,7 @@
 import {isEmpty} from 'lodash';
 import * as React from 'react';
 import styled from 'styled-components';
+import omitProps from 'style/styledProps';
 import {SIZE_OPTIONS} from 'utils';
 import Button from 'components/atoms/Button';
 
@@ -21,7 +22,7 @@ const ButtonGroupWrapper = styled.div`
    }
 `;
 
-const GroupBtn = styled(Button)<GroupBtnProps>`
+const GroupBtn = styled(Button).withConfig({shouldForwardProp: omitProps('active')})<GroupBtnProps>`
    background: ${({theme, active}) => (active ? theme.green : theme.middleGray)};
    color: ${({theme}) => theme.darkGrey};
    padding: 5px 15px;

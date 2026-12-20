@@ -1,6 +1,7 @@
 /* eslint-disable react/no-array-index-key */
 import * as React from 'react';
 import styled from 'styled-components';
+import omitProps from 'style/styledProps';
 import {Controller, SubmitHandler, useForm, useWatch} from 'react-hook-form';
 import {addMonths, setHours, setMinutes} from 'date-fns';
 import {BsFillFileTextFill, BsRepeat, BsTrashFill, BsXLg} from 'react-icons/bs';
@@ -74,7 +75,7 @@ interface SingleSmall {
    small: boolean;
 }
 
-const SingleOption = styled.div<SingleSmall>`
+const SingleOption = styled.div.withConfig({shouldForwardProp: omitProps('small')})<SingleSmall>`
    width: ${({small}) => (small ? '22%' : '30%')};
    min-width: ${({small}) => (small ? '130px' : '180px')};
    display: flex;
@@ -83,7 +84,9 @@ const SingleOption = styled.div<SingleSmall>`
    padding: 0 0.425rem;
 `;
 
-const DatePicker = styled(DataPickerField)<SingleSmall>`
+const DatePicker = styled(DataPickerField).withConfig({
+   shouldForwardProp: omitProps('small')
+})<SingleSmall>`
    width: ${({small}) => (small ? '120px' : '170px')};
 `;
 

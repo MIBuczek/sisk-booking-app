@@ -8,16 +8,10 @@ import {logOutUser, openModal} from 'store';
 import {fadeIn} from 'style/animation';
 import {MODAL_TYPES} from 'utils';
 import Logo from 'components/atoms/Logo';
-import useScrollPosition from 'hooks/useScrollPosition ';
 import Anchor from 'components/atoms/Anchor';
 import Button from 'components/atoms/Button';
 
-interface Navigation {
-   isTop: boolean;
-   isOpen: boolean;
-}
-
-const NavWrapper = styled.nav<Navigation>`
+const NavWrapper = styled.nav`
    width: 100%;
    min-height: 12vh;
    padding: 22px 60px;
@@ -159,26 +153,15 @@ const NaviAnchor = styled(Anchor)`
  * @returns {React.JSX.Element}
  */
 const TopNav = (): React.JSX.Element => {
-   const [isTop, setIsTop] = React.useState<boolean>(true);
-
    const dispatch = useDispatch();
 
    const {
       authStore,
-      currentUserStore: {user},
-      modal: {isOpen}
+      currentUserStore: {user}
    } = useSelector((store: IReduxState): IReduxState => store);
 
-   const scrollPosition = useScrollPosition();
-
-   /**
-    * Condition to check if we user reach top of the page.
-    */
-   if (scrollPosition > 30 && isTop && !isOpen) setIsTop(false);
-   else if (scrollPosition < 30 && !isTop) setIsTop(true);
-
    return (
-      <NavWrapper isTop={isTop} isOpen={isOpen}>
+      <NavWrapper>
          <NavContent>
             <Logo />
             <StyledLinksList>

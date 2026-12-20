@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import omitProps from 'style/styledProps';
 
 interface ButtonProps {
    large?: boolean;
@@ -9,7 +10,9 @@ interface ButtonProps {
 /**
  * Button HTML component.
  */
-const Button = styled.button<ButtonProps>`
+const Button = styled.button.withConfig({
+   shouldForwardProp: omitProps('large', 'secondary', 'tertiary')
+})<ButtonProps>`
    color: ${({theme}) => theme.darkGrey};
    background: ${({theme, secondary, tertiary}) => {
       if (secondary) return theme.middleGray;

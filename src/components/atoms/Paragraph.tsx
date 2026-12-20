@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import omitProps from 'style/styledProps';
 
 interface ParagraphProps {
    small?: boolean;
@@ -9,7 +10,9 @@ interface ParagraphProps {
 /**
  * Paragraph HTML Element.
  */
-const Paragraph = styled.p<ParagraphProps>`
+const Paragraph = styled.p.withConfig({
+   shouldForwardProp: omitProps('small', 'bold', 'conflict')
+})<ParagraphProps>`
    color: ${({theme}) => theme.darkGrey};
    font-size: ${({small}) => (small ? '14px' : '18px')};
    font-weight: ${({bold}) => (bold ? '500' : '400')};

@@ -3,6 +3,7 @@ import {IBooking, IClient, IDeleteHandler, IEditHandler, singleInstanceOfBooking
 import * as React from 'react';
 import {fadeInLeft} from 'style/animation';
 import styled from 'styled-components';
+import omitProps from 'style/styledProps';
 import {pagination, SIZE_OPTIONS} from 'utils';
 import ButtonGroup from 'components/atoms/ButtonGroup';
 import MultipleRecordItem from 'components/atoms/MultipleRecordsItem';
@@ -110,7 +111,9 @@ const RecordTableHeader = styled.th`
    }
 `;
 
-const RecordTableData = styled.td<RecordDataType>`
+const RecordTableData = styled.td.withConfig({
+   shouldForwardProp: omitProps('empty')
+})<RecordDataType>`
    display: inline-block;
    padding: 0.5rem 0.8rem;
    font-size: ${({theme}) => theme.fontSize.m};

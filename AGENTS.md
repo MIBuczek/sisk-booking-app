@@ -86,6 +86,7 @@ The CI job ends with `npm audit --omit=dev --audit-level=high` and copies the re
 
 - `PrepareStore` sits above `ThemeProvider` in `src/index.tsx`, so anything it renders cannot read `theme.*`. `LoaderDots` is used there, which is why its dot colour falls back to `mainTheme.green` when no theme is in context.
 - Theme typing for styled-components lives in `src/styled.d.ts`.
+- Styling props stay off the DOM through `withConfig({shouldForwardProp: omitProps(...)})` from `src/style/styledProps.ts`. styled-components only strips `$`-prefixed props, so without the filter React warns about `small`, `bold`, `secondary`, `active`, `invalid`, `empty`, `checked`, `isAccepted` and the like, and the attributes end up in the markup. Add a new styling prop to that component's `omitProps` list, and put the filter on the base element (`Paragraph`), not on a `styled(Paragraph)` wrapper, which would stop the prop from reaching the component that draws the styles. Transient props are not an option here for the same reason.
 
 ## Store conventions
 

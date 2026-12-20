@@ -1,11 +1,8 @@
-version: '3.7'
 services:
    sisk-app:
       container_name: 'sisk-app'
       build: ./
+      image: 'sisk-book-tool:latest'
       ports:
-         - '3000:3000'
-      volumes:
-         - '/app/node_modules'
-         - '.:/app'
-      stdin_open: true
+         - '3000:80'
+      restart: unless-stopped

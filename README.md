@@ -89,10 +89,12 @@ Views available:
 ├── .env
 ├── .gitignore
 ├── .jshintrc
+├── .nvmrc
 ├── .prettierignore
 ├── .prettierrc
 ├── docker-compose.yml
 ├── Dockerfile
+├── nginx.conf
 ├── eslint.config.mjs
 ├── index.html
 ├── package-lock.json
@@ -117,8 +119,9 @@ This is an example of how to list things you need to use the software and how to
 
 - node & npm
    ```sh
-   https://nodejs.org/en (version 22.12 or newer - Vite 8)
+   https://nodejs.org/en (Node 24 - see .nvmrc; package.json requires >=24)
    ```
+- optional: docker with the compose plugin, for the container image
 
 <!-- INSTALLATION -->
 
@@ -140,6 +143,20 @@ _The following instruction allows you to launch the application locally, but for
    ```sh
    npm start
    ```
+
+### Docker
+
+The image is multi-stage: `node:24-alpine` runs `npm ci` and `npm run build`, then `nginx:alpine`
+serves the static `dist/` output. The runtime image contains no Node.js, no dev dependencies and
+no dev server.
+
+```sh
+npm run docker:build   # docker compose build
+npm run docker:up      # docker compose up, app on http://localhost:3000
+```
+
+`nginx.conf` adds the SPA fallback, gzip and long-lived caching for the fingerprinted
+`assets/` bundles.
 
 <!-- CHECKS -->
 

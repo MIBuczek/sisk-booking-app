@@ -1,0 +1,27 @@
+name: Dependabot auto-merge
+
+on: pull_request_target
+
+permissions:
+   contents: write
+   pull-requests: write
+
+jobs:
+   auto-merge:
+      if: github.actor == 'dependabot[bot]'
+      runs-on: ubuntu-latest
+      timeout-minutes: 5
+      steps:
+         # pull_request_target gives a write token, so nothing from the pull request is checked out here.
+         - name: Read Dependabot metadata
+           id: metadata
+           uses: dependabot/fetch-metadata@v3
+           with:
+              github-token: ${{ secrets.GITHUB_TOKEN }}
+
+         - name: Queue patch updates for merge once CI passes
+           if: steps.metadata.outputs.update-type == 'version-update:semver-patch'
+           run: gh pr merge --auto --squash "$PR_URL"
+           env:
+              PR_URL: ${{ github.event.pull_request.html_url }}
+              GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

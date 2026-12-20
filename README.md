@@ -171,9 +171,15 @@ npm run lint        # eslint 9 with the flat config in eslint.config.mjs
 npm run format:check
 npm run typecheck   # tsc --noEmit
 npm run build       # production build
+npm audit --omit=dev --audit-level=high   # no high or critical advisories in production deps
 ```
 
 `npm run lint:fix` and `npm run format` are the local variants that rewrite files.
+
+Dependency updates are automated with Dependabot (`.github/dependabot.yml`): minor and patch
+updates arrive weekly as a single grouped PR per ecosystem, majors arrive one PR each and are
+never auto-merged, and patch updates are queued for auto-merge once CI passes. The audit result
+of every run is appended to the workflow summary.
 
 Commits run [`lint-staged`](https://github.com/lint-staged/lint-staged) through a husky 9
 pre-commit hook (`.husky/pre-commit`): staged JS/TS files are formatted and linted

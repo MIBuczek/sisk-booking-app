@@ -42,3 +42,15 @@ jobs:
 
          - name: Build
            run: npm run build
+
+         - name: Audit production dependencies
+           run: |
+              report=$(npm audit --omit=dev --audit-level=high --no-color 2>&1) && status=0 || status=$?
+              {
+                 echo '### npm audit (production dependencies)'
+                 echo ''
+                 echo '```'
+                 echo "$report"
+                 echo '```'
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit $status

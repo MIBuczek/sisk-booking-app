@@ -1,0 +1,37 @@
+version: 2
+updates:
+   - package-ecosystem: npm
+     directory: '/'
+     schedule:
+        interval: weekly
+        day: monday
+     open-pull-requests-limit: 5
+     commit-message:
+        prefix: 'chore(deps)'
+     groups:
+        minor-and-patch:
+           patterns: ['*']
+           update-types: ['minor', 'patch']
+     ignore:
+        # @types/node tracks the Node runtime major (see .nvmrc and engines).
+        - dependency-name: '@types/node'
+          update-types: ['version-update:semver-major']
+        # TypeScript 7 is evaluated on its own in #92.
+        - dependency-name: typescript
+          update-types: ['version-update:semver-major']
+        # React and its types move together with a migration issue.
+        - dependency-name: react
+          update-types: ['version-update:semver-major']
+        - dependency-name: react-dom
+          update-types: ['version-update:semver-major']
+
+   - package-ecosystem: github-actions
+     directory: '/'
+     schedule:
+        interval: weekly
+        day: monday
+     commit-message:
+        prefix: 'ci(deps)'
+     groups:
+        actions:
+           patterns: ['*']

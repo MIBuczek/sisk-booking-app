@@ -255,7 +255,7 @@ const BookingCalender: React.FunctionComponent<IProps> = ({
          {errorMessage && <ErrorMsgServer innerText={errorMessage} />}
          {loading ? (
             <LoadingWrapper>
-               <LoaderDots type="ball-pulse" active />
+               <LoaderDots />
             </LoadingWrapper>
          ) : (
             <>

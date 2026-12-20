@@ -36,6 +36,12 @@ Commits run `lint-staged` from a husky 9 pre-commit hook (`.husky/pre-commit`): 
 - v7 theme knobs replace the v6 class overrides. There is no `.fc` root class; pass `className` and colour the parts through the `--fc-classic-*` custom properties in the `CalenderWrapper` styled component. Buttons, events and day lanes are styled via `buttonClass`, `eventClass`, `rowEventClass`, `columnEventClass`, `listItemEventClass` and `dayLaneClass`. `headerToolbar` takes `start`/`center`/`end`, and the event background is `color` (not `backgroundColor`).
 - v7 types come from `@fullcalendar/react` (`EventClickInfo`, `EventDisplayInfo`, `ButtonInfo`); the click handler reads the public `arg.event.id`, not `_def.publicId`. Toolbar titles and day headers are formatted by the Intl API, so week titles need an explicit `views.timeGridWeek.titleFormat` to show a date range.
 - Remaining `npm audit` findings are transitive (`websocket-driver` and `yaml` via firebase, `@babel/runtime`); tracked in #90.
+- Runtime dependencies are all maintained. The loading indicator is a styled-components keyframe spinner (`LoaderDots` in `components/molecules/Loading.tsx`) and CSV reports are built locally (`buildCsv`/`downloadCsv` in `utils/functions/csv-functions.ts`), so `react-loaders`, `loaders.css` and `react-csv` stay out.
+
+## Theme
+
+- `PrepareStore` sits above `ThemeProvider` in `src/index.tsx`, so anything it renders cannot read `theme.*`. `LoaderDots` is used there, which is why its dot colour falls back to `mainTheme.green` when no theme is in context.
+- Theme typing for styled-components lives in `src/styled.d.ts`.
 
 ## Store conventions
 

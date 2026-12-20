@@ -99,7 +99,7 @@ interface IProps {
  * Checkbox HTML Element.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const Checkbox: React.FC<IProps> = ({
    className,
@@ -107,7 +107,7 @@ const Checkbox: React.FC<IProps> = ({
    name,
    disabled,
    changeHandler
-}): JSX.Element => (
+}): React.JSX.Element => (
    <CheckboxContainer
       className={className}
       onClick={() => changeHandler(disabled ? checked : !checked, name)}>

@@ -99,7 +99,7 @@ interface IProps {
  * Side navigation panel - admin view.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const SideNav: React.FunctionComponent<IProps> = ({
    user,
@@ -109,7 +109,7 @@ const SideNav: React.FunctionComponent<IProps> = ({
    stateHandler,
    activeTab,
    tabHandler
-}): JSX.Element => {
+}): React.JSX.Element => {
    const dispatch = useDispatch();
    const {buildings} = useSelector((appState: IReduxState) => appState.buildingStore);
 

@@ -36,9 +36,9 @@ export type IProps = Record<string, never>;
 /**
  * User panel component
  *
- * @returns {JSX.Element} User panel
+ * @returns {React.JSX.Element} User panel
  */
-const Main: React.FC<IProps> = (): JSX.Element => {
+const Main: React.FC<IProps> = (): React.JSX.Element => {
    const [mainState, setNavState] = React.useState<IMainState>(cloneDeep(initialMainState));
 
    const dispatch = useDispatch();

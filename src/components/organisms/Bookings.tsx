@@ -123,7 +123,7 @@ interface IProps {
  * Contains information about app bookings and available actions.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const Bookings: React.FunctionComponent<IProps> = ({mainState}) => {
    const [allBookingsPerPlace, setAllBookingsPerPlace] = React.useState<IBooking[]>([]);

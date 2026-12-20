@@ -101,7 +101,7 @@ interface IProps {
  * Record Item - Open (Collapsed).
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const RecordOpenItem: React.FunctionComponent<IProps> = ({
    mainIndex,
@@ -115,7 +115,7 @@ const RecordOpenItem: React.FunctionComponent<IProps> = ({
    allRecords,
    lastRecord,
    editHandler
-}): JSX.Element => {
+}): React.JSX.Element => {
    const [conflictedItems, setConflictedItems] = React.useState<IBooking[]>([]);
 
    const dispatch = useDispatch();

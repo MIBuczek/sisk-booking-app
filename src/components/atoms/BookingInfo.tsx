@@ -39,13 +39,13 @@ interface IProps {
  * Booking information component.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const BookingInfo: React.FunctionComponent<IProps> = ({
    isAdmin,
    currentBooking,
    bookingTimeIndex
-}): JSX.Element => {
+}): React.JSX.Element => {
    const {person, nick, city, building, bookingTime, size, message, payment} = currentBooking;
 
    return (

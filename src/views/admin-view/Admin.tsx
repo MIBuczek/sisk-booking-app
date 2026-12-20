@@ -41,9 +41,9 @@ const AdminWrapper = styled.section`
 /**
  * Admin Panel Component.
  *
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const Admin = (): JSX.Element => {
+const Admin = (): React.JSX.Element => {
    const [adminState, setAdminState] = React.useState<IAdminState>({...initialAdminState});
    const [tab, setTab] = React.useState<ADMIN_TABS>(ADMIN_TABS.CALENDER);
 

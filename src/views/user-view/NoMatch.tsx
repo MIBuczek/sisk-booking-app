@@ -33,9 +33,9 @@ const NoMatchContent = styled.section`
 /**
  * Not fount page component
  *
- * @returns {JSX.Element} Not fount page
+ * @returns {React.JSX.Element} Not fount page
  */
-const NoMatch = (): JSX.Element => (
+const NoMatch = (): React.JSX.Element => (
    <NoMatchWrapper>
       <NoMatchContent>
          <NoMatchHeader>

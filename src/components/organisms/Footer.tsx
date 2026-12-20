@@ -186,9 +186,9 @@ const AppInfo = styled.div`
 /**
  * General footer component.
  *
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const Footer = (): JSX.Element => {
+const Footer = (): React.JSX.Element => {
    const dispatch = useDispatch();
    const {isOpen, type} = useSelector((state: IReduxState) => state.modal);
 

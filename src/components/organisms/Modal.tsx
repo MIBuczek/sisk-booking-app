@@ -47,7 +47,7 @@ const ModalContent = styled.div`
 `;
 
 export interface IProps {
-   children: JSX.Element | boolean | (JSX.Element | boolean)[];
+   children: React.JSX.Element | boolean | (React.JSX.Element | boolean)[];
    customClassName?: string;
 }
 
@@ -55,9 +55,9 @@ export interface IProps {
  * Modal wrapper component.
  *
  * @param {IProps} props
- * @returns {JSX.Element | null}
+ * @returns {React.JSX.Element | null}
  */
-const Modal: React.FC<IProps> = ({children, customClassName = ''}): JSX.Element | null => {
+const Modal: React.FC<IProps> = ({children, customClassName = ''}): React.JSX.Element | null => {
    const {isOpen} = useSelector((state: IReduxState) => state.modal);
    if (isOpen) {
       return (

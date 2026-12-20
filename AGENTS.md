@@ -22,6 +22,7 @@ Commits run `lint-staged` from a husky 9 pre-commit hook (`.husky/pre-commit`): 
 
 ## Dependency constraints
 
+- React 19 removed the global `JSX` namespace. Components type their return value as `React.JSX.Element`; every such file already imports React, so no extra type import is needed. Do not reintroduce a global `JSX` shim.
 - Vite 8 needs Node `^20.19` or `>=22.12`.
 - `index.html` at the repository root is the Vite entry point; `public/` is copied to `dist/` as is.
 - Only `VITE_`-prefixed variables reach the client (`import.meta.env`). `.env` values are expanded by npm (`$npm_package_name`), so run `npm start`/`npm run build` rather than bare `vite`.

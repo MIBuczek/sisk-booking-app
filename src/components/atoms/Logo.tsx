@@ -17,9 +17,9 @@ const LogoImg = styled.img`
 /**
  * App Logo Component
  *
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const Logo: React.FC = (): JSX.Element => (
+const Logo: React.FC = (): React.JSX.Element => (
    <LogoWrapper>
       <LogoImg src={logo} />
    </LogoWrapper>

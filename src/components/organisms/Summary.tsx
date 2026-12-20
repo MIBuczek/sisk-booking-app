@@ -304,9 +304,9 @@ const LoadingWrapper = styled.div`
  * Summary tab component.
  * Contains information about all booking per selected client.
  *
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const Summary = (): JSX.Element => {
+const Summary = (): React.JSX.Element => {
    const [isGenerating, setIsGenerating] = React.useState<boolean>(false);
    const [clientSummary, setClientSummary] = React.useState<ISummaryClientBookings>(
       cloneDeep(INITIAL_CLIENT_BOOKING_DETAILS)

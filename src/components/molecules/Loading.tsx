@@ -26,9 +26,9 @@ export const LoaderDots = styled(Loader)`
 /**
  * Loader component with loader dots.
  *
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const Loading = (): JSX.Element => (
+const Loading = (): React.JSX.Element => (
    <LoadingWrapper>
       <LoaderDots type="ball-pulse" active />
    </LoadingWrapper>

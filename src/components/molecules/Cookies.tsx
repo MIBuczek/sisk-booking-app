@@ -49,9 +49,9 @@ const CookieParagraph = styled(Paragraph)`
 /**
  * User cookies content.
  *
- * @returns {JSX.Element | null}
+ * @returns {React.JSX.Element | null}
  */
-const Cookies = (): JSX.Element | null => {
+const Cookies = (): React.JSX.Element | null => {
    const [showInfo, setShowInfo] = React.useState(true);
 
    /**

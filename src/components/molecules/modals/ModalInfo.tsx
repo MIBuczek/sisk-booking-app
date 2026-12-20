@@ -33,9 +33,9 @@ interface IProps {
  * Modal information component.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const ModalInfo: React.FunctionComponent<IProps> = ({header}): JSX.Element => {
+const ModalInfo: React.FunctionComponent<IProps> = ({header}): React.JSX.Element => {
    const dispatch = useDispatch();
    const {message} = useSelector((store: IReduxState) => store.modal);
 

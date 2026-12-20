@@ -1,4 +1,4 @@
-import {ICSVHeaders} from 'models';
+import type {ICSVHeaders} from 'models';
 
 const csvBookingKeys = [
    'type',

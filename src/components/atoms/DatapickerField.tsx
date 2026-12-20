@@ -4,10 +4,10 @@ import 'react-datepicker/dist/react-datepicker.css';
 import styled from 'styled-components';
 import ReactDatePicker, {DatePickerProps} from 'react-datepicker';
 
-type DataPickerType = {
+interface DataPickerType {
    invalid?: boolean;
    disabled?: boolean;
-};
+}
 
 /**
  * React Data Picker Element

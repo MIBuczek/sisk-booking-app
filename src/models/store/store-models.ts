@@ -8,10 +8,11 @@ import {
    IUserPayload,
    IBuildingPayload
 } from 'models';
+import {SAVING_STAGE} from 'utils';
 
 interface IPayload {
    isFetching: boolean;
-   savingStage: string;
+   savingStage: SAVING_STAGE;
    errorMessage: string;
 }
 

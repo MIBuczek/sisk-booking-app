@@ -1,8 +1,8 @@
 import styled from 'styled-components';
 
-type AnchorProps = {
+interface AnchorProps {
    small?: boolean;
-};
+}
 
 /**
  * Anchor HTML Element.

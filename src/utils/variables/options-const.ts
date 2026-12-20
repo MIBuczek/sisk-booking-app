@@ -10,12 +10,12 @@ import {CLIENT_TYPE, SIZE_OPTIONS} from './form-const';
 const generateBuildingOptions = (b: IBuilding) => ({label: b.name, value: b.property});
 
 const generateSizeOptions = (buildings: IBuilding[]) =>
-   buildings.reduce((acc: {[x: string]: SIZE_OPTIONS[]}, b: IBuilding) => {
+   buildings.reduce((acc: Record<string, SIZE_OPTIONS[]>, b: IBuilding) => {
       acc[b.property] = b.size;
       return acc;
    }, {});
 
-const CLIENT_OPTIONS: TSelect[] = [
+const CLIENT_OPTIONS: TSelect<CLIENT_TYPE>[] = [
    {label: 'Osoba prywatna', value: CLIENT_TYPE.CLIENT},
    {label: 'Firma', value: CLIENT_TYPE.COMPANY}
 ];

@@ -100,7 +100,7 @@ const ConfirmAction: React.FunctionComponent<IProps> = ({
    cancelCallback,
    additionalClass = ''
 }): React.JSX.Element => (
-   <ConfirmationWrapper className={`${additionalClass}`}>
+   <ConfirmationWrapper className={additionalClass}>
       <ConfirmationContent>
          <ConfirmationParagraph>
             {message}

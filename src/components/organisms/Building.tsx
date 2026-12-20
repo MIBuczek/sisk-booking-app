@@ -239,7 +239,7 @@ const Building: React.FunctionComponent<IProps> = ({mainState}) => {
             <DetailsSpan>{currentCity.email}</DetailsSpan>
             <DetailsParagraph bold>Pracownicy :</DetailsParagraph>
             {currentCity.employees.map((e, i) => (
-               <DetailsSpan key={`${e}`}>{`${i + 1}. ${e}`}</DetailsSpan>
+               <DetailsSpan key={e}>{`${i + 1}. ${e}`}</DetailsSpan>
             ))}
          </InnerContent>
          <InnerContent>

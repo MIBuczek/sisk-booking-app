@@ -1,11 +1,4 @@
-import {
-   legacy_createStore,
-   combineReducers,
-   applyMiddleware,
-   compose,
-   Reducer,
-   UnknownAction
-} from 'redux';
+import {legacy_createStore, combineReducers, applyMiddleware, compose, Reducer} from 'redux';
 import {thunk} from 'redux-thunk';
 import {IReduxState} from 'models';
 import {authStore, bookingStore, clientStore, buildingStore, currentUserStore, modal} from 'store';
@@ -20,7 +13,7 @@ const rootReducer = combineReducers({
    currentUserStore,
    buildingStore,
    modal
-}) as unknown as Reducer<IReduxState, UnknownAction>;
+}) as unknown as Reducer<IReduxState>;
 
 /**
  * Redux DevTools enhancer when the extension is available.

@@ -7,7 +7,7 @@ import {MODAL_STATE, MODAL_TYPES} from 'utils';
  * @param message
  * @returns {IModalAction}
  */
-const openModal = (type: MODAL_TYPES, message: string = ''): IModalAction => ({
+const openModal = (type: MODAL_TYPES, message = ''): IModalAction => ({
    type: MODAL_STATE.DISPLAY,
    payload: {
       isOpen: true,

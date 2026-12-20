@@ -27,7 +27,7 @@ export const fetchingClients = (): IClientsActions => ({
  * @param {Array<IClient>} clients
  * @returns {IClientsActions}
  */
-const fetchingClientsDone = (type: string, clients: IClient[] = []): IClientsActions => ({
+const fetchingClientsDone = (type: CLIENTS_STATE, clients: IClient[] = []): IClientsActions => ({
    type,
    payload: {
       isFetching: false,

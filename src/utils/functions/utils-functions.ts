@@ -17,7 +17,7 @@ const firstLetterUpperCase = (s: string): string =>
  * @param {Array<TSelect>} options
  * @returns {TSelect}
  */
-const findSelectedOption = (value: string, options: TSelect[]): TSelect => {
+const findSelectedOption = <T extends string>(value: T, options: TSelect<T>[]): TSelect<T> => {
    const selectedOption = options.find((c) => c.value === value);
    if (selectedOption) return selectedOption;
    return options[0];

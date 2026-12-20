@@ -1,10 +1,10 @@
 import styled from 'styled-components';
 
-type ParagraphProps = {
+interface ParagraphProps {
    small?: boolean;
    bold?: boolean;
    conflict?: boolean;
-};
+}
 
 /**
  * Paragraph HTML Element.

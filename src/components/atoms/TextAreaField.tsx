@@ -1,8 +1,8 @@
 import styled from 'styled-components';
 
-type TextAreaType = {
+interface TextAreaType {
    invalid?: boolean;
-};
+}
 
 /**
  * Textarea Input HTML Element.

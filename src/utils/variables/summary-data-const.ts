@@ -1,4 +1,5 @@
 import {ISummaryClientBookings} from 'models';
+import {CLIENT_TYPE} from './form-const';
 
 const INITIAL_REPORT_BOOKING_BY_CITY = {
    radwanice: [],
@@ -9,7 +10,7 @@ const INITIAL_REPORT_BOOKING_BY_CITY = {
 
 const INITIAL_CLIENT_BOOKING_DETAILS: ISummaryClientBookings = {
    client: {
-      type: '',
+      type: CLIENT_TYPE.CLIENT,
       nick: '',
       name: '',
       contactPerson: '',

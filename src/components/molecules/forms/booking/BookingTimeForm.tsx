@@ -1,7 +1,7 @@
 /* eslint-disable react/no-array-index-key */
 import * as React from 'react';
 import styled from 'styled-components';
-import {Controller, SubmitHandler, useForm} from 'react-hook-form';
+import {Controller, SubmitHandler, useForm, useWatch} from 'react-hook-form';
 import {addMonths, setHours, setMinutes} from 'date-fns';
 import {BsFillFileTextFill, BsRepeat, BsTrashFill, BsXLg} from 'react-icons/bs';
 import {cloneDeep, isEmpty} from 'lodash';
@@ -70,9 +70,9 @@ const CheckboxWrapper = styled.div`
    margin: 10px 0;
 `;
 
-type SingleSmall = {
+interface SingleSmall {
    small: boolean;
-};
+}
 
 const SingleOption = styled.div<SingleSmall>`
    width: ${({small}) => (small ? '22%' : '30%')};
@@ -183,11 +183,12 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
       handleSubmit,
       control,
       formState: {errors},
-      reset,
-      watch
+      reset
    } = useForm<IBookingTimeForm>();
 
-   const {startHour: start, endHour: end, cyclical} = watch();
+   const start = useWatch({control, name: 'startHour'});
+   const end = useWatch({control, name: 'endHour'});
+   const cyclical = useWatch({control, name: 'cyclical'});
 
    /**
     * Function add new time to booking time state.
@@ -266,7 +267,7 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
     *
     * @param status
     */
-   const handlerDisabled = (status: string): boolean =>
+   const handlerDisabled = (status: BOOKING_STATUS): boolean =>
       status !== BOOKING_STATUS.INITIAL || isNumber(editedIndex) || disabled;
 
    /**
@@ -497,7 +498,7 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                   bookingTime.map((sbt, index) => (
                      <DisplaySelectedTimeItem
                         key={index}
-                        className={`${handlerStyleClasses(sbt, index)}`}>
+                        className={handlerStyleClasses(sbt, index)}>
                         <RecordDetailSpan>
                            <strong>Kiedy: </strong>
                            {modelDisplayValue('day', sbt.day)}

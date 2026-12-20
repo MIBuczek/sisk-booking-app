@@ -53,9 +53,7 @@ interface ICSVHeaders {
    key: CSVReportKeys;
 }
 
-type CSVReportData = {
-   [x in CSVReportKeys]: string;
-};
+type CSVReportData = Record<CSVReportKeys, string>;
 
 export type {
    ISummaryClientBookings,

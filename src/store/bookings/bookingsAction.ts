@@ -53,7 +53,7 @@ export const fetchingBookings = (): IBookingsAction => ({
  * @returns {IBookingsAction}
  */
 export const fetchingBookingsDone = (
-   type: string,
+   type: BOOKING_STATE,
    bookings: IBooking[],
    selectedLoadedPeriod: string
 ): IBookingsAction => ({

@@ -1,4 +1,4 @@
-import {SIZE_OPTIONS} from 'utils';
+import {BUILDING_STATE, SIZE_OPTIONS} from 'utils';
 import {IPayload} from 'models';
 
 interface IExtraBuilding {
@@ -21,8 +21,10 @@ interface IBuildingPayload extends IPayload {
    buildings: IBuilding[];
 }
 
+// Redux's UnknownAction requires the implicit index signature that only a type alias gets.
+// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
 type IBuildingAction = {
-   type: string;
+   type: BUILDING_STATE;
    payload: IBuildingPayload;
 };
 

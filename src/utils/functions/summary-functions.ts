@@ -60,7 +60,7 @@ const generateReservationSummary = (
 ): ISummaryClientBookings => {
    const initialAllReservationsState = cloneDeep(initialState);
    allClientReservations.forEach((r) => {
-      if (Array.isArray(initialAllReservationsState[`${r.city}`])) {
+      if (Array.isArray(initialAllReservationsState[r.city])) {
          const {
             payment,
             extraOptions,
@@ -106,7 +106,7 @@ const generateReservationSummary = (
             building
          };
 
-         initialAllReservationsState[`${r.city}`] = [
+         initialAllReservationsState[r.city] = [
             ...(initialAllReservationsState[r.city] as IBookedTime[]),
             {generalBookingDetails, bookingTimeDetails}
          ];
@@ -122,7 +122,7 @@ const generateReservationSummary = (
  * @returns {Object}
  * */
 const changeObjectShape = (keys: string[], obj: IBooking | IClient) =>
-   keys.reduce((acc: {[x: keyof IBooking | keyof IClient]: string}, key) => {
+   keys.reduce((acc: Record<keyof IBooking | keyof IClient, string>, key) => {
       if (typeof obj[key] !== 'undefined') {
          acc[key] = String(obj[key]);
       } else {
@@ -149,14 +149,16 @@ const csvClientSummary = (
    fromMonth: Date,
    toMonth: Date
 ): CSVReportData[] => {
-   const formattedClient = changeObjectShape(csvClientKeys, currentClient) as {
-      [x in CSVClientKeys]: string;
-   };
+   const formattedClient = changeObjectShape(csvClientKeys, currentClient) as Record<
+      CSVClientKeys,
+      string
+   >;
 
    return allClientReservations.reduce((acc: CSVReportData[], booking) => {
-      const formattedBooking = changeObjectShape(csvBookingKeys, booking) as {
-         [x in CSVBookingKeys]: string;
-      };
+      const formattedBooking = changeObjectShape(csvBookingKeys, booking) as Record<
+         CSVBookingKeys,
+         string
+      >;
 
       booking.bookingTime.forEach((bt) => {
          const bookingDate = new Date(bt.day);

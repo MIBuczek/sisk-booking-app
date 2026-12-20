@@ -79,21 +79,12 @@ export default [
             {allowInterfaces: 'with-single-extends'}
          ],
 
-         // Rules enabled by airbnb-extended's type-checked preset that the
-         // previous airbnb-typescript setup did not enforce. Adopting them is a
-         // code refactor, tracked in #91.
-         '@typescript-eslint/array-type': 'off',
-         '@typescript-eslint/consistent-indexed-object-style': 'off',
-         '@typescript-eslint/consistent-type-definitions': 'off',
-         '@typescript-eslint/no-inferrable-types': 'off',
-         '@typescript-eslint/no-unnecessary-template-expression': 'off',
-         '@typescript-eslint/no-unnecessary-type-arguments': 'off',
-         '@typescript-eslint/no-unnecessary-type-assertion': 'off',
-         '@typescript-eslint/no-unsafe-enum-comparison': 'off',
-         '@typescript-eslint/prefer-function-type': 'off',
-         'react-hooks/incompatible-library': 'off',
-         'react-hooks/set-state-in-effect': 'off',
-         'react-hooks/use-memo': 'off'
+         // Still off after #91: ten effects call setState synchronously
+         // (PrepareStore, Cookies, Bookings, Clients, Calender, Building,
+         // RecordOpenItem and the booking modals). Fixing them means deriving
+         // that state instead of storing it, which changes behaviour, so it
+         // needs its own issue. See AGENTS.md.
+         'react-hooks/set-state-in-effect': 'off'
       }
    },
    prettierRecommended

@@ -260,7 +260,7 @@ const Bookings: React.FunctionComponent<IProps> = ({mainState}) => {
    return (
       <BookingsWrapper>
          <BookingsHeader>
-            Lista Rezerwacji <span>{`${selectedLoadedPeriod}`}</span>
+            Lista Rezerwacji <span>{selectedLoadedPeriod}</span>
          </BookingsHeader>
          {(errorBooking || errorUser) && <ErrorMsgServer innerText={errorBooking || errorUser} />}
          <RecordsActionContent>

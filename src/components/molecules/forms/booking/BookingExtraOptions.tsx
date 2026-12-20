@@ -1,7 +1,7 @@
 import {DataPickerField} from 'components/atoms/DatapickerField';
 import Label from 'components/atoms/Label';
 import * as React from 'react';
-import {Controller, SubmitHandler, useForm} from 'react-hook-form';
+import {Controller, SubmitHandler, useForm, useWatch} from 'react-hook-form';
 import {fadeIn} from 'style/animation';
 import styled from 'styled-components';
 import {setHours, setMinutes} from 'date-fns';
@@ -142,8 +142,9 @@ const BookingExtraOptions: React.FunctionComponent<IProps> = ({
    disabled
 }): React.JSX.Element => {
    const [editedIndex, setEditedIndex] = React.useState<number | undefined>(undefined);
-   const {handleSubmit, control, watch, reset} = useForm<IExtraOptionForm>();
-   const {lights: lightValue, toilets: toiletsValue} = watch();
+   const {handleSubmit, control, reset} = useForm<IExtraOptionForm>();
+   const lightValue = useWatch({control, name: 'lights'});
+   const toiletsValue = useWatch({control, name: 'toilets'});
 
    const anyOptionSelected = !(lightValue || toiletsValue);
 

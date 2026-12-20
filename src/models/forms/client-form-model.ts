@@ -1,7 +1,8 @@
 import {TSelect} from 'models';
+import {CLIENT_TYPE} from 'utils';
 
 interface IClientForm {
-   type: TSelect;
+   type: TSelect<CLIENT_TYPE>;
    nick: string;
    name: string;
    contactPerson: string;

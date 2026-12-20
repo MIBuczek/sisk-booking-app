@@ -159,7 +159,7 @@ interface IProps {
    isEmployee: boolean;
    recordProperty: string[];
    recordPropertyDetails: string[];
-   recordPropertyDisplayMap: {[x: string]: string};
+   recordPropertyDisplayMap: Record<string, string>;
    currentRecord: IClient | IBooking;
    hasConflicts: boolean;
    records: (IClient | IBooking)[];

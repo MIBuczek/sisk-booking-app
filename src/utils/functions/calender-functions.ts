@@ -133,7 +133,7 @@ const prepareCalenderItem = (itemTitle: string, booking: IBooking, index: number
       bookedSize: `${size}`,
       start: `${formatCalenderDate(day)}${formatDisplayTime(startHour)}`,
       end: `${formatCalenderDate(day)}${formatDisplayTime(endHour)}`,
-      backgroundColor: `${generateStatusBackground(accepted, status)}`,
+      color: `${generateStatusBackground(accepted, status)}`,
       itemIndex: index,
       accepted
    };

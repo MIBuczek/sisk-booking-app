@@ -2,14 +2,7 @@ import Button from 'components/atoms/Button';
 import Header from 'components/atoms/Header';
 import MultipleRecords from 'components/atoms/MultipleRecords';
 import ClientForm from 'components/molecules/forms/client/ClientForm';
-import {
-   IBooking,
-   IClient,
-   IDeleteHandler,
-   IEditHandler,
-   instanceOfClients,
-   IReduxState
-} from 'models';
+import {IClient, IDeleteHandler, IEditHandler, instanceOfClients, IReduxState} from 'models';
 import * as React from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import {closeModal, deleteClient, openModal} from 'store';
@@ -77,7 +70,6 @@ const OpenClientModalButton = styled(Button)`
  * @returns {React.JSX.Element}
  */
 const Clients = (): React.JSX.Element => {
-   const [clientList, setClientList] = React.useState<IClient[]>([]);
    const [isEditing, setIsEditing] = React.useState(false);
    const [editedItemIndex, setEditedItemIndex] = React.useState<number | undefined>(undefined);
    const [deleteItemIndex, setDeleteItemIndex] = React.useState<number | undefined>(undefined);
@@ -92,19 +84,12 @@ const Clients = (): React.JSX.Element => {
    } = useSelector((state: IReduxState) => state);
 
    /**
-    * Function to handle the client list. It is related to search input field.
-    * @param searchResults
-    * @param phase
+    * Client list narrowed by the search input field.
     */
-   const clientListHandler = (searchResults: (IClient | IBooking)[], phase: string): void => {
-      if (searchResults.length && instanceOfClients(searchResults)) {
-         setClientList(searchResults);
-         setSearchPhase(phase);
-      } else {
-         setClientList([]);
-         setSearchPhase(phase);
-      }
-   };
+   const clientList = React.useMemo((): IClient[] => {
+      const searched = searchSelectedContent(clients, 'name', searchPhase);
+      return searched.length && instanceOfClients(searched) ? searched : [];
+   }, [clients, searchPhase]);
 
    /**
     * Function to handle edited client data and set related data into client form.
@@ -136,10 +121,6 @@ const Clients = (): React.JSX.Element => {
       if (typeof deleteItemIndex === 'undefined') return;
       const currentClient = clientList[deleteItemIndex];
       if (currentClient.id) dispatch(deleteClient(currentClient.id));
-      clientListHandler(
-         clientList.filter((c) => c.id !== currentClient.id),
-         searchPhase
-      );
       initialClientState();
       dispatch(closeModal());
    };
@@ -161,16 +142,6 @@ const Clients = (): React.JSX.Element => {
       setDeleteItemIndex(undefined);
    };
 
-   const handlerEffectCallBack = (): void => {
-      const currentClientList = searchSelectedContent(clients, 'name', searchPhase);
-      clientListHandler(currentClientList, searchPhase);
-   };
-
-   /**
-    * Effect to refresh view after search on table.
-    */
-   React.useEffect(handlerEffectCallBack, [clients]);
-
    return (
       <CalenderWrapper>
          <ClientHeader>Najemcy</ClientHeader>
@@ -181,7 +152,7 @@ const Clients = (): React.JSX.Element => {
                placeholder="Wyszukaj najemce"
                searchContent={clients}
                searchProperty="name"
-               searchContentHandler={clientListHandler}
+               searchContentHandler={(_results, phase) => setSearchPhase(phase)}
             />
             {adminCredentials(user) && (
                <OpenClientModalButton onClick={() => dispatch(openModal(MODAL_TYPES.CLIENT))}>

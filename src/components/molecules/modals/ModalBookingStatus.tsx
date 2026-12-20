@@ -46,17 +46,12 @@ const ModalBookingStatus: React.FunctionComponent<IProps> = ({
    editedItemIndex,
    editedSubItemIndex
 }): React.JSX.Element => {
-   const [currentBooking, setCurrentBooking] = React.useState<IBooking | undefined>(undefined);
+   const currentBooking =
+      isNil(editedItemIndex) || isNil(editedSubItemIndex)
+         ? undefined
+         : bookingsList[editedItemIndex];
 
    const dispatch = useDispatch();
-
-   /**
-    * Function to handle edition selected time into available booking list
-    */
-   const editBookingStatusHandler = (): void => {
-      if (isNil(editedItemIndex) || isNil(editedSubItemIndex)) return;
-      setCurrentBooking(bookingsList[editedItemIndex]);
-   };
 
    /**
     * Function to dispatch update booking action with additional new booking time status
@@ -65,16 +60,6 @@ const ModalBookingStatus: React.FunctionComponent<IProps> = ({
    const submitHandler = (updatedBooking: IBooking): void => {
       dispatch(updateBooking(updatedBooking, true, false));
    };
-
-   /**
-    * Effect to refresh component state during component initialization
-    */
-   React.useEffect(() => {
-      editBookingStatusHandler();
-      return () => {
-         setCurrentBooking(undefined);
-      };
-   }, []);
 
    return (
       <BookingStatusWrapper>

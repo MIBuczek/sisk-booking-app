@@ -52,7 +52,9 @@ const CookieParagraph = styled(Paragraph)`
  * @returns {React.JSX.Element | null}
  */
 const Cookies = (): React.JSX.Element | null => {
-   const [showInfo, setShowInfo] = React.useState(true);
+   const [showInfo, setShowInfo] = React.useState<boolean>(
+      (): boolean => !localStorage.getItem('cookies')
+   );
 
    /**
     * Function to set local storage if user accept cookies politic.
@@ -61,25 +63,6 @@ const Cookies = (): React.JSX.Element | null => {
       localStorage.setItem('cookies', 'false');
       setShowInfo(false);
    };
-
-   /**
-    * Function to get local storage and check if current user accept cookies politic.
-    */
-   const getLocalStorage = (): void => {
-      const userCookies: string | null = localStorage.getItem('cookies');
-      if (!userCookies) setShowInfo(true);
-      else setShowInfo(false);
-   };
-
-   /**
-    * Effect to check local storage has current user already accept it.
-    */
-   React.useEffect(() => {
-      getLocalStorage();
-      return () => {
-         setShowInfo(true);
-      };
-   }, []);
 
    if (!showInfo) return null;
 

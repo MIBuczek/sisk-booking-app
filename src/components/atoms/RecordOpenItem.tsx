@@ -116,24 +116,20 @@ const RecordOpenItem: React.FunctionComponent<IProps> = ({
    lastRecord,
    editHandler
 }): React.JSX.Element => {
-   const [conflictedItems, setConflictedItems] = React.useState<IBooking[]>([]);
+   const conflictedItems = React.useMemo(
+      (): IBooking[] =>
+         currentRecord.accepted
+            ? []
+            : checkSingleDayConflict(
+                 singleBooking,
+                 currentRecord.id,
+                 currentRecord.month,
+                 allRecords
+              ),
+      [currentRecord, singleBooking, allRecords]
+   );
 
    const dispatch = useDispatch();
-
-   /**
-    * Method to check single reservation conflict and set component state.
-    *
-    * @param {ISingleBookingDate} sbd
-    * @param {String} sbId
-    * @param {Number} sbMonth
-    */
-   const checkSingleConflict = (sbd: ISingleBookingDate, sbId = '', sbMonth = -1): void => {
-      if (currentRecord.accepted) {
-         setConflictedItems([]);
-      } else {
-         setConflictedItems(checkSingleDayConflict(sbd, sbId, sbMonth, allRecords));
-      }
-   };
 
    /**
     * Method to open conflict modal and set conflicted reservation in general store.
@@ -142,13 +138,6 @@ const RecordOpenItem: React.FunctionComponent<IProps> = ({
       dispatch(updateBookingConflicts(conflictedItems));
       dispatch(openModal(MODAL_TYPES.BOOKING_CONFLICTS));
    };
-
-   /**
-    * Effect to check on initialization has record conflict with other one.
-    */
-   React.useEffect(() => {
-      checkSingleConflict(singleBooking, currentRecord.id, currentRecord.month);
-   }, []);
 
    return (
       <SingleBookingTime className={conflictedItems.length ? 'conflict' : ''}>

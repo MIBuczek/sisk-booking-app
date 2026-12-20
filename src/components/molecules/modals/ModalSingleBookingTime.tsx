@@ -46,21 +46,16 @@ const ModalSingleBookingTime: React.FunctionComponent<IProps> = ({
    editedItemIndex,
    editedSubItemIndex
 }): React.JSX.Element => {
-   const [currentBooking, setCurrentBooking] = React.useState<IBooking | undefined>(undefined);
+   const currentBooking =
+      isNil(editedItemIndex) || isNil(editedSubItemIndex)
+         ? undefined
+         : bookingsList[editedItemIndex];
 
    const dispatch = useDispatch();
 
    const {
       currentUserStore: {user}
    } = useSelector((store: IReduxState) => store);
-
-   /**
-    * Function to update single booking time form state of already saved data.
-    */
-   const editBookingTimeHandler = (): void => {
-      if (isNil(editedItemIndex) || isNil(editedSubItemIndex)) return;
-      setCurrentBooking(bookingsList[editedItemIndex]);
-   };
 
    /**
     * Function to dispatch update booking action with edited booking time value.
@@ -70,16 +65,6 @@ const ModalSingleBookingTime: React.FunctionComponent<IProps> = ({
    const submitHandler = (updatedBooking: IBooking): void => {
       dispatch(updateBooking(updatedBooking, true, false));
    };
-
-   /**
-    * Set edited booking state for component.
-    */
-   React.useEffect(() => {
-      editBookingTimeHandler();
-      return () => {
-         setCurrentBooking(undefined);
-      };
-   }, []);
 
    return (
       <SingleBookingTimeWrapper>

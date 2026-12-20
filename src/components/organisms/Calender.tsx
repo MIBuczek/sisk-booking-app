@@ -178,7 +178,6 @@ const BookingCalender: React.FunctionComponent<IProps> = ({
    mainState,
    hasRights
 }): React.JSX.Element => {
-   const [events, setEvents] = React.useState<EventInput[]>([]);
    const [loading, setLoading] = React.useState(true);
 
    const dispatch = useDispatch();
@@ -188,34 +187,24 @@ const BookingCalender: React.FunctionComponent<IProps> = ({
    } = useSelector((state: IReduxState) => state);
 
    /**
-    * Function create event into full calendar component.
+    * Calendar events built from the bookings of the picked city and building.
     * Event is related to the user or admin view.
     */
-   const createEvents = (): void => {
-      if (!mainState) return;
-      const calenderEvents = bookings.reduce(
-         (acc: EventInput[], booking: IBooking): EventInput[] => {
-            const {city, building} = mainState;
-            if (city.value === booking.city && building.value === booking.building) {
-               booking.bookingTime.forEach((bt, index) => {
-                  const itemTitle = hasRights ? booking.person : booking.nick || 'Rezerwacja';
-                  if (bt.status !== BOOKING_STATUS.QUIT) {
-                     acc.push(prepareCalenderItem(itemTitle, booking, index));
-                  }
-               });
-            }
-            return acc;
-         },
-         []
-      );
-      setLoading(true);
-      setEvents(calenderEvents);
-
-      /* Case to refresh calendar view */
-      setTimeout(() => {
-         setLoading(false);
-      }, 1000);
-   };
+   const events = React.useMemo((): EventInput[] => {
+      if (!mainState) return [];
+      return bookings.reduce((acc: EventInput[], booking: IBooking): EventInput[] => {
+         const {city, building} = mainState;
+         if (city.value === booking.city && building.value === booking.building) {
+            booking.bookingTime.forEach((bt, index) => {
+               const itemTitle = hasRights ? booking.person : booking.nick || 'Rezerwacja';
+               if (bt.status !== BOOKING_STATUS.QUIT) {
+                  acc.push(prepareCalenderItem(itemTitle, booking, index));
+               }
+            });
+         }
+         return acc;
+      }, []);
+   }, [mainState, bookings, hasRights]);
 
    /**
     * Full calendar event to get data and get current booking data from the store.
@@ -232,16 +221,6 @@ const BookingCalender: React.FunctionComponent<IProps> = ({
          dispatch(openModal(MODAL_TYPES.BOOKINGS_CALENDER_STATUS));
       }
    };
-
-   /**
-    * Refresh view component after any mainState or bookings changes.
-    */
-   React.useEffect(() => createEvents(), [mainState, bookings]);
-
-   /**
-    * Refresh view component after changes on events.
-    */
-   React.useEffect(() => undefined, [events]);
 
    /**
     * Block initial view go get final events objects.

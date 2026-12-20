@@ -79,10 +79,13 @@ const BookingSingleTimeForm: React.FunctionComponent<IProps> = ({
    hasRights,
    submitHandler
 }): React.JSX.Element => {
+   const bookingTime = currentBooking.bookingTime[bookingTimeIndex];
+
    const [displayConfirmation, setDisplayConfirmation] = React.useState(false);
    const [bookingData, setBookingData] = React.useState<IBooking | undefined>(undefined);
-   const [errorMsg, setErrorMsg] = React.useState<string | undefined>(undefined);
-   const [blockEdition, setBlockEdition] = React.useState<boolean>(false);
+   const [blockEdition, setBlockEdition] = React.useState<boolean>(
+      bookingTime.status !== BOOKING_STATUS.INITIAL
+   );
 
    const dispatch = useDispatch();
 
@@ -91,19 +94,16 @@ const BookingSingleTimeForm: React.FunctionComponent<IProps> = ({
       formState: {errors},
       control,
       reset
-   } = useForm<ISingleBookingDate>({defaultValues: {...BOOKING_SINGLE_TIME_INITIAL_VALUE}});
+   } = useForm<ISingleBookingDate>({
+      defaultValues: {
+         day: bookingTime.day,
+         startHour: bookingTime.startHour,
+         endHour: bookingTime.endHour
+      }
+   });
 
    const start = useWatch({control, name: 'startHour'});
    const end = useWatch({control, name: 'endHour'});
-
-   /**
-    * Function to update initial form state of already saved data.
-    */
-   const editSingleBookingTimeHandler = (): void => {
-      const {day, startHour, endHour, status} = currentBooking.bookingTime[bookingTimeIndex];
-      if (status !== BOOKING_STATUS.INITIAL) setBlockEdition(true);
-      reset({day, startHour, endHour});
-   };
 
    /**
     * Function to submit additional status form fields.
@@ -159,26 +159,14 @@ const BookingSingleTimeForm: React.FunctionComponent<IProps> = ({
    const handlerDisabled = (): boolean => blockEdition || !hasRights || displayConfirmation;
 
    /**
-    * Function to handle time errors in booking time form.
+    * Time order error derived from the watched start and end fields.
     */
-   const handlerTimeError = (): void => {
-      if (!start || !end) return;
-      if (start.getTime() - end.getTime() > 50) {
-         setErrorMsg('Godzina zakończenia nie może być niższa badz równa godziny rozpoczęcia');
-         return;
-      }
-      setErrorMsg(undefined);
-   };
-
-   /**
-    * Set edited booking time form component state.
-    */
-   React.useEffect(() => editSingleBookingTimeHandler(), []);
-
-   /**
-    * Refresh view after any changes on start end time selection.
-    */
-   React.useEffect(() => handlerTimeError(), [start, end]);
+   const errorMsg = React.useMemo((): string | undefined => {
+      if (!start || !end) return undefined;
+      return start.getTime() - end.getTime() > 50
+         ? 'Godzina zakończenia nie może być niższa badz równa godziny rozpoczęcia'
+         : undefined;
+   }, [start, end]);
 
    return (
       <>

@@ -177,7 +177,6 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
 }): React.JSX.Element => {
    const [editedIndex, setEditedIndex] = React.useState<number | undefined>(undefined);
    const [errorMsg, setErrorMsg] = React.useState<string | undefined>(undefined);
-   const [warningMsg, setWarningMsg] = React.useState<string | undefined>(undefined);
 
    const {
       handleSubmit,
@@ -284,40 +283,24 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
    };
 
    /**
-    * Function to handle time errors in booking time form.
+    * Time order error derived from the watched start and end fields.
     */
-   const handlerTimeError = (): void => {
-      if (!start || !end) return;
-      if (start.getTime() - end.getTime() > 50) {
-         setErrorMsg('Godzina zakończenia nie może być niższa badz równa godziny rozpoczęcia');
-         return;
-      }
-      setErrorMsg(undefined);
-   };
+   const timeError = React.useMemo((): string | undefined => {
+      if (!start || !end) return undefined;
+      return start.getTime() - end.getTime() > 50
+         ? 'Godzina zakończenia nie może być niższa badz równa godziny rozpoczęcia'
+         : undefined;
+   }, [start, end]);
 
    /**
-    * Function to handle booking time conflicts.
+    * Conflict warning derived from the selected booking times.
     */
-   const handleConflictError = (): void => {
+   const warningMsg = React.useMemo((): string | undefined => {
       const hasConflict = bookingTime.some((bt, index) =>
          checkNewAddedBookingTimeConflicts(bt, index, bookingTime)
       );
-      if (hasConflict) {
-         setWarningMsg('Niektóre godziny rezerwacji konfliktują ze sobą');
-         return;
-      }
-      setWarningMsg(undefined);
-   };
-
-   /**
-    * Refresh view after any changes on start end time selection.
-    */
-   React.useEffect(() => handlerTimeError(), [start, end]);
-
-   /**
-    * Refresh after bookingTime changes has any time conflict.
-    */
-   React.useEffect(() => handleConflictError(), [bookingTime]);
+      return hasConflict ? 'Niektóre godziny rezerwacji konfliktują ze sobą' : undefined;
+   }, [bookingTime]);
 
    return (
       <TimeWrapper>
@@ -331,7 +314,7 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                   />
                )}
                {warningMsg && <WarningMsg innerText={warningMsg} className="" />}
-               {errorMsg && <ErrorMsg innerText={errorMsg} />}
+               {(timeError || errorMsg) && <ErrorMsg innerText={timeError || errorMsg} />}
             </TimeOptionHeader>
             <TimeOptionsForm>
                <CheckboxWrapper>
@@ -488,7 +471,9 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                   {errors.endHour && <ErrorMsg innerText={errors.endHour.message} />}
                </SingleOption>
                <ButtonWrapper small={false}>
-                  <RoundButton disabled={!!errorMsg || disabled} onClick={handleSubmit(onSubmit)}>
+                  <RoundButton
+                     disabled={!!(timeError || errorMsg) || disabled}
+                     onClick={handleSubmit(onSubmit)}>
                      {isNumber(editedIndex) ? <BsRepeat /> : <BsXLg />}
                   </RoundButton>
                </ButtonWrapper>

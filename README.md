@@ -169,7 +169,7 @@ Every pull request and every push to `main` runs the same checks in GitHub Actio
 npm ci              # install exactly what package-lock.json pins
 npm run lint        # eslint 9 with the flat config in eslint.config.mjs
 npm run format:check
-npm run typecheck   # tsc --noEmit
+npm run typecheck   # tsc --noEmit with the native TypeScript 7 compiler
 npm run build       # production build
 npm audit --omit=dev --audit-level=high   # no high or critical advisories in production deps
 ```
@@ -178,6 +178,10 @@ npm audit --omit=dev --audit-level=high   # no high or critical advisories in pr
 
 The lint config runs the `eslint-config-airbnb-extended` type-checked preset together with
 the React Compiler rules; `AGENTS.md` documents the conventions it enforces.
+
+TypeScript is installed twice through npm aliases: `typescript` resolves to
+`@typescript/typescript6`, the 6.0 API that typescript-eslint and editors import, and
+`@typescript/native` provides the TypeScript 7 `tsc` binary used by `npm run typecheck`.
 
 Dependency updates are automated with Dependabot (`.github/dependabot.yml`): minor and patch
 updates arrive weekly as a single grouped PR per ecosystem, majors arrive one PR each and are

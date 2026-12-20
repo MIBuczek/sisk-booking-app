@@ -10,7 +10,7 @@ Vite 8 + React 19 + TypeScript 6 booking calendar for SISK.
 - `npm run preview` - serve `dist/` on port 3000
 - `npm run lint` - eslint 9 with the flat config in `eslint.config.mjs` (used by CI)
 - `npm run lint:fix` - same, with `--fix`
-- `npm run typecheck` - `tsc --noEmit` (used by CI)
+- `npm run typecheck` - `tsc --noEmit` with the native TypeScript 7 compiler (used by CI). `npx tsc6 --noEmit` runs the 6.0 API compiler that eslint and editors use, for comparison.
 - `npm run format` - prettier `--write .` (reformats the whole repo; avoid in unrelated changes)
 - `npm run isready` - format, lint, build and `firebase deploy --only hosting`
 - `npm run docker:build` / `npm run docker:up` - build the multi-stage image and serve it on port 3000 (see Containers)
@@ -38,7 +38,7 @@ Automation lives in `.github/dependabot.yml`. Dependabot is used instead of Reno
 - Weekly on Monday: minor and patch updates arrive as one grouped PR per ecosystem (`minor-and-patch` for npm, `actions` for workflows). Every major gets its own PR.
 - `.github/workflows/dependabot-auto-merge.yml` runs `gh pr merge --auto --squash` for `version-update:semver-patch` only, so the merge waits for the "Lint, typecheck and build" check. It needs the repository setting `allow_auto_merge`.
 - Majors are never auto-merged. Handle one at a time: open an issue, branch, upgrade, run `format:check`, `lint`, `typecheck`, `build` plus a dev-server or container smoke test, then merge with `Closes #N`.
-- Ignored majors: `@types/node` (stays on the Node runtime major), `typescript` (7 is evaluated in #92), `react`/`react-dom` (runtime and types have to move together).
+- Ignored majors: `@types/node` (stays on the Node runtime major), `typescript` and `@typescript/native` (the 6.0 API / native 7 split is a manual migration, see Dependency constraints), `react`/`react-dom` (runtime and types have to move together).
 
 ### Audit budget
 
@@ -70,7 +70,9 @@ The CI job ends with `npm audit --omit=dev --audit-level=high` and copies the re
 - Source imports are bare (`components/...`, `models`, `utils`). `tsconfig.json` maps each `src` top-level directory with `paths` relative to the repository root (TypeScript 6 deprecates `baseUrl`), and Vite picks the same map up via `resolve.tsconfigPaths`. A new top-level `src` directory needs an entry in that map.
 - TypeScript 6 no longer auto-includes `node_modules/@types/*`: only the packages listed in `types` contribute globals, and the project lists none. Browser code must therefore avoid Node globals - use `import.meta.env` (`PROD`, `VITE_*`) instead of `process.env`. `@types/node` stays installed for tooling that runs under Node.
 - `moduleResolution` is `bundler`, which is what Vite's own resolution does and what `import.meta` needs. `vite.config.mts` sits outside the TS project, so it is ignored by both `tsc` and eslint.
-- TypeScript 7 (the native compiler) is the next hop; 6.0.3 still ships the JS implementation.
+- TypeScript is installed twice through npm aliases, as the 7.0 release notes recommend: `typescript` is `npm:@typescript/typescript6`, the package that still ships the 6.0 JavaScript API for typescript-eslint and editors, and `@typescript/native` is `npm:typescript@^7`, the native compiler behind the `tsc` binary. `typescript@7` exports only `version` at its package root, so nothing may `import` it as a compiler API; `typescript6` exposes just `tsc6`, which leaves `tsc` to the native binary.
+- `npm run typecheck` therefore runs the native compiler (about 1s against 5s for 6.0.3 on this codebase) while `npm run lint` still parses through the 6.0 API. Both report the same result; check them together when a type error is disputed.
+- `target` is `es2022`, matching Vite 8's `baseline-widely-available` output. `lib` stays `esnext` because nothing is emitted by `tsc` - Vite and rolldown decide the runtime syntax.
 - Vite does not run autoprefixer and the `browserslist` field was dropped with CRA. Add postcss + autoprefixer if older browsers need prefixed CSS.
 - `@fullcalendar/react` is v7: a headless rewrite where plugins are merged into subpath exports. Import the React package plus the plugins you use (`@fullcalendar/react/list`, `/daygrid`, `/timegrid`, `/interaction`), the theme as a plugin (`@fullcalendar/react/themes/classic`) and its stylesheets (`/skeleton.css`, `/themes/classic/theme.css`, `/themes/classic/palette.css`). Locales are objects (`@fullcalendar/react/locales/pl`) passed to the `locale` prop, not names.
 - v7 events take Temporal values; `temporal-polyfill` supplies `Temporal` and `src/utils/functions/calender-functions.ts` only builds `YYYY-MM-DDTHH:mm:ss` strings. Set `timeZone="local"` and `Temporal` parses those strings as wall-clock time. Do not switch to `Date` objects or UTC strings, they shift every booking by the UTC offset.

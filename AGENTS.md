@@ -13,12 +13,26 @@ Vite 8 + React 19 + TypeScript 6 booking calendar for SISK.
 - `npm run typecheck` - `tsc --noEmit` (used by CI)
 - `npm run format` - prettier `--write .` (reformats the whole repo; avoid in unrelated changes)
 - `npm run isready` - format, lint, build and `firebase deploy --only hosting`
+- `npm run docker:build` / `npm run docker:up` - build the multi-stage image and serve it on port 3000 (see Containers)
 
 Commits run `lint-staged` from a husky 9 pre-commit hook (`.husky/pre-commit`): prettier and `eslint --fix` on staged files only. `HUSKY=0 git commit` skips it.
 
 ## CI
 
 `.github/workflows/ci.yml` runs `npm ci`, `format:check`, `lint`, `typecheck` and `build` on Node 24 for every PR and push to `main`.
+
+## Runtime
+
+- Node 24 is the supported runtime: `.nvmrc` pins it and `package.json` declares `"engines": {"node": ">=24"}`. Vite 8 itself would accept `^20.19`/`>=22.12`, but the repo standardises on 24 (that is also what CI and the Docker build stage use).
+- `.env` interpolates `$npm_package_name` / `$npm_package_version`, so it is expanded by npm, not by Vite. Build through `npm run build` / `npm start`; a bare `vite build` bakes empty strings into the footer version.
+
+## Containers
+
+- `Dockerfile` is multi-stage: `node:24-alpine` runs `npm ci` (`HUSKY=0`, the hook has no git repo to install into) and `npm run build`, then `nginx:alpine` serves only the copied `dist/`. Nothing from the build stage - no Node, no `node_modules` - reaches the runtime image.
+- `nginx.conf` replaces the default site config: `try_files` fallback to `index.html` (hash routing means only the shell is needed), gzip for css/js/json/svg, `immutable` caching for `/assets/` (Vite fingerprints those names) and `no-cache` for `index.html` so a deploy is picked up.
+- `docker compose` publishes the container's port 80 on host 3000, matching the dev server. It no longer bind-mounts the source over the built assets.
+- Compose also reads `.env` for interpolation, so running `docker compose ...` directly warns about unset `npm_package_*`. Use `npm run docker:build` / `npm run docker:up`, where npm supplies those variables.
+- `firebase.json` and `.firebaserc` are gitignored on purpose, so hosting config stays local. If `npm run isready` deploys, the local `firebase.json` must point `public` at `dist/` (it was `build/` before the Vite migration).
 
 ## Dependency constraints
 

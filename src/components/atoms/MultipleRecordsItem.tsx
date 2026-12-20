@@ -244,15 +244,13 @@ const MultipleRecordItem: React.FunctionComponent<IProps> = ({
                                     currentPage,
                                     postPerPage
                                  })
-                              }
-                           >
+                              }>
                               <BsFillFileEarmarkTextFill />
                            </ListItemBtn>
                            <ListItemBtn
                               onClick={() =>
                                  deleteHandler({itemIndex: index, currentPage, postPerPage})
-                              }
-                           >
+                              }>
                               <BsTrashFill />
                            </ListItemBtn>
                         </>

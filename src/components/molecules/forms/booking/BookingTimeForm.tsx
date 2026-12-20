@@ -497,8 +497,7 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                   bookingTime.map((sbt, index) => (
                      <DisplaySelectedTimeItem
                         key={index}
-                        className={`${handlerStyleClasses(sbt, index)}`}
-                     >
+                        className={`${handlerStyleClasses(sbt, index)}`}>
                         <RecordDetailSpan>
                            <strong>Kiedy: </strong>
                            {modelDisplayValue('day', sbt.day)}
@@ -514,14 +513,12 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                         <RecordDetailsBtnPanel>
                            <RoundButton
                               disabled={handlerDisabled(sbt.status)}
-                              onClick={(e) => editBookingTime(e, index)}
-                           >
+                              onClick={(e) => editBookingTime(e, index)}>
                               <BsFillFileTextFill />
                            </RoundButton>
                            <RoundButton
                               disabled={handlerDisabled(sbt.status)}
-                              onClick={(e) => deleteBookingTime(e, index)}
-                           >
+                              onClick={(e) => deleteBookingTime(e, index)}>
                               <BsTrashFill />
                            </RoundButton>
                         </RecordDetailsBtnPanel>

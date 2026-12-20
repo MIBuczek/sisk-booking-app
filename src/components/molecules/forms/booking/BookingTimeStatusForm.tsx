@@ -248,8 +248,7 @@ const BookingTimeStatusForm: React.FunctionComponent<IProp> = ({
                   <Button
                      role="button"
                      onClick={handleSubmit(onSubmit)}
-                     disabled={!hasRights || !currentBooking.accepted}
-                  >
+                     disabled={!hasRights || !currentBooking.accepted}>
                      Potwierdz
                   </Button>
                )}

@@ -561,8 +561,7 @@ const Summary = (): JSX.Element => {
                   data={generateReportForAllClients(fromMonth, toMonth)}
                   headers={csvFileHeaders}
                   filename={generateFileName(true, fromMonth, toMonth)}
-                  separator=";"
-               >
+                  separator=";">
                   Pobierz raport [.csv]
                   <BsFileEarmarkRuledFill style={{...pdfIconStyles, color: '#FFF'}} />
                </CSVAllClients>
@@ -634,8 +633,7 @@ const Summary = (): JSX.Element => {
                         data={csvReportData}
                         headers={csvFileHeaders}
                         filename={generateFileName(false, fromMonth, toMonth)}
-                        separator=";"
-                     >
+                        separator=";">
                         Pobierz plik [.csv]
                         <BsFileEarmarkRuledFill style={{...pdfIconStyles, color: '#FFF'}} />
                      </CSVButton>

@@ -191,8 +191,7 @@ const RecordOpenItem: React.FunctionComponent<IProps> = ({
                         currentPage,
                         postPerPage
                      })
-                  }
-               >
+                  }>
                   <BsFillFileEarmarkTextFill />
                </ListItemBtn>
                <ListItemBtn
@@ -207,8 +206,7 @@ const RecordOpenItem: React.FunctionComponent<IProps> = ({
                         currentPage,
                         postPerPage
                      })
-                  }
-               >
+                  }>
                   <BsFillCheckSquareFill />
                </ListItemBtn>
             </ButtonWrapper>

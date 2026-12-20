@@ -185,16 +185,14 @@ const TopNav = (): JSX.Element => {
                <li>
                   <NavigationLink
                      to={authStore.auth?.uid ? 'admin' : '/'}
-                     className={({isActive}) => `nav-link ${isActive ? ' active' : ''}`}
-                  >
+                     className={({isActive}) => `nav-link ${isActive ? ' active' : ''}`}>
                      Kalendarz Rezerwacji
                   </NavigationLink>
                </li>
                <li>
                   <NavigationLink
                      to="contact"
-                     className={({isActive}) => `nav-link ${isActive ? ' active' : ''}`}
-                  >
+                     className={({isActive}) => `nav-link ${isActive ? ' active' : ''}`}>
                      Kontakt
                   </NavigationLink>
                </li>
@@ -208,8 +206,7 @@ const TopNav = (): JSX.Element => {
                   {!authStore.auth && (
                      <NavigationLink
                         to="login"
-                        className={({isActive}) => `nav-link ${isActive ? ' active' : ''}`}
-                     >
+                        className={({isActive}) => `nav-link ${isActive ? ' active' : ''}`}>
                         <BsPersonFill />
                      </NavigationLink>
                   )}
@@ -219,8 +216,7 @@ const TopNav = (): JSX.Element => {
                      <NavButton
                         role="button"
                         className="btn"
-                        onClick={() => dispatch(logOutUser())}
-                     >
+                        onClick={() => dispatch(logOutUser())}>
                         {user?.name}
                         <BsPower />
                      </NavButton>

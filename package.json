@@ -9,6 +9,7 @@
     "docker:build": "docker compose build",
     "docker:up": "docker compose up",
     "format": "prettier --config .prettierrc --write .",
+    "format:check": "prettier --config .prettierrc --check .",
     "lint": "eslint --fix --ext .js,.jsx,.ts,.tsx src --color",
     "lint:check": "eslint --ext .js,.jsx,.ts,.tsx src",
     "typecheck": "tsc --noEmit",
@@ -81,12 +82,10 @@
     "eslint-config-prettier": "^8.5.0",
     "eslint-plugin-import": "^2.25.4",
     "eslint-plugin-jsx-a11y": "^6.5.1",
-    "eslint-plugin-prettier": "^4.0.0",
+    "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react": "^7.29.4",
     "eslint-plugin-react-hooks": "^4.4.0",
     "husky": "^8.0.3",
-    "prettier": "^2.8.8",
-    "prettier-eslint": "^15.0.1",
-    "prettier-eslint-cli": "^7.1.0"
+    "prettier": "^3.10.3"
   }
 }

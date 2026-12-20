@@ -111,8 +111,7 @@ const Checkbox: React.FC<IProps> = ({
 }): JSX.Element => (
    <CheckboxContainer
       className={className}
-      onClick={() => changeHandler(disabled ? checked : !checked, name)}
-   >
+      onClick={() => changeHandler(disabled ? checked : !checked, name)}>
       <HiddenCheckbox checked={checked} disabled={disabled} name={name} type="checkbox" readOnly />
       <StyledCheckbox isAccepted={name === 'accepted'} checked={checked} disabled={disabled}>
          <Icon viewBox="0 0 24 24">

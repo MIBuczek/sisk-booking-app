@@ -170,15 +170,13 @@ const SideNav: React.FunctionComponent<IProps> = ({
                <ButtonIcon
                   className={setActiveTab(ADMIN_TABS.CALENDER)}
                   role="button"
-                  onClick={() => tabHandler(ADMIN_TABS.CALENDER)}
-               >
+                  onClick={() => tabHandler(ADMIN_TABS.CALENDER)}>
                   <BsFillCalendar2DateFill style={iconStyle} /> KALENDARZ
                </ButtonIcon>
                <ButtonIcon
                   className={setActiveTab(ADMIN_TABS.BOOKINGS)}
                   role="button"
-                  onClick={() => tabHandler(ADMIN_TABS.BOOKINGS)}
-               >
+                  onClick={() => tabHandler(ADMIN_TABS.BOOKINGS)}>
                   <BsFillPinFill style={iconStyle} /> REZERWACJE
                </ButtonIcon>
                {isAdmin && (
@@ -186,15 +184,13 @@ const SideNav: React.FunctionComponent<IProps> = ({
                      <ButtonIcon
                         className={setActiveTab(ADMIN_TABS.CLIENTS)}
                         role="button"
-                        onClick={() => tabHandler(ADMIN_TABS.CLIENTS)}
-                     >
+                        onClick={() => tabHandler(ADMIN_TABS.CLIENTS)}>
                         <BsFileEarmarkPersonFill style={iconStyle} /> NAJEMCY
                      </ButtonIcon>
                      <ButtonIcon
                         className={setActiveTab(ADMIN_TABS.BUILDINGS)}
                         role="button"
-                        onClick={() => tabHandler(ADMIN_TABS.BUILDINGS)}
-                     >
+                        onClick={() => tabHandler(ADMIN_TABS.BUILDINGS)}>
                         <BsBuilding style={iconStyle} /> OBIEKTY
                      </ButtonIcon>
                      {summaryUserRestriction(user) && (
@@ -202,8 +198,7 @@ const SideNav: React.FunctionComponent<IProps> = ({
                            <ButtonIcon
                               className={setActiveTab(ADMIN_TABS.SUMMARY)}
                               role="button"
-                              onClick={() => tabHandler(ADMIN_TABS.SUMMARY)}
-                           >
+                              onClick={() => tabHandler(ADMIN_TABS.SUMMARY)}>
                               <BsFileEarmarkBarGraphFill style={iconStyle} /> PODSUMOWANIE NAJMÓW
                            </ButtonIcon>
                         </>
@@ -216,8 +211,7 @@ const SideNav: React.FunctionComponent<IProps> = ({
                <InnerNavigationPanel>
                   <ButtonIcon
                      role="button"
-                     onClick={() => dispatch(openModal(MODAL_TYPES.BOOKINGS))}
-                  >
+                     onClick={() => dispatch(openModal(MODAL_TYPES.BOOKINGS))}>
                      <BsFileEarmarkBarGraph style={iconStyle} />{' '}
                      {isAdmin ? 'DODAJ REZERWACJĘ' : 'PROŚBA O REZERWACJĘ'}
                   </ButtonIcon>

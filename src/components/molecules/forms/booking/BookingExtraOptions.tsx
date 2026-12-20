@@ -302,8 +302,7 @@ const BookingExtraOptions: React.FunctionComponent<IProps> = ({
                   <RoundButton
                      role="button"
                      onClick={handleSubmit(onSubmit)}
-                     disabled={anyOptionSelected}
-                  >
+                     disabled={anyOptionSelected}>
                      <BsXLg />
                   </RoundButton>
                </ButtonWrapper>
@@ -313,8 +312,7 @@ const BookingExtraOptions: React.FunctionComponent<IProps> = ({
                   extraOptions.map(({fromHour, toHour, options}, index) => (
                      <DisplaySelectedOptionElement
                         key={fromHour.getMilliseconds()}
-                        className={editedIndex === index ? 'editing' : ''}
-                     >
+                        className={editedIndex === index ? 'editing' : ''}>
                         <RecordDetailSpan>
                            <strong>Opcje : </strong>
                            {checkSelectedOption(options)}
@@ -330,14 +328,12 @@ const BookingExtraOptions: React.FunctionComponent<IProps> = ({
                         <RecordDetailsBtnPanel>
                            <RoundButton
                               disabled={handlerDisabled()}
-                              onClick={(e) => editExtraOption(e, index)}
-                           >
+                              onClick={(e) => editExtraOption(e, index)}>
                               <BsFillFileTextFill />
                            </RoundButton>
                            <RoundButton
                               disabled={handlerDisabled()}
-                              onClick={(e) => deleteExtraOption(e, index)}
-                           >
+                              onClick={(e) => deleteExtraOption(e, index)}>
                               <BsTrashFill />
                            </RoundButton>
                         </RecordDetailsBtnPanel>

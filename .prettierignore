@@ -12,7 +12,6 @@ package-lock.json
 tsconfig.json
 
 reportWebVitals.js
-setupTests.js
 
 *.png
 *.svg

@@ -1,5 +1,6 @@
 import * as React from 'react';
 import styled, {css} from 'styled-components';
+import omitProps from 'style/styledProps';
 
 interface CheckboxInput {
    checked: boolean;
@@ -51,7 +52,9 @@ const acceptedStyles = css`
    background: none;
 `;
 
-const StyledCheckbox = styled.div<CheckboxInput>`
+const StyledCheckbox = styled.div.withConfig({
+   shouldForwardProp: omitProps('checked', 'disabled', 'isAccepted')
+})<CheckboxInput>`
    display: inline-block;
    margin-right: 5px;
    width: 16px;

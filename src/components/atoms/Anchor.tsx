@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import omitProps from 'style/styledProps';
 
 interface AnchorProps {
    small?: boolean;
@@ -7,7 +8,7 @@ interface AnchorProps {
 /**
  * Anchor HTML Element.
  */
-const Anchor = styled.a<AnchorProps>`
+const Anchor = styled.a.withConfig({shouldForwardProp: omitProps('small')})<AnchorProps>`
    display: flex;
    align-items: center;
    cursor: pointer;

@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import omitProps from 'style/styledProps';
 
 interface TextAreaType {
    invalid?: boolean;
@@ -7,7 +8,9 @@ interface TextAreaType {
 /**
  * Textarea Input HTML Element.
  */
-const TextAreaField = styled.textarea<TextAreaType>`
+const TextAreaField = styled.textarea.withConfig({
+   shouldForwardProp: omitProps('invalid')
+})<TextAreaType>`
    width: 390px;
    height: 135px;
    border-radius: 5px;

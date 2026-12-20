@@ -2,6 +2,7 @@
 import * as React from 'react';
 import 'react-datepicker/dist/react-datepicker.css';
 import styled from 'styled-components';
+import omitProps from 'style/styledProps';
 import ReactDatePicker, {DatePickerProps} from 'react-datepicker';
 
 interface DataPickerType {
@@ -16,7 +17,9 @@ const BaseDatePicker = ReactDatePicker as unknown as React.ComponentType<
    DatePickerProps & DataPickerType
 >;
 
-export const DataPickerField = styled(BaseDatePicker)`
+export const DataPickerField = styled(BaseDatePicker).withConfig({
+   shouldForwardProp: omitProps('invalid')
+})`
    width: 190px;
    height: 35px;
    border-radius: 10px;

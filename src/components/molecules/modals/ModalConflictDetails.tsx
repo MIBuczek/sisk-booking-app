@@ -80,9 +80,9 @@ const BookingTimeDetailWrapper = styled.div`
 /**
  * Modal conflict details component.
  *
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const ModalConflictDetails = (): JSX.Element => {
+const ModalConflictDetails = (): React.JSX.Element => {
    const dispatch = useDispatch();
    const {conflictedBookings} = useSelector((state: IReduxState) => state.bookingStore);
 

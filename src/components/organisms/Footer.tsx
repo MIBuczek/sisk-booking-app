@@ -186,9 +186,9 @@ const AppInfo = styled.div`
 /**
  * General footer component.
  *
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const Footer = (): JSX.Element => {
+const Footer = (): React.JSX.Element => {
    const dispatch = useDispatch();
    const {isOpen, type} = useSelector((state: IReduxState) => state.modal);
 
@@ -221,8 +221,7 @@ const Footer = (): JSX.Element => {
                   <FooterAnchor href="https://www.sisk-siechnice.pl/">Strona SISK</FooterAnchor>
                   <FooterButton
                      role="button"
-                     onClick={() => dispatch(openModal(MODAL_TYPES.MESSAGE))}
-                  >
+                     onClick={() => dispatch(openModal(MODAL_TYPES.MESSAGE))}>
                      Skontaktuj się z nami
                   </FooterButton>
                </ContentItem>
@@ -230,8 +229,7 @@ const Footer = (): JSX.Element => {
             <FooterCredits>
                <FooterAnchor
                   href="https://www.sisk-siechnice.pl/polityka-prywatnosci"
-                  target="_blank"
-               >
+                  target="_blank">
                   Polityka prywatności
                </FooterAnchor>
                <FooterParagraph small>
@@ -242,8 +240,7 @@ const Footer = (): JSX.Element => {
                         paddingLeft: '8px',
                         textDecoration: 'underline'
                      }}
-                     href="https://gecko-web-services.web.app"
-                  >
+                     href="https://gecko-web-services.web.app">
                      GECKO Web Services
                   </FooterAnchor>
                </FooterParagraph>
@@ -256,7 +253,8 @@ const Footer = (): JSX.Element => {
          </FooterWrapper>
          <AppInfo>
             <span>
-               Wersja aplikacji {`${process.env.REACT_APP_NAME} ${process.env.REACT_APP_VERSION}`}
+               Wersja aplikacji{' '}
+               {`${import.meta.env.VITE_APP_NAME} ${import.meta.env.VITE_APP_VERSION}`}
             </span>
          </AppInfo>
       </>

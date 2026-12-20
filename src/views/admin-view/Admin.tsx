@@ -41,15 +41,15 @@ const AdminWrapper = styled.section`
 /**
  * Admin Panel Component.
  *
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const Admin = (): JSX.Element => {
+const Admin = (): React.JSX.Element => {
    const [adminState, setAdminState] = React.useState<IAdminState>({...initialAdminState});
    const [tab, setTab] = React.useState<ADMIN_TABS>(ADMIN_TABS.CALENDER);
 
    // TODO - Client change requirement - level it for later purpose.
    /* Register last user click action */
-   // const lastMouseClick = userMouseClick();
+   // const lastMouseClick = useUserMouseClick();
    const dispatch = useDispatch();
 
    const {

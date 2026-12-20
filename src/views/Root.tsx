@@ -26,9 +26,9 @@ const AppWrapper = styled.div`
 /**
  * App component - Root application components
  *
- * @returns {JSX.Element} Return entire application
+ * @returns {React.JSX.Element} Return entire application
  */
-const App: React.FC = (): JSX.Element => (
+const App: React.FC = (): React.JSX.Element => (
    <HashRouter>
       <AppWrapper>
          <Suspense fallback={<Loading />}>

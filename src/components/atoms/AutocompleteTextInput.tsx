@@ -106,8 +106,7 @@ const AutocompleteTextInput = (props: IProps) => {
                            e.preventDefault();
                            setOpenOptions(false);
                            onSelect(option);
-                        }}
-                     >
+                        }}>
                         {option}
                      </OptionButton>
                   </OptionItem>

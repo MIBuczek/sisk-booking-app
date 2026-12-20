@@ -47,9 +47,9 @@ interface IProps {
  * Warning Message Component.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const WarningMsg: React.FC<IProps> = ({innerText, className}): JSX.Element => (
+const WarningMsg: React.FC<IProps> = ({innerText, className}): React.JSX.Element => (
    <WarningTextContent className={className}>
       {innerText} <BsExclamationTriangle />
    </WarningTextContent>

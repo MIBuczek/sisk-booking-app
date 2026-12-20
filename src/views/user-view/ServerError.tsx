@@ -26,9 +26,9 @@ const ServerErrorContent = styled.section`
 /**
  * Server Error component page
  *
- * @returns {JSX.Element} Server error info page
+ * @returns {React.JSX.Element} Server error info page
  */
-const ServerError = (): JSX.Element => (
+const ServerError = (): React.JSX.Element => (
    <ServerErrorWrapper>
       <ServerErrorContent>
          <Header>

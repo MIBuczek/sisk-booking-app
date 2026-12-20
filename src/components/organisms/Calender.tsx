@@ -1,11 +1,16 @@
 import * as React from 'react';
 import styled from 'styled-components';
 import FullCalendar from '@fullcalendar/react';
-import listPlugin from '@fullcalendar/list';
-import dayGridPlugin from '@fullcalendar/daygrid';
-import timeGridPlugin from '@fullcalendar/timegrid';
-import interactionPlugin from '@fullcalendar/interaction';
-import {EventClickArg, EventInput} from '@fullcalendar/core';
+import type {ButtonInfo, EventClickInfo, EventInput} from '@fullcalendar/react';
+import listPlugin from '@fullcalendar/react/list';
+import dayGridPlugin from '@fullcalendar/react/daygrid';
+import timeGridPlugin from '@fullcalendar/react/timegrid';
+import interactionPlugin from '@fullcalendar/react/interaction';
+import classicThemePlugin from '@fullcalendar/react/themes/classic';
+import plLocale from '@fullcalendar/react/locales/pl';
+import '@fullcalendar/react/skeleton.css';
+import '@fullcalendar/react/themes/classic/theme.css';
+import '@fullcalendar/react/themes/classic/palette.css';
 import {useDispatch, useSelector} from 'react-redux';
 import Paragraph from 'components/atoms/Paragraph';
 import {BsFillExclamationCircleFill} from 'react-icons/bs';
@@ -31,118 +36,72 @@ const CalenderWrapper = styled.section`
    padding: 30px 0;
    z-index: 0;
 
-   .fc-list-table {
-      .fc-event {
-         cursor: pointer;
+   .sisk-calendar {
+      width: 95%;
+      max-height: 650px;
+      font-weight: 500;
+
+      /* Classic theme palette and sizes; v7 sizes each part instead of inheriting font-size */
+      --fc-classic-button: #eaeaea;
+      --fc-classic-button-border: ${({theme}) => theme.green};
+      --fc-classic-button-foreground: #454545;
+      --fc-classic-button-strong: ${({theme}) => theme.green};
+      --fc-classic-button-strong-border: #b9b8b8;
+      --fc-classic-button-font-size: 12px;
+      --fc-classic-day-header-font-size: 12px;
+      --fc-classic-slot-header-font-size: 12px;
+      --fc-classic-day-number-font-size: 12px;
+      --fc-classic-event-font-size: 12px;
+      --fc-classic-toolbar-title-font-size: 16px;
+   }
+
+   .sisk-nav-button {
+      background-color: ${({theme}) => theme.green};
+      border-color: ${({theme}) => theme.green};
+      color: #454545;
+   }
+
+   .sisk-view-button {
+      background-color: ${({theme}) => theme.green};
+      border-color: #eaeaea;
+      color: #454545;
+   }
+
+   .sisk-view-button-active {
+      background-color: #454545;
+      border-color: #454545;
+      color: #b9b8b8;
+   }
+
+   .sisk-lane-today {
+      background-color: #eeeeee;
+   }
+
+   .sisk-event {
+      cursor: pointer;
+   }
+
+   .sisk-row-event {
+      border-bottom: ${({theme}) => `1px solid ${theme.middleGray}`};
+      font-size: 18px;
+      color: ${({theme}) => theme.white};
+      padding: 0.5rem;
+   }
+
+   .sisk-column-event {
+      overflow: hidden;
+
+      p {
+         margin: 3px 2px;
       }
    }
 
-   .fc-direction-ltr {
-      width: 95%;
-      max-height: 650px;
-      font-size: 12px;
-      font-weight: 500;
-      color: #454545;
+   .sisk-list-event {
+      border-radius: 5px;
+   }
 
-      .fc-day-today {
-         .fc-timegrid-col-frame {
-            background: #eeeeee;
-         }
-      }
-
-      .fc-daygrid-event-harness {
-         border-bottom: ${({theme}) => `1px solid ${theme.middleGray}`};
-         font-size: 18px;
-         color: ${({theme}) => theme.white};
-         padding: 0.5rem;
-
-         .fc-daygrid-event {
-            display: flex;
-            justify-content: space-around;
-            height: 80px;
-         }
-      }
-
-      .fc-list-event-title {
-         display: flex;
-         justify-content: space-around;
-         border-radius: 5px;
-         color: ${({theme}) => theme.white};
-      }
-
-      .fc-timegrid-event.fc-v-event {
-         background-color: ${({theme}) => theme.green};
-         border-color: #b9b8b8;
-         overflow: hidden;
-         cursor: pointer;
-
-         p {
-            margin: 3px 2px;
-         }
-      }
-
-      .fc-button-primary {
-         background-color: #eaeaea;
-         border-color: ${({theme}) => theme.green};
-         color: #454545;
-         transition: 0.4s;
-
-         &:focus,
-         &:hover {
-            background-color: ${({theme}) => theme.green};
-            border-color: #b9b8b8;
-            box-shadow: none;
-         }
-
-         &:not(:disabled):active {
-            background-color: #454545;
-            color: #b9b8b8;
-         }
-
-         &:disabled {
-            background-color: #b9b8b8;
-            border-color: #454545;
-            color: #454545;
-
-            &:hover {
-               background-color: #b9b8b8;
-               border-color: #454545;
-            }
-         }
-      }
-
-      .fc-button-primary.fc-next-button,
-      .fc-button-primary.fc-prev-button {
-         color: white;
-      }
-
-      .fc-button-primary.fc-timeGridWeek-button.fc-button-active,
-      .fc-button-primary.fc-listWeek-button.fc-button-active {
-         background-color: #454545;
-         color: #b9b8b8;
-
-         &:focus {
-            box-shadow: none;
-         }
-      }
-
-      .fc-list-day-cushion {
-         color: #454545;
-      }
-
-      .fc-button-group {
-         .fc-button {
-            background: #afbf36;
-            border-color: #eaeaea;
-         }
-
-         .fc-button-active {
-            background-color: #eaeaea;
-            border-color: #afbf36;
-         }
-      }
-
-      @media (max-width: 1400px) {
+   @media (max-width: 1400px) {
+      .sisk-calendar {
          height: 950px;
       }
    }
@@ -192,14 +151,33 @@ interface IProps {
    hasRights?: boolean;
 }
 
+const VIEW_BUTTONS = ['timeGridWeek', 'dayGridDay', 'listWeek'];
+
+/**
+ * Marks the navigation and view buttons so the brand colours survive the v7 theme.
+ *
+ * @param {ButtonInfo} info
+ * @returns {string}
+ */
+const getButtonClass = ({name, isSelected}: ButtonInfo): string => {
+   if (name === 'prev' || name === 'next') return 'sisk-nav-button';
+   if (VIEW_BUTTONS.includes(name)) {
+      return `sisk-view-button${isSelected ? ' sisk-view-button-active' : ''}`;
+   }
+   return '';
+};
+
 /**
  * Booking calendar component.
  * Contains full calendar to display events and dispatch click actions.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const BookingCalender: React.FunctionComponent<IProps> = ({mainState, hasRights}): JSX.Element => {
+const BookingCalender: React.FunctionComponent<IProps> = ({
+   mainState,
+   hasRights
+}): React.JSX.Element => {
    const [events, setEvents] = React.useState<EventInput[]>([]);
    const [loading, setLoading] = React.useState(true);
 
@@ -244,11 +222,11 @@ const BookingCalender: React.FunctionComponent<IProps> = ({mainState, hasRights}
     *
     * @param arg
     */
-   const handleEventClick = (arg: EventClickArg): void => {
+   const handleEventClick = (arg: EventClickInfo): void => {
       arg.jsEvent.preventDefault();
       arg.jsEvent.stopPropagation();
 
-      dispatch(getCurrentBooking(arg.event._def.publicId, arg.event.extendedProps.itemIndex));
+      dispatch(getCurrentBooking(arg.event.id, arg.event.extendedProps.itemIndex));
 
       if (hasRights) {
          dispatch(openModal(MODAL_TYPES.BOOKINGS_CALENDER_STATUS));
@@ -277,7 +255,7 @@ const BookingCalender: React.FunctionComponent<IProps> = ({mainState, hasRights}
          {errorMessage && <ErrorMsgServer innerText={errorMessage} />}
          {loading ? (
             <LoadingWrapper>
-               <LoaderDots type="ball-pulse" active />
+               <LoaderDots />
             </LoadingWrapper>
          ) : (
             <>
@@ -287,15 +265,28 @@ const BookingCalender: React.FunctionComponent<IProps> = ({mainState, hasRights}
                   </CalenderHeader>
                )}
                <FullCalendar
-                  plugins={[listPlugin, dayGridPlugin, timeGridPlugin, interactionPlugin]}
+                  className="sisk-calendar"
+                  plugins={[
+                     classicThemePlugin,
+                     listPlugin,
+                     dayGridPlugin,
+                     timeGridPlugin,
+                     interactionPlugin
+                  ]}
                   headerToolbar={{
-                     left: 'prev,next today',
+                     start: 'prev,next today',
                      center: 'title',
-                     right: 'timeGridWeek,dayGridDay,listWeek'
+                     end: 'timeGridWeek,dayGridDay,listWeek'
                   }}
-                  locale="pl"
+                  locale={plLocale}
                   initialView="timeGridWeek"
-                  selectMirror
+                  views={{
+                     timeGridWeek: {
+                        titleFormat: {month: 'short', day: 'numeric', year: 'numeric'},
+                        dayHeaderFormat: {weekday: 'short', day: 'numeric', month: 'numeric'}
+                     },
+                     dayGridDay: {dayHeaderFormat: {weekday: 'long'}}
+                  }}
                   dayMaxEvents
                   slotMinTime="06:00:00"
                   slotMaxTime="24:00:00"
@@ -303,6 +294,12 @@ const BookingCalender: React.FunctionComponent<IProps> = ({mainState, hasRights}
                   firstDay={1}
                   weekends
                   events={events}
+                  eventClass="sisk-event"
+                  rowEventClass="sisk-row-event"
+                  columnEventClass="sisk-column-event"
+                  listItemEventClass="sisk-list-event"
+                  dayLaneClass={({isToday}) => (isToday ? 'sisk-lane-today' : '')}
+                  buttonClass={getButtonClass}
                   eventContent={RenderEventContent}
                   eventClick={handleEventClick}
                   timeZone="local"

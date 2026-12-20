@@ -61,9 +61,9 @@ const ClearButton = styled(Button)`
 /**
  * Selected booking details component.
  *
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const BookingDetails = (): JSX.Element => {
+const BookingDetails = (): React.JSX.Element => {
    const dispatch = useDispatch();
    const {booking, bookingTimeIndex} = useSelector(
       (state: IReduxState): IBookingsPayload => state.bookingStore

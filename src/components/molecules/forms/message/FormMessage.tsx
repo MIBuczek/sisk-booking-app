@@ -102,9 +102,9 @@ const ErrorServer = styled.span`
  * Form message component.
  * It's handle user messages for app administrators.
  *
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const FormMessage = (): JSX.Element => {
+const FormMessage = (): React.JSX.Element => {
    const [message, setMessage] = React.useState<IMessageForm | undefined>();
    const [police, setPolice] = React.useState<boolean>(false);
    const [displayConfirmation, setDisplayConfirmation] = React.useState(false);
@@ -310,8 +310,7 @@ const FormMessage = (): JSX.Element => {
                <Anchor
                   small
                   href="https://www.sisk-siechnice.pl/wp-content/uploads/2019/09/Klauzula-informacyjna-do-formularza-kontaktowego-SISK.pdf"
-                  target="_blank"
-               >
+                  target="_blank">
                   Klauzula informacyjna do formularza kontaktowego o przetwarzaniu danych osobowych.
                </Anchor>
             </RodoWrapper>

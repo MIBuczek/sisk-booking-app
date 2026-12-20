@@ -11,8 +11,10 @@ import {pl} from 'date-fns/locale';
 import {registerLocale} from 'react-datepicker';
 import Button from 'components/atoms/Button';
 import {
+   buildCsv,
    csvAllClientSummary,
    csvClientSummary,
+   downloadCsv,
    findAllClientReservation,
    generateReservationSummary,
    INITIAL_CLIENT_BOOKING_DETAILS,
@@ -26,7 +28,6 @@ import Paragraph from 'components/atoms/Paragraph';
 import {fadeInLeft} from 'style/animation';
 import ErrorMsgServer from 'components/atoms/ErrorMsgServer';
 import {BsFileEarmarkRuledFill, BsFilePdf} from 'react-icons/bs';
-import {CSVLink} from 'react-csv';
 import {csvFileHeaders} from 'utils/variables/csv-file-headers';
 import Checkbox from 'components/atoms/Checkbox';
 import {printPDFReport} from 'components/molecules/modals/PreviewPDF';
@@ -266,7 +267,7 @@ const PDFButton = styled(Button)`
    }
 `;
 
-const CSVButton = styled(CSVLink)`
+const CSVButton = styled.button`
    width: 290px;
    height: 36px;
    display: flex;
@@ -304,9 +305,9 @@ const LoadingWrapper = styled.div`
  * Summary tab component.
  * Contains information about all booking per selected client.
  *
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const Summary = (): JSX.Element => {
+const Summary = (): React.JSX.Element => {
    const [isGenerating, setIsGenerating] = React.useState<boolean>(false);
    const [clientSummary, setClientSummary] = React.useState<ISummaryClientBookings>(
       cloneDeep(INITIAL_CLIENT_BOOKING_DETAILS)
@@ -464,6 +465,28 @@ const Summary = (): JSX.Element => {
       return `${clientSummary.client.name} (${partFileName}).csv`.toLowerCase();
    };
 
+   /**
+    * Function to download the csv report of every client.
+    * @return {VoidFunction}
+    */
+   const downloadAllClientsReport = (): void => {
+      downloadCsv(
+         generateFileName(true, fromMonth, toMonth),
+         buildCsv(generateReportForAllClients(fromMonth, toMonth), csvFileHeaders)
+      );
+   };
+
+   /**
+    * Function to download the csv report of the summarised client.
+    * @return {VoidFunction}
+    */
+   const downloadClientReport = (): void => {
+      downloadCsv(
+         generateFileName(false, fromMonth, toMonth),
+         buildCsv(csvReportData, csvFileHeaders)
+      );
+   };
+
    React.useEffect(() => {
       updateToMonthDataInForm();
    }, [fromMonth, fromTheBeginning]);
@@ -556,13 +579,7 @@ const Summary = (): JSX.Element => {
             </InputWrapper>
             <SelectWrapper>
                <Label>Generuj raport wszystkich klientów</Label>
-               <CSVAllClients
-                  type="button"
-                  data={generateReportForAllClients(fromMonth, toMonth)}
-                  headers={csvFileHeaders}
-                  filename={generateFileName(true, fromMonth, toMonth)}
-                  separator=";"
-               >
+               <CSVAllClients type="button" onClick={downloadAllClientsReport}>
                   Pobierz raport [.csv]
                   <BsFileEarmarkRuledFill style={{...pdfIconStyles, color: '#FFF'}} />
                </CSVAllClients>
@@ -577,7 +594,7 @@ const Summary = (): JSX.Element => {
          <SummaryDetailContent>
             {isGenerating && (
                <LoadingWrapper>
-                  <LoaderDots type="ball-pulse" active />
+                  <LoaderDots />
                </LoadingWrapper>
             )}
             {!isGenerating && isSummaryGenerated && (
@@ -630,12 +647,7 @@ const Summary = (): JSX.Element => {
                         Wyświetl szczegóły [.pdf]
                         <BsFilePdf style={pdfIconStyles} />
                      </PDFButton>
-                     <CSVButton
-                        data={csvReportData}
-                        headers={csvFileHeaders}
-                        filename={generateFileName(false, fromMonth, toMonth)}
-                        separator=";"
-                     >
+                     <CSVButton type="button" onClick={downloadClientReport}>
                         Pobierz plik [.csv]
                         <BsFileEarmarkRuledFill style={{...pdfIconStyles, color: '#FFF'}} />
                      </CSVButton>

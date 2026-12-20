@@ -37,9 +37,9 @@ interface IProps {
  * Contains information about creation and modification booking info.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const TimeStamps = ({currentBooking}: IProps): JSX.Element => (
+const TimeStamps = ({currentBooking}: IProps): React.JSX.Element => (
    <TimeStampsWrapper>
       <SingleTimeStamp>
          <TimeStampDetails>

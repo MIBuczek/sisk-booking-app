@@ -49,9 +49,9 @@ const BookingDetailsWrapper = styled.article`
 /**
  * Modal resolve selected booking status.
  *
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
-const ModalResolveBooking = (): JSX.Element => {
+const ModalResolveBooking = (): React.JSX.Element => {
    const dispatch = useDispatch();
 
    const {

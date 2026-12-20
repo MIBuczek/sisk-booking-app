@@ -1,4 +1,3 @@
-/* eslint-disable import/no-duplicates */
 import {
    IBooking,
    IMainState,
@@ -248,7 +247,7 @@ interface IProps {
  * It's handle general booking information with booking time list.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const BookingForm: React.FunctionComponent<IProps> = ({
    bookingsList,
@@ -259,7 +258,7 @@ const BookingForm: React.FunctionComponent<IProps> = ({
    isEditing,
    editedItemIndex,
    initialEditingState
-}): JSX.Element => {
+}): React.JSX.Element => {
    const [bookingData, setBookingData] = React.useState<IBooking | undefined>(undefined);
    const [extraOptions, setExtraOptions] = React.useState<ISelectedExtraOptions[]>([]);
    const [bookingTime, setBookingTime] = React.useState<ISingleBookingDate[]>([]);
@@ -957,8 +956,7 @@ const BookingForm: React.FunctionComponent<IProps> = ({
                <Anchor
                   small
                   href="https://www.sisk-siechnice.pl/wp-content/uploads/2019/09/Klauzula-informacyjna-do-formularza-kontaktowego-SISK.pdf"
-                  target="_blank"
-               >
+                  target="_blank">
                   Klauzula informacyjna do formularza kontaktowego o przetwarzaniu danych osobowych.
                </Anchor>
             </RodoWrapper>
@@ -986,8 +984,7 @@ const BookingForm: React.FunctionComponent<IProps> = ({
                <Button
                   role="button"
                   onClick={handleSubmit(onSubmit)}
-                  disabled={handlerDisableApproveBtn()}
-               >
+                  disabled={handlerDisableApproveBtn()}>
                   {bookingFormButtonText()}
                </Button>
             </ButtonPanel>

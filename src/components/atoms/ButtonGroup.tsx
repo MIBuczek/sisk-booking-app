@@ -54,7 +54,7 @@ export type TProps<T> = {
  * Button group component.
  *
  * @param {TProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const ButtonGroup: React.FunctionComponent<TProps<SIZE_OPTIONS | number>> = ({
    itemPerPage = false,
@@ -62,22 +62,19 @@ const ButtonGroup: React.FunctionComponent<TProps<SIZE_OPTIONS | number>> = ({
    options,
    disabled,
    optionsHandler
-}): JSX.Element => (
+}): React.JSX.Element => (
    <ButtonGroupWrapper className={`${itemPerPage ? 'itemPerPageContainer' : ''}`}>
       {!isEmpty(options)
-         ? options.map(
-              (option): JSX.Element => (
-                 <GroupBtn
-                    className={`${itemPerPage ? 'itemPerPageItem' : ''}`}
-                    key={option}
-                    active={value === option}
-                    onClick={(e) => optionsHandler(e, option)}
-                    disabled={disabled}
-                 >
-                    {option}
-                 </GroupBtn>
-              )
-           )
+         ? options.map((option): React.JSX.Element => (
+              <GroupBtn
+                 className={`${itemPerPage ? 'itemPerPageItem' : ''}`}
+                 key={option}
+                 active={value === option}
+                 onClick={(e) => optionsHandler(e, option)}
+                 disabled={disabled}>
+                 {option}
+              </GroupBtn>
+           ))
          : null}
    </ButtonGroupWrapper>
 );

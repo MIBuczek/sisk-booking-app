@@ -101,7 +101,7 @@ const parseFirebaseClientData = (doc: DocumentData) =>
       zipCode: doc.data().zipCode,
       nip: doc.data().nip,
       id: doc.id
-   } as IClient);
+   }) as IClient;
 
 /**
  * Map function to transform single building data form firebase.
@@ -119,6 +119,6 @@ const parseFirebaseBuildingData = (doc: DocumentData) =>
       phone: doc.data().phone,
       email: doc.data().email,
       employees: doc.data().employees
-   } as IBuilding);
+   }) as IBuilding;
 
 export {parseFirebaseBookingData, parseFirebaseClientData, parseFirebaseBuildingData};

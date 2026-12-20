@@ -38,9 +38,9 @@ const ContactInfo = styled.section`
 /**
  * Contact page component
  *
- * @returns {JSX.Element} Contact page
+ * @returns {React.JSX.Element} Contact page
  */
-const Contact = (): JSX.Element => (
+const Contact = (): React.JSX.Element => (
    <ContactWrapper>
       <ContactInfo>
          <Header>DANE TELEADRESOWE</Header>

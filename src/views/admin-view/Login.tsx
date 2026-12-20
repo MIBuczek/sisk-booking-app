@@ -52,9 +52,9 @@ const LoginTextInputs = styled(TextInputField)`
 /**
  * Login panel component
  *
- * @returns {JSX.Element} Login panel
+ * @returns {React.JSX.Element} Login panel
  */
-const Login: React.FC = (): JSX.Element => {
+const Login: React.FC = (): React.JSX.Element => {
    const dispatch = useDispatch();
    const {auth, errorMessage} = useSelector((store: IReduxState) => store.authStore);
 

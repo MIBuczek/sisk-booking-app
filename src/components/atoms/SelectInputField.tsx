@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/indent */
 /* eslint-disable no-nested-ternary */
 import styled from 'styled-components';
 import Select, {StylesConfig} from 'react-select';
@@ -57,17 +56,17 @@ export const customStyles = (invalid: boolean): StylesConfig => ({
       backgroundColor: isDisabled
          ? '#b9b8b8'
          : isSelected
-         ? '#afbf36'
-         : isFocused
-         ? '#eaeaea'
-         : undefined,
+           ? '#afbf36'
+           : isFocused
+             ? '#eaeaea'
+             : undefined,
       border: isDisabled
          ? '1px solid #b9b8b8'
          : isSelected
-         ? '1px solid #afbf36'
-         : isFocused
-         ? '#eaeaea'
-         : undefined
+           ? '1px solid #afbf36'
+           : isFocused
+             ? '#eaeaea'
+             : undefined
    }),
    placeholder: (styles) => ({...styles, left: '50%', color: '#b9b8b8'})
 });

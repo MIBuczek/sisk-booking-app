@@ -43,23 +43,23 @@ The application is designed to administer the booking of sports facilities in th
 
 Views available:
 
--  Calender - all reservation visible on week graphic view.
--  Reservations - table with all reservations per city and building.
--  Clients - table view of all save clients data.
--  Buildings - selected building information with basic info and available list of employee
--  Summary - option to generate selected client reservation summary per time and building.
+- Calender - all reservation visible on week graphic view.
+- Reservations - table with all reservations per city and building.
+- Clients - table view of all save clients data.
+- Buildings - selected building information with basic info and available list of employee
+- Summary - option to generate selected client reservation summary per time and building.
 
 <!-- BUILD STACK -->
 
 ### Built With
 
--  ![React][React.js]
--  ![Redux][Redux]
--  ![TypeScript][TypeScript]
--  ![StyleComponents][StyleComponents]
--  ![ReactHookForm][ReactHookForm]
--  ![Husky][Husky]
--  ![ReactIcon][ReactIcons]
+- ![React][React.js]
+- ![Redux][Redux]
+- ![TypeScript][TypeScript]
+- ![StyleComponents][StyleComponents]
+- ![ReactHookForm][ReactHookForm]
+- ![Husky][Husky]
+- ![ReactIcon][ReactIcons]
 
 <!-- FILE STRUCTURE -->
 
@@ -67,7 +67,7 @@ Views available:
 
 ```
 ├── .husky
-├── build
+├── dist
 ├── public
 ├── src
 │   ├── assets
@@ -87,19 +87,22 @@ Views available:
 │       └── user-view
 ├── .dockerignore
 ├── .env
-├── .eslintignore
-├── .eslintrc
 ├── .gitignore
 ├── .jshintrc
+├── .nvmrc
 ├── .prettierignore
 ├── .prettierrc
 ├── docker-compose.yml
 ├── Dockerfile
+├── nginx.conf
+├── eslint.config.mjs
+├── index.html
 ├── package-lock.json
 ├── package.json
 ├── README.md
-├── storage.rule
-└── tsconfig
+├── storage.rules
+├── tsconfig.json
+└── vite.config.mts
 
 
 ```
@@ -114,10 +117,11 @@ To install and fire up the project, you will need a database created in google f
 
 This is an example of how to list things you need to use the software and how to install them.
 
--  node & npm
+- node & npm
    ```sh
-   https://nodejs.org/en (version 16 and higher)
+   https://nodejs.org/en (Node 24 - see .nvmrc; package.json requires >=24)
    ```
+- optional: docker with the compose plugin, for the container image
 
 <!-- INSTALLATION -->
 
@@ -140,6 +144,20 @@ _The following instruction allows you to launch the application locally, but for
    npm start
    ```
 
+### Docker
+
+The image is multi-stage: `node:24-alpine` runs `npm ci` and `npm run build`, then `nginx:alpine`
+serves the static `dist/` output. The runtime image contains no Node.js, no dev dependencies and
+no dev server.
+
+```sh
+npm run docker:build   # docker compose build
+npm run docker:up      # docker compose up, app on http://localhost:3000
+```
+
+`nginx.conf` adds the SPA fallback, gzip and long-lived caching for the fingerprinted
+`assets/` bundles.
+
 <!-- CHECKS -->
 
 ### Checks
@@ -149,12 +167,19 @@ Every pull request and every push to `main` runs the same checks in GitHub Actio
 
 ```sh
 npm ci              # install exactly what package-lock.json pins
-npm run lint:check  # eslint without --fix
+npm run lint        # eslint 9 with the flat config in eslint.config.mjs
+npm run format:check
 npm run typecheck   # tsc --noEmit
 npm run build       # production build
 ```
 
-`npm run lint` and `npm run format` are the local variants that rewrite files.
+`npm run lint:fix` and `npm run format` are the local variants that rewrite files.
+
+Commits run [`lint-staged`](https://github.com/lint-staged/lint-staged) through a husky 9
+pre-commit hook (`.husky/pre-commit`): staged JS/TS files are formatted and linted
+(`prettier --write`, `eslint --fix`), staged JSON/Markdown/YAML/CSS files are formatted.
+Only staged files are touched, and a lint error aborts the commit. `git commit --no-verify`
+or `HUSKY=0 git commit` skips the hook.
 
 <!-- LICENSE -->
 
@@ -166,9 +191,9 @@ Distributed under the MIT License. See `LICENSE.txt` for more information.
 
 ## Contact Me
 
--  [Linkedin](https://www.linkedin.com/in/miczelbuczek/)
--  [Email](michalbuczek@hotmail.com)
--  [GitHub Profile](https://github.com/MIBuczek)
+- [Linkedin](https://www.linkedin.com/in/miczelbuczek/)
+- [Email](michalbuczek@hotmail.com)
+- [GitHub Profile](https://github.com/MIBuczek)
 
 <p align="center">(<a href="#readme-top">back to top</a>)</p>
 

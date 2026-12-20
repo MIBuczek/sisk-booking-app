@@ -39,13 +39,13 @@ interface IProps {
  * Booking modal status for selected reservation.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const ModalBookingStatus: React.FunctionComponent<IProps> = ({
    bookingsList,
    editedItemIndex,
    editedSubItemIndex
-}): JSX.Element => {
+}): React.JSX.Element => {
    const [currentBooking, setCurrentBooking] = React.useState<IBooking | undefined>(undefined);
 
    const dispatch = useDispatch();

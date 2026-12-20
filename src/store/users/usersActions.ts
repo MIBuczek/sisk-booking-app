@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import {IUser, IUserAction, AppThunk} from 'models';
 import {db, SAVING_STAGE, USER_STATE} from 'utils';
 import {doc, getDoc} from 'firebase/firestore';

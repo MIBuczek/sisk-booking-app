@@ -84,7 +84,7 @@ const sendEmailNotification = async (
    try {
       await emailjs.send(userServiceId, userTemplateId, message, userId);
       return 200;
-   } catch (err) {
+   } catch {
       return 400;
    }
 };

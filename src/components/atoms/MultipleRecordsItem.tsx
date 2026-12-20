@@ -173,7 +173,7 @@ interface IProps {
  * Single item of  Multiple record table.
  *
  * @param {IProps} props
- * @returns {JSX.Element}
+ * @returns {React.JSX.Element}
  */
 const MultipleRecordItem: React.FunctionComponent<IProps> = ({
    index,
@@ -191,7 +191,7 @@ const MultipleRecordItem: React.FunctionComponent<IProps> = ({
    allRecords,
    editHandler,
    deleteHandler
-}): JSX.Element => {
+}): React.JSX.Element => {
    const {user} = useSelector((state: IReduxState) => state.currentUserStore);
    /**
     * Method to return single reservation for  current record.
@@ -244,15 +244,13 @@ const MultipleRecordItem: React.FunctionComponent<IProps> = ({
                                     currentPage,
                                     postPerPage
                                  })
-                              }
-                           >
+                              }>
                               <BsFillFileEarmarkTextFill />
                            </ListItemBtn>
                            <ListItemBtn
                               onClick={() =>
                                  deleteHandler({itemIndex: index, currentPage, postPerPage})
-                              }
-                           >
+                              }>
                               <BsTrashFill />
                            </ListItemBtn>
                         </>

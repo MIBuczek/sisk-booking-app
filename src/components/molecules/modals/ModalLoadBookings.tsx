@@ -41,7 +41,10 @@ const ButtonWrapper = styled.div`
 
 /* Modal to load selected booking record */
 const ModalLoadBookings = () => {
-   const [dateOptions, setDateOptions] = React.useState<BookingDataLoadOptions[]>([]);
+   const dateOptions = React.useMemo(
+      (): BookingDataLoadOptions[] => generateBookingDateOptions(),
+      []
+   );
 
    const dispatch = useDispatch();
 
@@ -66,11 +69,6 @@ const ModalLoadBookings = () => {
       }
       dispatch(closeModal());
    };
-
-   /* Life cycle method to set booking date options during initialization */
-   React.useEffect(() => {
-      setDateOptions(generateBookingDateOptions());
-   }, []);
 
    return (
       <LoadBookingWrapper>

@@ -88,8 +88,11 @@ const ClientForm: React.FunctionComponent<IProps> = ({
    initialEditingState,
    clientList
 }): React.JSX.Element => {
+   const editedClient =
+      isEditing && typeof editedItemIndex === 'number' ? clientList[editedItemIndex] : undefined;
+
    const [clientData, setClientData] = React.useState<IClient | undefined>(undefined);
-   const [clientId, setClientId] = React.useState<string | undefined>(undefined);
+   const [clientId, setClientId] = React.useState<string | undefined>(editedClient?.id);
    const [displayConfirmation, setDisplayConfirmation] = React.useState(false);
 
    const dispatch = useDispatch();
@@ -99,7 +102,11 @@ const ClientForm: React.FunctionComponent<IProps> = ({
       getValues,
       control,
       reset
-   } = useForm<IClientForm>({defaultValues: cloneDeep(CLIENT_INITIAL_VALUE)});
+   } = useForm<IClientForm>({
+      defaultValues: editedClient
+         ? {...editedClient, type: findSelectedOption(editedClient.type, CLIENT_OPTIONS)}
+         : cloneDeep(CLIENT_INITIAL_VALUE)
+   });
 
    const clientType = useWatch({control, name: 'type'});
 
@@ -132,16 +139,6 @@ const ClientForm: React.FunctionComponent<IProps> = ({
    };
 
    /**
-    * Function handle edit selected client object. It set form fields with current client data.
-    * @param index
-    */
-   const editClientHandler = (index: number) => {
-      const currentClient = clientList[index];
-      reset({...currentClient, type: findSelectedOption(currentClient.type, CLIENT_OPTIONS)});
-      setClientId(currentClient.id);
-   };
-
-   /**
     * Function to restore initial status.
     */
    const createInitialState = () => {
@@ -151,14 +148,6 @@ const ClientForm: React.FunctionComponent<IProps> = ({
       initialEditingState();
       setDisplayConfirmation(false);
    };
-
-   React.useEffect(() => {
-      if (isEditing && typeof editedItemIndex === 'number') {
-         editClientHandler(editedItemIndex);
-      } else {
-         createInitialState();
-      }
-   }, [isEditing]);
 
    /**
     * Function handle cancel action.

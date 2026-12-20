@@ -78,13 +78,7 @@ export default [
             'error',
             {allowInterfaces: 'with-single-extends'}
          ],
-
-         // Still off after #91: ten effects call setState synchronously
-         // (PrepareStore, Cookies, Bookings, Clients, Calender, Building,
-         // RecordOpenItem and the booking modals). Fixing them means deriving
-         // that state instead of storing it, which changes behaviour, so it
-         // needs its own issue. See AGENTS.md.
-         'react-hooks/set-state-in-effect': 'off'
+         'react-hooks/set-state-in-effect': 'error'
       }
    },
    prettierRecommended

@@ -3,7 +3,6 @@ import {useDispatch, useSelector} from 'react-redux';
 import * as StoreActions from 'store';
 import {IReduxState} from 'models';
 import {SAVING_STAGE} from 'utils';
-import Loading from 'components/molecules/Loading';
 import {isEmpty} from 'lodash';
 
 export interface IProps {
@@ -16,9 +15,7 @@ export interface IProps {
  * @param {IProps} props
  * @returns
  */
-const PrepareStore: React.FC<IProps> = ({children}): React.JSX.Element | null => {
-   const [storeReady, setStoreReady] = React.useState<boolean>(true);
-
+const PrepareStore: React.FC<IProps> = ({children}): React.JSX.Element => {
    const dispatch = useDispatch();
    const {
       buildingStore: {buildings, savingStage}
@@ -32,25 +29,7 @@ const PrepareStore: React.FC<IProps> = ({children}): React.JSX.Element | null =>
          dispatch(StoreActions.getBuildingsData());
    }, []);
 
-   /**
-    * Effect to set store ready flag and close loaded component.
-    */
-   React.useEffect(() => {
-      if (buildings.length && savingStage === SAVING_STAGE.SUCCESS) {
-         setStoreReady(true);
-      }
-   }, [savingStage]);
-
-   if (storeReady) {
-      return <>{children}</>;
-   }
-
-   return (
-      <>
-         <Loading />
-         {children}
-      </>
-   );
+   return <>{children}</>;
 };
 
 export default PrepareStore;

@@ -5,7 +5,6 @@ import SearchInputField from 'components/atoms/SearchInputField';
 import {
    IAdminState,
    IBooking,
-   IClient,
    IDeleteHandler,
    IEditHandler,
    instanceOfBookings,
@@ -126,15 +125,12 @@ interface IProps {
  * @returns {React.JSX.Element}
  */
 const Bookings: React.FunctionComponent<IProps> = ({mainState}) => {
-   const [allBookingsPerPlace, setAllBookingsPerPlace] = React.useState<IBooking[]>([]);
-   const [bookingsList, setBookingsList] = React.useState<IBooking[]>([]);
    const [isEditing, setIsEditing] = React.useState(false);
    const [editedItemIndex, setEditedItemIndex] = React.useState<number | undefined>(undefined);
    const [editedSubItemIndex, setEditedSubItemIndex] = React.useState<number | undefined>(
       undefined
    );
    const [deleteItemIndex, setDeleteItemIndex] = React.useState<number | undefined>(undefined);
-   const [conflicts, setConflicts] = React.useState<string[]>([]);
    const [searchPhase, setSearchPhase] = React.useState<string>('');
    const [filterAccepted, setFilterAccepted] = React.useState<boolean>(false);
    const [openRecords, setOpenRecords] = React.useState<boolean>(false);
@@ -148,23 +144,31 @@ const Bookings: React.FunctionComponent<IProps> = ({mainState}) => {
    } = useSelector((state: IReduxState) => state);
 
    /**
-    * Function to handle the booking list. It is related to search input field.
-    * @param searchResults
-    * @param phase
+    * Bookings of the picked city and building.
     */
-   const bookingListHandler = (searchResults: (IClient | IBooking)[], phase: string): void => {
-      if (searchResults.length && instanceOfBookings(searchResults)) {
-         let filteredResult = filterBookingsPerPlace(searchResults, mainState, user);
-         if (filterAccepted) {
-            filteredResult = filteredResult.filter((r) => !r.accepted);
-         }
-         setBookingsList(filteredResult);
-         setSearchPhase(phase);
-      } else {
-         setBookingsList([]);
-         setSearchPhase(phase);
-      }
-   };
+   const allBookingsPerPlace = React.useMemo(
+      (): IBooking[] => filterBookingsPerPlace(bookings, mainState, user),
+      [bookings, mainState, user]
+   );
+
+   /**
+    * Booking list narrowed by the search input field and the accepted filter.
+    */
+   const bookingsList = React.useMemo((): IBooking[] => {
+      const searchedResults = searchSelectedContent(allBookingsPerPlace, 'person', searchPhase);
+      const filteredResults = filterAccepted
+         ? searchedResults.filter((r) => !r.accepted)
+         : searchedResults;
+      return instanceOfBookings(filteredResults) ? filteredResults : [];
+   }, [allBookingsPerPlace, searchPhase, filterAccepted]);
+
+   /**
+    * Conflicts between the bookings of the picked building.
+    */
+   const conflicts = React.useMemo(
+      (): string[] => (user?.isAdmin ? checkAllBookingsConflicts(allBookingsPerPlace) : []),
+      [user, allBookingsPerPlace]
+   );
 
    /**
     * Function to handle edited item and set related property edit item and fill up booking form.
@@ -209,10 +213,6 @@ const Bookings: React.FunctionComponent<IProps> = ({mainState}) => {
       if (typeof deleteItemIndex === 'undefined') return;
       const currentBooking = cloneDeep(bookingsList[deleteItemIndex]);
       if (currentBooking.id) dispatch(deleteBooking(currentBooking.id));
-      bookingListHandler(
-         bookings.filter((b) => b.id !== currentBooking.id),
-         searchPhase
-      );
       initialBookingState();
       dispatch(closeModal());
    };
@@ -234,29 +234,6 @@ const Bookings: React.FunctionComponent<IProps> = ({mainState}) => {
       setDeleteItemIndex(undefined);
    };
 
-   /**
-    * Function for handle UseEffect call back.
-    */
-   const handlerEffectCallBack = (): void => {
-      const bookingByPlace: IBooking[] = filterBookingsPerPlace(bookings, mainState, user);
-      setAllBookingsPerPlace(bookingByPlace);
-      let searchedResults = searchSelectedContent(bookingByPlace, 'person', searchPhase);
-      if (filterAccepted) {
-         searchedResults = searchedResults.filter((r) => !r.accepted);
-      }
-      if (!searchedResults.length) setBookingsList([]);
-      if (instanceOfBookings(searchedResults)) setBookingsList(searchedResults);
-      if (user?.isAdmin) {
-         const bookingWithConflicts = checkAllBookingsConflicts(bookingByPlace);
-         setConflicts(bookingWithConflicts);
-      }
-   };
-
-   /**
-    * Effect to refresh view after user search phase
-    */
-   React.useEffect(handlerEffectCallBack, [bookings, mainState, filterAccepted]);
-
    return (
       <BookingsWrapper>
          <BookingsHeader>
@@ -274,7 +251,7 @@ const Bookings: React.FunctionComponent<IProps> = ({mainState}) => {
                placeholder="Wyszukaj rezerwację"
                searchContent={bookings}
                searchProperty="person"
-               searchContentHandler={bookingListHandler}
+               searchContentHandler={(_results, phase) => setSearchPhase(phase)}
             />
             <AcceptedFilterWrapper>
                <Checkbox

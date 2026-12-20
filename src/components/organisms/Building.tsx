@@ -133,7 +133,6 @@ interface IProps {
  * @returns {React.JSX.Element}
  */
 const Building: React.FunctionComponent<IProps> = ({mainState}) => {
-   const [currentCity, setCurrentCity] = React.useState<IBuilding | undefined>(undefined);
    const [message, setMessage] = React.useState<IEmployeeMessage | undefined>();
    const [displayConfirmation, setDisplayConfirmation] = React.useState(false);
 
@@ -163,18 +162,14 @@ const Building: React.FunctionComponent<IProps> = ({mainState}) => {
    };
 
    /**
-    * Function to find and return building into building database.
-    * @param pickedCity
-    * @returns {Object<IBuilding> | undefined}
+    * Building picked in the navigation panel.
     */
-   const findBuilding = (pickedCity: string): IBuilding | undefined => {
+   const currentCity = React.useMemo((): IBuilding | undefined => {
       const allBuildings = generateAllBuilding(buildings) || INITIAL_ALL_BUILDINGS;
-      const currentBuilding = allBuildings[pickedCity].find(
+      return allBuildings[city.value]?.find(
          (b: IBuilding): boolean => b.property === building.value
       );
-      reset({...INITIAL_EMPLOYEE_MESSAGE, email: currentBuilding?.email || ''});
-      return currentBuilding;
-   };
+   }, [buildings, city.value, building.value]);
 
    /**
     * Function to submit actual form values into form employee message state.
@@ -215,9 +210,12 @@ const Building: React.FunctionComponent<IProps> = ({mainState}) => {
       reset({...INITIAL_EMPLOYEE_MESSAGE});
    };
 
+   /**
+    * Point the employee message form at the address of the picked building.
+    */
    React.useEffect(() => {
-      setCurrentCity(findBuilding(city.value));
-   }, [mainState]);
+      reset({...INITIAL_EMPLOYEE_MESSAGE, email: currentCity?.email || ''});
+   }, [currentCity, reset]);
 
    if (!currentCity) {
       return null;

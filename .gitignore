@@ -121,6 +121,7 @@ firebase.json
 # Github
 /.github/*
 !/.github/workflows/
+!/.github/dependabot.yml
 
 # build
 /public

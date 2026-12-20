@@ -19,7 +19,24 @@ Commits run `lint-staged` from a husky 9 pre-commit hook (`.husky/pre-commit`): 
 
 ## CI
 
-`.github/workflows/ci.yml` runs `npm ci`, `format:check`, `lint`, `typecheck` and `build` on Node 24 for every PR and push to `main`.
+`.github/workflows/ci.yml` runs `npm ci`, `format:check`, `lint`, `typecheck`, `build` and `npm audit` on Node 24 for every PR and push to `main`.
+
+## Dependency updates
+
+Automation lives in `.github/dependabot.yml`. Dependabot is used instead of Renovate because it needs no app installation, so the automation starts working as soon as the file is on `main`; switching later is a config swap.
+
+- Weekly on Monday: minor and patch updates arrive as one grouped PR per ecosystem (`minor-and-patch` for npm, `actions` for workflows). Every major gets its own PR.
+- `.github/workflows/dependabot-auto-merge.yml` runs `gh pr merge --auto --squash` for `version-update:semver-patch` only, so the merge waits for the "Lint, typecheck and build" check. It needs the repository setting `allow_auto_merge`.
+- Majors are never auto-merged. Handle one at a time: open an issue, branch, upgrade, run `format:check`, `lint`, `typecheck`, `build` plus a dev-server or container smoke test, then merge with `Closes #N`.
+- Ignored majors: `@types/node` (stays on the Node runtime major), `typescript` (7 is evaluated in #92), `react`/`react-dom` (runtime and types have to move together).
+
+### Audit budget
+
+The CI job ends with `npm audit --omit=dev --audit-level=high` and copies the report into the workflow summary. The production tree is currently clean and the step is blocking, so a new high or critical advisory fails the build.
+
+- Fix with `npm audit fix --omit=dev` and review the lockfile diff; transitive bumps inside a caret range are usually safe.
+- If the fix needs a major of a parent package, open an issue and pin or ignore the parent meanwhile.
+- To accept a finding, force a patched version with `overrides` or lower the step to `--audit-level=critical` in the same PR, and leave the reason plus a follow-up issue behind.
 
 ## Runtime
 

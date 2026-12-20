@@ -176,6 +176,9 @@ npm audit --omit=dev --audit-level=high   # no high or critical advisories in pr
 
 `npm run lint:fix` and `npm run format` are the local variants that rewrite files.
 
+The lint config runs the `eslint-config-airbnb-extended` type-checked preset together with
+the React Compiler rules; `AGENTS.md` documents the conventions it enforces.
+
 Dependency updates are automated with Dependabot (`.github/dependabot.yml`): minor and patch
 updates arrive weekly as a single grouped PR per ecosystem, majors arrive one PR each and are
 never auto-merged, and patch updates are queued for auto-merge once CI passes. The audit result

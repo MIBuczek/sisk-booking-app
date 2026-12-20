@@ -25,7 +25,7 @@ const ConflictHeader = styled(Header)`
    width: 100%;
    font-size: 18px;
    margin: 40px 0 20px;
-   color: ${({theme}) => `${theme.error}`};
+   color: ${({theme}) => theme.error};
 
    @media (max-width: 1400px) {
       margin: 20px 0;

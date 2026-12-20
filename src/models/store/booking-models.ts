@@ -1,5 +1,5 @@
 import {IPayload, ISelectedExtraOptions} from 'models';
-import {CLIENT_TYPE, SIZE_OPTIONS} from 'utils';
+import {BOOKING_STATE, BOOKING_STATUS, CLIENT_TYPE, SIZE_OPTIONS} from 'utils';
 
 interface BookingDataLoadOptions {
    label: string;
@@ -15,7 +15,7 @@ interface ISingleBookingDate {
    endHour: Date;
    comments: string;
    participants: string;
-   status: string;
+   status: BOOKING_STATUS;
 }
 
 type TBooking =
@@ -77,8 +77,10 @@ interface IBookingsPayload extends IPayload {
    selectedLoadedPeriod: string;
 }
 
+// Redux's UnknownAction requires the implicit index signature that only a type alias gets.
+// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
 type IBookingsAction = {
-   type: string;
+   type: BOOKING_STATE;
    payload: IBookingsPayload;
 };
 

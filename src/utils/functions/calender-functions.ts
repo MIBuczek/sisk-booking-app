@@ -104,7 +104,7 @@ const formatCalenderHours = (date: Date): string => {
  * @param status
  * @returns {String}
  */
-const generateStatusBackground = (accepted: boolean, status: string): string => {
+const generateStatusBackground = (accepted: boolean, status: BOOKING_STATUS): string => {
    if (status === BOOKING_STATUS.DONE) {
       return '#454545';
    }
@@ -128,12 +128,12 @@ const prepareCalenderItem = (itemTitle: string, booking: IBooking, index: number
    return {
       id,
       allDay: false,
-      title: `${itemTitle}`,
+      title: itemTitle,
       bookedTime: `${formatTime(startHour)} - ${formatTime(endHour)}`,
-      bookedSize: `${size}`,
+      bookedSize: size,
       start: `${formatCalenderDate(day)}${formatDisplayTime(startHour)}`,
       end: `${formatCalenderDate(day)}${formatDisplayTime(endHour)}`,
-      color: `${generateStatusBackground(accepted, status)}`,
+      color: generateStatusBackground(accepted, status),
       itemIndex: index,
       accepted
    };

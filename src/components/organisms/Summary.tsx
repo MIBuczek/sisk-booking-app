@@ -4,7 +4,7 @@ import Header from 'components/atoms/Header';
 import Label from 'components/atoms/Label';
 import SelectInputField, {customStyles, SelectWrapper} from 'components/atoms/SelectInputField';
 import {CSVReportData, IReduxState, ISummaryClientBookings, TSelect} from 'models';
-import {Controller, useForm} from 'react-hook-form';
+import {Controller, useForm, useWatch} from 'react-hook-form';
 import {useSelector} from 'react-redux';
 import styled from 'styled-components';
 import {pl} from 'date-fns/locale';
@@ -323,12 +323,14 @@ const Summary = (): React.JSX.Element => {
    const {
       handleSubmit,
       control,
-      watch,
       reset,
       formState: {errors}
    } = useForm();
 
-   const {client: clientValue, fromMonth, toMonth, fromTheBeginning} = watch();
+   const clientValue = useWatch({control, name: 'client'});
+   const fromMonth = useWatch({control, name: 'fromMonth'});
+   const toMonth = useWatch({control, name: 'toMonth'});
+   const fromTheBeginning = useWatch({control, name: 'fromTheBeginning'});
 
    /**
     * Function to generate client options into dropdown.
@@ -442,7 +444,7 @@ const Summary = (): React.JSX.Element => {
     * @return {String}
     */
    const generateFileName = (
-      forAll: boolean = false,
+      forAll = false,
       fromSelectedMont = new Date(),
       toSelectedMonth = new Date()
    ): string => {

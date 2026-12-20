@@ -1,16 +1,12 @@
 import {SIZE_OPTIONS} from 'utils';
 
-type TSelect = {
+interface TSelect<T = string> {
    label: string;
-   value: string;
-};
-
-interface IBuildingOptions {
-   [x: string]: TSelect[];
+   value: T;
 }
 
-interface ISizeFieldOptions {
-   [x: string]: {[x: string]: SIZE_OPTIONS[]};
-}
+type IBuildingOptions = Record<string, TSelect[]>;
+
+type ISizeFieldOptions = Record<string, Record<string, SIZE_OPTIONS[]>>;
 
 export type {TSelect, IBuildingOptions, ISizeFieldOptions};

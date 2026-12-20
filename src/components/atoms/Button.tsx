@@ -1,10 +1,10 @@
 import styled from 'styled-components';
 
-type ButtonProps = {
+interface ButtonProps {
    large?: boolean;
    secondary?: boolean;
    tertiary?: boolean;
-};
+}
 
 /**
  * Button HTML component.

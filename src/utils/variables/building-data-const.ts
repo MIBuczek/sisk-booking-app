@@ -170,7 +170,7 @@ const ZERNIKI_WROCLAWSKIE_BUILDING: IBuilding[] = [
    }
 ];
 
-const INITIAL_ALL_BUILDINGS: {[x: string]: IBuilding[]} = {
+const INITIAL_ALL_BUILDINGS: Record<string, IBuilding[]> = {
    radwanice: RADWANICE_BUILDINGS,
    siechnice: SIECHNICE_BUILDINGS,
    'swieta-katarzyna': SWIETA_KATARZYNA_BUILDING,

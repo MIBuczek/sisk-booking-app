@@ -1,6 +1,6 @@
 import * as React from 'react';
 import {useDispatch} from 'react-redux';
-import {Controller, SubmitHandler, useForm} from 'react-hook-form';
+import {Controller, SubmitHandler, useForm, useWatch} from 'react-hook-form';
 import {cloneDeep} from 'lodash';
 import styled from 'styled-components';
 import {addMonths, setHours, setMinutes} from 'date-fns';
@@ -90,11 +90,11 @@ const BookingSingleTimeForm: React.FunctionComponent<IProps> = ({
       handleSubmit,
       formState: {errors},
       control,
-      reset,
-      watch
+      reset
    } = useForm<ISingleBookingDate>({defaultValues: {...BOOKING_SINGLE_TIME_INITIAL_VALUE}});
 
-   const {startHour: start, endHour: end} = watch();
+   const start = useWatch({control, name: 'startHour'});
+   const end = useWatch({control, name: 'endHour'});
 
    /**
     * Function to update initial form state of already saved data.

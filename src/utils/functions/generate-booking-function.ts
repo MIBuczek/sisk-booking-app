@@ -105,7 +105,7 @@ const generateBookingDetails = (
    selectedSize: SIZE_OPTIONS,
    bookingTime: ISingleBookingDate[],
    extraOptions: ISelectedExtraOptions[],
-   id: string = ''
+   id = ''
 ): IBookingToApprove => ({
    type: CLIENT_TYPE.CLIENT,
    city: cred.city.value,

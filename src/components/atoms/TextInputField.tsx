@@ -1,8 +1,8 @@
 import styled from 'styled-components';
 
-type InputType = {
+interface InputType {
    invalid?: boolean;
-};
+}
 
 /**
  * Input type text - HTML Element.

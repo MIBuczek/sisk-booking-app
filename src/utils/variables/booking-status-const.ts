@@ -6,7 +6,7 @@ enum BOOKING_STATUS {
    QUIT = 'QUIT'
 }
 
-const BOOKING_STATUS_OPTIONS: TSelect[] = [
+const BOOKING_STATUS_OPTIONS: TSelect<BOOKING_STATUS>[] = [
    {
       label: 'Nie odbyła się',
       value: BOOKING_STATUS.INITIAL

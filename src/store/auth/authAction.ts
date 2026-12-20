@@ -24,7 +24,7 @@ export const fetchingAuth = (): IAuthAction => ({
  * @param {IAuth} authData
  * @returns {IAuthAction}
  */
-export const fetchingAuthDone = (type: string, authData?: IAuth): IAuthAction => ({
+export const fetchingAuthDone = (type: LOGIN_STATE, authData?: IAuth): IAuthAction => ({
    type,
    payload: {
       isFetching: false,

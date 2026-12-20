@@ -414,7 +414,7 @@ const BookingForm: React.FunctionComponent<IProps> = ({
     * Function to update the state if admin want to assign client to current booking data.
     * If yes then fill up form fields and add client id into booking object
     */
-   const fillUpFormWithClientData = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>): void => {
+   const fillUpFormWithClientData = (e: React.MouseEvent<HTMLButtonElement>): void => {
       e.preventDefault();
       e.stopPropagation();
       const selectedClient = clients.find((c) => c.id === selectedClientId?.value);
@@ -497,6 +497,9 @@ const BookingForm: React.FunctionComponent<IProps> = ({
     * Effect to refresh the view after watched form value change
     */
    React.useEffect(() => {
+      // watch(cb) is a change subscription: useWatch would also fire on mount and reset the
+      // building/size fields of a booking that is being edited.
+      // eslint-disable-next-line react-hooks/incompatible-library
       const sub = watch((value, {name}) => {
          const currentCity = value.city?.value ?? '';
          const currentBuilding = value.building?.value ?? '';

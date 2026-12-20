@@ -1,11 +1,11 @@
 import * as React from 'react';
 import styled, {css} from 'styled-components';
 
-type CheckboxInput = {
+interface CheckboxInput {
    checked: boolean;
    disabled: boolean;
    isAccepted: boolean;
-};
+}
 
 const HiddenCheckbox = styled.input.attrs({type: 'checkbox'})`
    border: 0;

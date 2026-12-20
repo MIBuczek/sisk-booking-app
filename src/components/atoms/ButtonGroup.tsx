@@ -4,10 +4,10 @@ import styled from 'styled-components';
 import {SIZE_OPTIONS} from 'utils';
 import Button from 'components/atoms/Button';
 
-type GroupBtnProps = {
+interface GroupBtnProps {
    active?: boolean;
    disabled: boolean;
-};
+}
 
 const ButtonGroupWrapper = styled.div`
    display: flex;
@@ -42,13 +42,13 @@ const GroupBtn = styled(Button)<GroupBtnProps>`
    }
 `;
 
-export type TProps<T> = {
+export interface TProps<T> {
    itemPerPage?: boolean;
    value: T;
-   options: Array<T>;
+   options: T[];
    disabled: boolean;
    optionsHandler: (e: React.MouseEvent, value: T) => void;
-};
+}
 
 /**
  * Button group component.
@@ -63,11 +63,11 @@ const ButtonGroup: React.FunctionComponent<TProps<SIZE_OPTIONS | number>> = ({
    disabled,
    optionsHandler
 }): React.JSX.Element => (
-   <ButtonGroupWrapper className={`${itemPerPage ? 'itemPerPageContainer' : ''}`}>
+   <ButtonGroupWrapper className={itemPerPage ? 'itemPerPageContainer' : ''}>
       {!isEmpty(options)
          ? options.map((option): React.JSX.Element => (
               <GroupBtn
-                 className={`${itemPerPage ? 'itemPerPageItem' : ''}`}
+                 className={itemPerPage ? 'itemPerPageItem' : ''}
                  key={option}
                  active={value === option}
                  onClick={(e) => optionsHandler(e, option)}

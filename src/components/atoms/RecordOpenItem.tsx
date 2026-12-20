@@ -127,11 +127,7 @@ const RecordOpenItem: React.FunctionComponent<IProps> = ({
     * @param {String} sbId
     * @param {Number} sbMonth
     */
-   const checkSingleConflict = (
-      sbd: ISingleBookingDate,
-      sbId: string = '',
-      sbMonth: number = -1
-   ): void => {
+   const checkSingleConflict = (sbd: ISingleBookingDate, sbId = '', sbMonth = -1): void => {
       if (currentRecord.accepted) {
          setConflictedItems([]);
       } else {
@@ -151,11 +147,11 @@ const RecordOpenItem: React.FunctionComponent<IProps> = ({
     * Effect to check on initialization has record conflict with other one.
     */
    React.useEffect(() => {
-      checkSingleConflict(singleBooking, currentRecord.id as string, currentRecord.month as number);
+      checkSingleConflict(singleBooking, currentRecord.id, currentRecord.month);
    }, []);
 
    return (
-      <SingleBookingTime className={`${conflictedItems.length ? 'conflict' : ''}`}>
+      <SingleBookingTime className={conflictedItems.length ? 'conflict' : ''}>
          <RecordDetailSpan>
             <strong>Dzień: </strong>
             {modelDisplayValue(property, singleBooking.day)}
@@ -215,7 +211,7 @@ const RecordOpenItem: React.FunctionComponent<IProps> = ({
             <strong>Liczba uczestników: </strong>
             {singleBooking.participants || '[Brak informacji]'}
          </ParticipantSpan>
-         <CommentsSpan className={`${lastRecord ? 'lastRecord' : ''}`}>
+         <CommentsSpan className={lastRecord ? 'lastRecord' : ''}>
             <strong>Komentarz: </strong>
             {modelDisplayValue(property, singleBooking.comments)}
          </CommentsSpan>

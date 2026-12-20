@@ -12,10 +12,10 @@ import useScrollPosition from 'hooks/useScrollPosition ';
 import Anchor from 'components/atoms/Anchor';
 import Button from 'components/atoms/Button';
 
-type Navigation = {
+interface Navigation {
    isTop: boolean;
    isOpen: boolean;
-};
+}
 
 const NavWrapper = styled.nav<Navigation>`
    width: 100%;

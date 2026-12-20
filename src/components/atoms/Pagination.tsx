@@ -59,7 +59,7 @@ const Pagination: React.FunctionComponent<IProps> = ({
             type="button"
             key={number}
             onClick={() => nextPage(number)}
-            className={`${number === currentPage ? 'active' : ''}`}>
+            className={number === currentPage ? 'active' : ''}>
             {number}
          </PaginationBtn>
       ))}

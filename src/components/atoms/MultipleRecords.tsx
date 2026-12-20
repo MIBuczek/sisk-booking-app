@@ -8,9 +8,9 @@ import ButtonGroup from 'components/atoms/ButtonGroup';
 import MultipleRecordItem from 'components/atoms/MultipleRecordsItem';
 import Pagination from 'components/atoms/Pagination';
 
-type RecordDataType = {
+interface RecordDataType {
    empty?: boolean;
-};
+}
 
 const RecordWrapper = styled.div`
    width: 100%;
@@ -128,7 +128,7 @@ interface IProps {
    headers: string[];
    recordProperty: string[];
    recordPropertyDetails: string[];
-   recordPropertyDisplayMap: {[x: string]: string};
+   recordPropertyDisplayMap: Record<string, string>;
    isAdmin: boolean;
    isEmployee: boolean;
    conflicts: string[];

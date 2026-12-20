@@ -1,5 +1,5 @@
 import * as React from 'react';
-import {Controller, SubmitHandler, useForm} from 'react-hook-form';
+import {Controller, SubmitHandler, useForm, useWatch} from 'react-hook-form';
 import styled from 'styled-components';
 import Button from 'components/atoms/Button';
 import ErrorMsg from 'components/atoms/ErrorMsg';
@@ -98,19 +98,10 @@ const ClientForm: React.FunctionComponent<IProps> = ({
       formState: {errors},
       getValues,
       control,
-      reset,
-      watch
+      reset
    } = useForm<IClientForm>({defaultValues: cloneDeep(CLIENT_INITIAL_VALUE)});
 
-   const {type: clientType} = watch();
-
-   React.useEffect(() => {
-      if (isEditing && typeof editedItemIndex === 'number') {
-         editClientHandler(editedItemIndex);
-      } else {
-         createInitialState();
-      }
-   }, [isEditing]);
+   const clientType = useWatch({control, name: 'type'});
 
    /**
     * Function to submit actual form values into form state.
@@ -123,7 +114,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
          nip: cred.nip || '',
          contactPerson: cred.contactPerson || '',
          type: cred.type.value
-      } as IClient);
+      });
       setDisplayConfirmation(true);
    };
 
@@ -160,6 +151,14 @@ const ClientForm: React.FunctionComponent<IProps> = ({
       initialEditingState();
       setDisplayConfirmation(false);
    };
+
+   React.useEffect(() => {
+      if (isEditing && typeof editedItemIndex === 'number') {
+         editClientHandler(editedItemIndex);
+      } else {
+         createInitialState();
+      }
+   }, [isEditing]);
 
    /**
     * Function handle cancel action.

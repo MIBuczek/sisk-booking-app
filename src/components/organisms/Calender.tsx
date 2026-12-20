@@ -198,7 +198,7 @@ const BookingCalender: React.FunctionComponent<IProps> = ({
             const {city, building} = mainState;
             if (city.value === booking.city && building.value === booking.building) {
                booking.bookingTime.forEach((bt, index) => {
-                  const itemTitle = `${hasRights ? booking.person : booking.nick || 'Rezerwacja'}`;
+                  const itemTitle = hasRights ? booking.person : booking.nick || 'Rezerwacja';
                   if (bt.status !== BOOKING_STATUS.QUIT) {
                      acc.push(prepareCalenderItem(itemTitle, booking, index));
                   }
@@ -261,7 +261,7 @@ const BookingCalender: React.FunctionComponent<IProps> = ({
             <>
                {hasRights && (
                   <CalenderHeader>
-                     Kalendarz <span>{`${selectedLoadedPeriod}`}</span>
+                     Kalendarz <span>{selectedLoadedPeriod}</span>
                   </CalenderHeader>
                )}
                <FullCalendar

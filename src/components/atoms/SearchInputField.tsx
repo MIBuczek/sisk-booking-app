@@ -71,7 +71,7 @@ const SearchInputField: React.FunctionComponent<IProps> = ({
    /**
     * Delayed Query for typo in search filed.
     */
-   const delayedQuery = React.useCallback(debounce(searchHandler, 300), [searchPhase]);
+   const delayedQuery = React.useMemo(() => debounce(searchHandler, 300), [searchPhase]);
 
    /**
     * Effect to refresh view after delayedQuery results.

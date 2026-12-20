@@ -1,7 +1,8 @@
 import {IPayload} from 'models';
+import {CLIENTS_STATE, CLIENT_TYPE} from 'utils';
 
 interface IClient {
-   type: string;
+   type: CLIENT_TYPE;
    nick: string;
    name: string;
    contactPerson: string;
@@ -19,8 +20,10 @@ interface IClientsPayload extends IPayload {
    clients: IClient[];
 }
 
+// Redux's UnknownAction requires the implicit index signature that only a type alias gets.
+// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
 type IClientsActions = {
-   type: string;
+   type: CLIENTS_STATE;
    payload: IClientsPayload;
 };
 

@@ -13,7 +13,7 @@ const RECORDS_CLIENTS_ROW_DETAILS = [
    'nick'
 ];
 
-const RECORDS_CLIENTS_DETAILS_PROPERTY_MAP: {[x: string]: string} = {
+const RECORDS_CLIENTS_DETAILS_PROPERTY_MAP: Record<string, string> = {
    name: 'Imię i nazwisko',
    type: 'Typ',
    contactPerson: 'Osoba kontaktowa',

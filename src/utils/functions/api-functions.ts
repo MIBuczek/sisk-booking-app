@@ -78,7 +78,7 @@ const parseFirebaseBookingData = (acc: IBooking[], doc: DocumentData) => {
          modifiedBy: doc.data().modifiedBy || 'Unknown',
          modifiedAt: doc.data().modifiedAt || '',
          id: doc.id
-      } as IBooking);
+      });
    }
    return acc;
 };

@@ -100,7 +100,7 @@ const sendEmailNotification = async (
 const storeEmailNotification = (
    bookingData: IBooking,
    isAdmin: boolean,
-   buildingEmail: string = ''
+   buildingEmail = ''
 ): Promise<number> => {
    if (isAdmin) {
       return sendEmailNotification(

@@ -21,6 +21,16 @@ Commits run `lint-staged` from a husky 9 pre-commit hook (`.husky/pre-commit`): 
 
 `.github/workflows/ci.yml` runs `npm ci`, `format:check`, `lint`, `typecheck`, `build` and `npm audit` on Node 24 for every PR and push to `main`.
 
+## Lint policy
+
+`eslint.config.mjs` extends `eslint-config-airbnb-extended` with `eslint-plugin-prettier/recommended`, so the type-checked preset and the React Compiler rules of `eslint-plugin-react-hooks` v7 are active. #91 enabled the rules that had been switched off during the #82 migration:
+
+- Object shapes are `interface`, unions and aliases are `type`, index signatures are `Record<K, V>`. The six redux action aliases in `src/models/store/*-models.ts` stay type aliases: an interface has no implicit index signature, so it is not assignable to redux's `UnknownAction`. Those six lines carry a `consistent-type-definitions` exception with that reason.
+- Store and domain models use the enums from `src/utils/variables` instead of `string`: `IPayload.savingStage` is `SAVING_STAGE`, `ISingleBookingDate.status` is `BOOKING_STATUS`, `IClient.type`/`IClientForm.type` are `CLIENT_TYPE` and every action `type` is its `*_STATE` enum. `no-unsafe-enum-comparison` keeps new comparisons honest.
+- `TSelect<T = string>` is generic. Option arrays that hold an enum declare it (`CLIENT_OPTIONS`, `BOOKING_STATUS_OPTIONS`) and `findSelectedOption` infers from its arguments, so `select.value === SOME_ENUM.MEMBER` stays type safe.
+- Forms read watched values with `useWatch({control, name})`, not `watch()`. `BookingForm` keeps one `watch(cb)` subscription: `useWatch` also fires on mount, which would reset the building and size fields of the booking being edited.
+- `react-hooks/set-state-in-effect` stays off. Ten effects call `setState` synchronously (PrepareStore, Cookies, Bookings, Clients, Calender, Building, RecordOpenItem and the three booking modals); clearing them means deriving that state, which changes behaviour and needs its own issue.
+
 ## Dependency updates
 
 Automation lives in `.github/dependabot.yml`. Dependabot is used instead of Renovate because it needs no app installation, so the automation starts working as soon as the file is on `main`; switching later is a config swap.

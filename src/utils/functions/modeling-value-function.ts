@@ -7,7 +7,7 @@ import {formatDate, formatTime} from 'utils';
  *
  * @returns {Object}
  */
-const transformValue: {[x: string]: string} = {
+const transformValue: Record<string, string> = {
    INITIAL: 'Nie rozpoczęta',
    NOT_DONE: 'Nie rozpoczęta',
    DONE: 'Zakończona',

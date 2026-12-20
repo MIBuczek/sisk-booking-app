@@ -77,11 +77,13 @@ const Clients = (): React.JSX.Element => {
 
    const dispatch = useDispatch();
 
-   const {
-      clientStore: {clients, errorMessage: errorClient},
-      currentUserStore: {user, errorMessage: errorUser},
-      modal: {isOpen, type}
-   } = useSelector((state: IReduxState) => state);
+   const {clients, errorMessage: errorClient} = useSelector(
+      (state: IReduxState) => state.clientStore
+   );
+   const {user, errorMessage: errorUser} = useSelector(
+      (state: IReduxState) => state.currentUserStore
+   );
+   const {isOpen, type} = useSelector((state: IReduxState) => state.modal);
 
    /**
     * Client list narrowed by the search input field.

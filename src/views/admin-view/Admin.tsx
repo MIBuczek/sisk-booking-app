@@ -52,12 +52,14 @@ const Admin = (): React.JSX.Element => {
    // const lastMouseClick = useUserMouseClick();
    const dispatch = useDispatch();
 
-   const {
-      authStore: {auth},
-      modal: {isOpen, type},
-      currentUserStore: {user, savingStage: userSavingStatus},
-      clientStore: {clients, savingStage: clientSavingStatus}
-   } = useSelector((state: IReduxState) => state);
+   const {auth} = useSelector((state: IReduxState) => state.authStore);
+   const {isOpen, type} = useSelector((state: IReduxState) => state.modal);
+   const {user, savingStage: userSavingStatus} = useSelector(
+      (state: IReduxState) => state.currentUserStore
+   );
+   const {clients, savingStage: clientSavingStatus} = useSelector(
+      (state: IReduxState) => state.clientStore
+   );
 
    /**
     * Function select in dropdown user work place. City and building.

@@ -138,10 +138,14 @@ const Bookings: React.FunctionComponent<IProps> = ({mainState}) => {
    const dispatch = useDispatch();
 
    const {
-      bookingStore: {bookings, selectedLoadedPeriod, errorMessage: errorBooking},
-      currentUserStore: {user, errorMessage: errorUser},
-      modal: {isOpen, type}
-   } = useSelector((state: IReduxState) => state);
+      bookings,
+      selectedLoadedPeriod,
+      errorMessage: errorBooking
+   } = useSelector((state: IReduxState) => state.bookingStore);
+   const {user, errorMessage: errorUser} = useSelector(
+      (state: IReduxState) => state.currentUserStore
+   );
+   const {isOpen, type} = useSelector((state: IReduxState) => state.modal);
 
    /**
     * Bookings of the picked city and building.

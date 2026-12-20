@@ -42,11 +42,11 @@ const Main: React.FC<IProps> = (): React.JSX.Element => {
    const [mainState, setNavState] = React.useState<IMainState>(cloneDeep(initialMainState));
 
    const dispatch = useDispatch();
-   const {
-      modal: {isOpen, type},
-      authStore: {auth},
-      bookingStore: {bookings, savingStage: bookingSavingStatus}
-   } = useSelector((state: IReduxState) => state);
+   const {isOpen, type} = useSelector((state: IReduxState) => state.modal);
+   const {auth} = useSelector((state: IReduxState) => state.authStore);
+   const {bookings, savingStage: bookingSavingStatus} = useSelector(
+      (state: IReduxState) => state.bookingStore
+   );
 
    /**
     * Function to handler main state on user view.

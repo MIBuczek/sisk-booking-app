@@ -54,10 +54,8 @@ const BookingDetailsWrapper = styled.article`
 const ModalResolveBooking = (): React.JSX.Element => {
    const dispatch = useDispatch();
 
-   const {
-      currentUserStore: {user},
-      bookingStore: {booking, bookingTimeIndex}
-   } = useSelector((store: IReduxState) => store);
+   const {user} = useSelector((store: IReduxState) => store.currentUserStore);
+   const {booking, bookingTimeIndex} = useSelector((store: IReduxState) => store.bookingStore);
 
    /**
     * Function to dispatch update booking action with additional new booking time status

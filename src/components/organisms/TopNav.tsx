@@ -155,10 +155,8 @@ const NaviAnchor = styled(Anchor)`
 const TopNav = (): React.JSX.Element => {
    const dispatch = useDispatch();
 
-   const {
-      authStore,
-      currentUserStore: {user}
-   } = useSelector((store: IReduxState): IReduxState => store);
+   const authStore = useSelector((store: IReduxState) => store.authStore);
+   const {user} = useSelector((store: IReduxState) => store.currentUserStore);
 
    return (
       <NavWrapper>

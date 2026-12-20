@@ -315,10 +315,12 @@ const Summary = (): React.JSX.Element => {
    const [csvReportData, setCSVReportData] = React.useState<CSVReportData[]>([]);
    const [isSummaryGenerated, setIsSummaryGenerated] = React.useState<boolean>(false);
 
-   const {
-      clientStore: {clients, errorMessage: errorClient},
-      bookingStore: {bookings, errorMessage: errorBooking}
-   } = useSelector((state: IReduxState) => state);
+   const {clients, errorMessage: errorClient} = useSelector(
+      (state: IReduxState) => state.clientStore
+   );
+   const {bookings, errorMessage: errorBooking} = useSelector(
+      (state: IReduxState) => state.bookingStore
+   );
 
    const {
       handleSubmit,

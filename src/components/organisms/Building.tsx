@@ -139,10 +139,8 @@ const Building: React.FunctionComponent<IProps> = ({mainState}) => {
    const {city, building} = mainState;
 
    const dispatch = useDispatch();
-   const {
-      modal: {isOpen, type},
-      buildingStore: {buildings, errorMessage}
-   } = useSelector((state: IReduxState) => state);
+   const {isOpen, type} = useSelector((state: IReduxState) => state.modal);
+   const {buildings, errorMessage} = useSelector((state: IReduxState) => state.buildingStore);
 
    const {
       control,

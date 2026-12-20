@@ -7,7 +7,7 @@ import {CSVReportData, IReduxState, ISummaryClientBookings, TSelect} from 'model
 import {Controller, useForm} from 'react-hook-form';
 import {useSelector} from 'react-redux';
 import styled from 'styled-components';
-import pl from 'date-fns/locale/pl';
+import {pl} from 'date-fns/locale';
 import {registerLocale} from 'react-datepicker';
 import Button from 'components/atoms/Button';
 import {

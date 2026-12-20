@@ -3,9 +3,7 @@ import {useDispatch} from 'react-redux';
 import {Controller, SubmitHandler, useForm} from 'react-hook-form';
 import {cloneDeep} from 'lodash';
 import styled from 'styled-components';
-import addMonths from 'date-fns/addMonths';
-import setHours from 'date-fns/setHours';
-import setMinutes from 'date-fns/setMinutes';
+import {addMonths, setHours, setMinutes} from 'date-fns';
 import {DataPickerField} from 'components/atoms/DatapickerField';
 import Label from 'components/atoms/Label';
 import {closeModal} from 'store';
@@ -209,7 +207,6 @@ const BookingSingleTimeForm: React.FunctionComponent<IProps> = ({
                         shouldCloseOnSelect
                         placeholderText="Wybierz"
                         locale="pl"
-                        minDate={null}
                         maxDate={addMonths(generateMaxRangDate(hasRights), 8)}
                         dateFormat="dd-MM-yyyy"
                         invalid={!!errors.day}

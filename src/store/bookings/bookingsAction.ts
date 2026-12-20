@@ -1,4 +1,3 @@
-import {Dispatch} from 'react';
 import {
    addDoc,
    collection,
@@ -21,7 +20,7 @@ import {
    SAVING_STAGE,
    storeEmailNotification
 } from 'utils';
-import {IBooking, IBookingsAction, IModalAction, IReduxState} from 'models';
+import {IBooking, IBookingsAction, AppThunk} from 'models';
 import {openModal} from 'store';
 import {cloneDeep} from 'lodash';
 
@@ -187,8 +186,8 @@ export const getBookingsDataByDate =
       selectedLoadedPeriod: string;
       startDate: string;
       endDate: string;
-   }) =>
-   async (dispatch: Dispatch<IBookingsAction>): Promise<void> => {
+   }): AppThunk<Promise<void>> =>
+   async (dispatch): Promise<void> => {
       dispatch(fetchingBookings());
       try {
          const bookingCollection = await query(
@@ -212,8 +211,8 @@ export const getBookingsDataByDate =
  * Booking store action to get records form firebase in admin view.
  */
 export const getBookingsData =
-   () =>
-   async (dispatch: Dispatch<IBookingsAction>): Promise<void> => {
+   (): AppThunk<Promise<void>> =>
+   async (dispatch): Promise<void> => {
       dispatch(fetchingBookings());
       try {
          const bookingCollection = query(
@@ -237,8 +236,8 @@ export const getBookingsData =
  * Booking store action to get records form firebase in user view.
  */
 export const getBookingDataForUser =
-   () =>
-   async (dispatch: Dispatch<IBookingsAction>): Promise<void> => {
+   (): AppThunk<Promise<void>> =>
+   async (dispatch): Promise<void> => {
       dispatch(fetchingBookings());
       try {
          const bookingsQuery = query(
@@ -260,11 +259,12 @@ export const getBookingDataForUser =
  * Booking store action to add records to firebase database bookings collection.
  */
 export const addBooking =
-   (bookingData: IBooking, isAdmin: boolean, sendEmailNotification: boolean) =>
-   async (
-      dispatch: Dispatch<IBookingsAction | IModalAction>,
-      getStore: () => IReduxState
-   ): Promise<void> => {
+   (
+      bookingData: IBooking,
+      isAdmin: boolean,
+      sendEmailNotification: boolean
+   ): AppThunk<Promise<void>> =>
+   async (dispatch, getStore): Promise<void> => {
       try {
          const addedDocument = await addDoc(collection(db, BOOKING_COLLECTION_KEY), bookingData);
 
@@ -308,11 +308,12 @@ export const addBooking =
  * Booking store action to update records to firebase database bookings collection.
  */
 export const updateBooking =
-   (bookingData: IBooking, isAdmin: boolean, sendEmailNotification: boolean) =>
-   async (
-      dispatch: Dispatch<IBookingsAction | IModalAction>,
-      getStore: () => IReduxState
-   ): Promise<void> => {
+   (
+      bookingData: IBooking,
+      isAdmin: boolean,
+      sendEmailNotification: boolean
+   ): AppThunk<Promise<void>> =>
+   async (dispatch, getStore): Promise<void> => {
       try {
          await updateDoc(doc(db, BOOKING_COLLECTION_KEY, bookingData.id), bookingData);
 
@@ -357,8 +358,8 @@ export const updateBooking =
  * Booking store action to get current booking records from already stored bookings state.
  */
 export const getCurrentBooking =
-   (id: string, bookingTimeIndex: number) =>
-   async (dispatch: Dispatch<IBookingsAction>, getStore: () => IReduxState): Promise<void> => {
+   (id: string, bookingTimeIndex: number): AppThunk<Promise<void>> =>
+   async (dispatch, getStore): Promise<void> => {
       const {bookings, selectedLoadedPeriod} = getStore().bookingStore;
       const currentBooking = bookings.find((b) => b.id === id);
       if (currentBooking) {
@@ -376,8 +377,8 @@ export const getCurrentBooking =
  * Booking store action to get current booking records from already stored bookings state.
  */
 export const clearCurrentBooking =
-   () =>
-   async (dispatch: Dispatch<IBookingsAction>, getStore: () => IReduxState): Promise<void> => {
+   (): AppThunk<Promise<void>> =>
+   async (dispatch, getStore): Promise<void> => {
       const {bookings, selectedLoadedPeriod} = getStore().bookingStore;
       dispatch(getSingleBooking(bookings, null, undefined, selectedLoadedPeriod));
    };
@@ -386,11 +387,8 @@ export const clearCurrentBooking =
  * Booking store action to delete records to firebase database bookings collection.
  */
 export const deleteBooking =
-   (id: string) =>
-   async (
-      dispatch: Dispatch<IBookingsAction | IModalAction>,
-      getStore: () => IReduxState
-   ): Promise<void> => {
+   (id: string): AppThunk<Promise<void>> =>
+   async (dispatch, getStore): Promise<void> => {
       try {
          await deleteDoc(doc(db, BOOKING_COLLECTION_KEY, id));
          const {bookings, selectedLoadedPeriod} = getStore().bookingStore;
@@ -411,8 +409,8 @@ export const deleteBooking =
  * Booking store action to updated booking state by conflicted bookings.
  */
 export const updateBookingConflicts =
-   (conflictedBookings: IBooking[]) =>
-   async (dispatch: Dispatch<IBookingsAction>, getStore: () => IReduxState): Promise<void> => {
+   (conflictedBookings: IBooking[]): AppThunk<Promise<void>> =>
+   async (dispatch, getStore): Promise<void> => {
       const {bookings, selectedLoadedPeriod} = getStore().bookingStore;
       dispatch(getBookingConflicts(bookings, conflictedBookings, selectedLoadedPeriod));
    };
@@ -421,8 +419,8 @@ export const updateBookingConflicts =
  * Booking store action to clear booking state by conflicted bookings.
  */
 export const clearBookingConflicts =
-   () =>
-   async (dispatch: Dispatch<IBookingsAction>, getStore: () => IReduxState): Promise<void> => {
+   (): AppThunk<Promise<void>> =>
+   async (dispatch, getStore): Promise<void> => {
       const {bookings, selectedLoadedPeriod} = getStore().bookingStore;
       dispatch(clearBookingConflictsState(bookings, selectedLoadedPeriod));
    };

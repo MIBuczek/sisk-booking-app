@@ -9,9 +9,9 @@ interface IAuthPayload extends IPayload {
    auth?: IAuth;
 }
 
-interface IAuthAction {
+type IAuthAction = {
    type: string;
    payload: IAuthPayload;
-}
+};
 
 export type {IAuth, IAuthPayload, IAuthAction};

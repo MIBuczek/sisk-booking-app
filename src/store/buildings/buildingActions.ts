@@ -1,5 +1,4 @@
-import {Dispatch} from 'redux';
-import {IBuilding, IBuildingAction} from 'models';
+import {IBuilding, IBuildingAction, AppThunk} from 'models';
 import {BUILDING_STATE, db, parseFirebaseBuildingData, SAVING_STAGE} from 'utils';
 import {collection, getDocs} from 'firebase/firestore';
 
@@ -56,8 +55,8 @@ const fetchingBuildingsError = (errorMessage: string): IBuildingAction => ({
  * Building store action to get all buildings records from firebase buildings collections.
  */
 const getBuildingsData =
-   () =>
-   async (dispatch: Dispatch<IBuildingAction>): Promise<void> => {
+   (): AppThunk<Promise<void>> =>
+   async (dispatch): Promise<void> => {
       dispatch(fetchingBuildingsStart());
       try {
          const buildingsCollection = await collection(db, BUILDINGS_COLLECTION_KEY);

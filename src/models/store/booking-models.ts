@@ -74,10 +74,10 @@ interface IBookingsPayload extends IPayload {
    selectedLoadedPeriod: string;
 }
 
-interface IBookingsAction {
+type IBookingsAction = {
    type: string;
    payload: IBookingsPayload;
-}
+};
 
 export type {
    BookingDataLoadOptions,

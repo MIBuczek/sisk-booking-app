@@ -21,9 +21,9 @@ interface IBuildingPayload extends IPayload {
    buildings: IBuilding[];
 }
 
-interface IBuildingAction {
+type IBuildingAction = {
    type: string;
    payload: IBuildingPayload;
-}
+};
 
 export type {IBuilding, IBuildingPayload, IBuildingAction};

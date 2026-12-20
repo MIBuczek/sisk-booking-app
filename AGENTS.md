@@ -26,7 +26,10 @@ Commits run `lint-staged` from a husky 9 pre-commit hook (`.husky/pre-commit`): 
 - Vite 8 needs Node `^20.19` or `>=22.12`.
 - `index.html` at the repository root is the Vite entry point; `public/` is copied to `dist/` as is.
 - Only `VITE_`-prefixed variables reach the client (`import.meta.env`). `.env` values are expanded by npm (`$npm_package_name`), so run `npm start`/`npm run build` rather than bare `vite`.
-- Source imports are bare (`components/...`, `models/...`) and resolve through `baseUrl` in `tsconfig.json`; Vite picks them up via `resolve.tsconfigPaths`. `vite.config.mts` sits outside the TS project, so it is ignored by both `tsc` and eslint.
+- Source imports are bare (`components/...`, `models`, `utils`). `tsconfig.json` maps each `src` top-level directory with `paths` relative to the repository root (TypeScript 6 deprecates `baseUrl`), and Vite picks the same map up via `resolve.tsconfigPaths`. A new top-level `src` directory needs an entry in that map.
+- TypeScript 6 no longer auto-includes `node_modules/@types/*`: only the packages listed in `types` contribute globals, and the project lists none. Browser code must therefore avoid Node globals - use `import.meta.env` (`PROD`, `VITE_*`) instead of `process.env`. `@types/node` stays installed for tooling that runs under Node.
+- `moduleResolution` is `bundler`, which is what Vite's own resolution does and what `import.meta` needs. `vite.config.mts` sits outside the TS project, so it is ignored by both `tsc` and eslint.
+- TypeScript 7 (the native compiler) is the next hop; 6.0.3 still ships the JS implementation.
 - Vite does not run autoprefixer and the `browserslist` field was dropped with CRA. Add postcss + autoprefixer if older browsers need prefixed CSS.
 - `@fullcalendar/*` is pinned to 6.1.x; v7 is a rewrite (headless, plugins merged, Temporal instead of Date) and needs a separate migration.
 - Remaining `npm audit` findings are transitive (`websocket-driver` and `yaml` via firebase, `@babel/runtime`); tracked in #90.

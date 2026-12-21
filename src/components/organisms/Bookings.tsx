@@ -28,7 +28,6 @@ import {
    siskEmployeeCredentials
 } from 'utils';
 import ModalDelete from 'components/molecules/modals/ModalDelete';
-import BookingForm from 'components/molecules/forms/booking/BookingForm';
 import MultipleRecords from 'components/atoms/MultipleRecords';
 import ModalInfo from 'components/molecules/modals/ModalInfo';
 import ModalBookingStatus from 'components/molecules/modals/ModalBookingStatus';
@@ -40,6 +39,8 @@ import Modal from 'components/organisms/Modal';
 import ModalConflictDetails from 'components/molecules/modals/ModalConflictDetails';
 import Checkbox from 'components/atoms/Checkbox';
 import ModalSingleBookingTime from 'components/molecules/modals/ModalSingleBookingTime';
+
+const BookingForm = React.lazy(() => import('components/molecules/forms/booking/BookingForm'));
 
 const BookingsWrapper = styled.section`
    width: 60%;
@@ -307,16 +308,18 @@ const Bookings: React.FunctionComponent<IProps> = ({mainState}) => {
          {isOpen && (
             <Modal customClassName={type === MODAL_TYPES.BOOKINGS ? 'overflow' : undefined}>
                {type === MODAL_TYPES.BOOKINGS && (
-                  <BookingForm
-                     mainState={mainState}
-                     bookingsList={bookingsList}
-                     isEditing={isEditing}
-                     editedItemIndex={editedItemIndex}
-                     initialEditingState={initialBookingState}
-                     isSISKEmployee={siskEmployeeCredentials(user)}
-                     isAdmin={adminCredentials(user)}
-                     isOffice={user?.isOffice || false}
-                  />
+                  <React.Suspense fallback={null}>
+                     <BookingForm
+                        mainState={mainState}
+                        bookingsList={bookingsList}
+                        isEditing={isEditing}
+                        editedItemIndex={editedItemIndex}
+                        initialEditingState={initialBookingState}
+                        isSISKEmployee={siskEmployeeCredentials(user)}
+                        isAdmin={adminCredentials(user)}
+                        isOffice={user?.isOffice || false}
+                     />
+                  </React.Suspense>
                )}
                {type === MODAL_TYPES.BOOKINGS_STATUS && (
                   <ModalBookingStatus

@@ -9,10 +9,11 @@ import {ADMIN_TABS, BUILDINGS_OPTIONS, initialMainState, MODAL_TYPES, SAVING_STA
 import {cloneDeep, isEmpty} from 'lodash';
 import {useDispatch, useSelector} from 'react-redux';
 import Modal from 'components/organisms/Modal';
-import ModalBooking from 'components/molecules/modals/ModalBooking';
 import ModalInfo from 'components/molecules/modals/ModalInfo';
 import {Navigate} from 'react-router-dom';
 import {getBookingDataForUser} from 'store/bookings/bookingsAction';
+
+const ModalBooking = React.lazy(() => import('components/molecules/modals/ModalBooking'));
 
 const MainWrapper = styled.section`
    width: 100%;
@@ -84,7 +85,11 @@ const Main: React.FC<IProps> = (): React.JSX.Element => {
          <BookingCalender mainState={mainState} />
          {isOpen && (
             <Modal customClassName={type === MODAL_TYPES.BOOKINGS ? 'overflow' : undefined}>
-               {type === MODAL_TYPES.BOOKINGS && <ModalBooking mainState={mainState} />}
+               {type === MODAL_TYPES.BOOKINGS && (
+                  <React.Suspense fallback={null}>
+                     <ModalBooking mainState={mainState} />
+                  </React.Suspense>
+               )}
                {type === MODAL_TYPES.SUCCESS && <ModalInfo header="Rezerwacja" />}
                {type === MODAL_TYPES.ERROR && <ModalInfo header="Rezerwacja" />}
             </Modal>

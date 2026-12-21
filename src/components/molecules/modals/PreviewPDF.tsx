@@ -2,6 +2,7 @@ import {isEmpty} from 'lodash';
 import {IBookedTime, ISummaryClientBookings} from 'models';
 import {
    checkSelectedOption,
+   escapeHtml,
    formatDate,
    formatTime,
    modelDisplayValue,
@@ -18,7 +19,7 @@ import {
  */
 export const printPDFReport = (clientSummary: ISummaryClientBookings): void => {
    const {client} = clientSummary;
-   const new_tab = window.open('https://sisk-booking-app.web.app/#/raport-najmów', '_blank');
+   const new_tab = window.open(new URL('#/raport-najmów', window.location.href).href, '_blank');
 
    if (!new_tab) return;
 
@@ -247,7 +248,7 @@ export const printPDFReport = (clientSummary: ISummaryClientBookings): void => {
             <button type="button" class="btn-close">Zamknij</button>
         </aside>
         <section>
-            <h1 class="main-title">Raport najmów za okres</h1cla>
+            <h1 class="main-title">Raport najmów za okres</h1>
             <h4 class="period"></h4>
             <div class="client-basic-info"></div>
             <div class="client-booking-info"></div>     
@@ -278,9 +279,9 @@ export const printPDFReport = (clientSummary: ISummaryClientBookings): void => {
       if (!isEmpty(client[prop])) {
          const paragraph_client = document.createElement('p');
          paragraph_client.innerHTML = `
-      <strong>${RECORDS_CLIENTS_DETAILS_PROPERTY_MAP[prop]}</strong> : ${
+      <strong>${escapeHtml(RECORDS_CLIENTS_DETAILS_PROPERTY_MAP[prop])}</strong> : ${escapeHtml(
          modelDisplayValue(prop, client[prop]) || ''
-      }`;
+      )}`;
 
          const wrapper = document.createElement('div');
          wrapper.appendChild(paragraph_client);
@@ -311,9 +312,9 @@ export const printPDFReport = (clientSummary: ISummaryClientBookings): void => {
                selectedOptions.forEach(({options, fromHour, toHour}) => {
                   const selected_option_list_item = document.createElement('li');
                   selected_option_list_item.innerHTML = `<p>
-                Wybrana opcja : <span>${checkSelectedOption(options)}</span>
-                Od godziny : <span>${formatTime(fromHour)}</span>
-                Do godziny : <span>${formatTime(toHour)}</span>
+                Wybrana opcja : <span>${escapeHtml(checkSelectedOption(options))}</span>
+                Od godziny : <span>${escapeHtml(formatTime(fromHour))}</span>
+                Do godziny : <span>${escapeHtml(formatTime(toHour))}</span>
                 </p>`;
                   selected_option_list.append(selected_option_list_item);
                });
@@ -326,15 +327,15 @@ export const printPDFReport = (clientSummary: ISummaryClientBookings): void => {
 
             booking_general_details_wrapper.innerHTML = `
                 <p>
-                Budynek : <span>${transformValue[building]}</span>
-                Wynajmowana powierzchnia : <span>${size}</span> 
-                Udzielony rabat : <span>${discount || '0%'}</span><br>
-                Metoda płatności : <span>${transformValue[payment]}</span>
-                Dodatkowe Opcje : <span>${extraOptions ? 'Tak' : 'Nie'}</span>
+                Budynek : <span>${escapeHtml(transformValue[building])}</span>
+                Wynajmowana powierzchnia : <span>${escapeHtml(size)}</span> 
+                Udzielony rabat : <span>${escapeHtml(discount || '0%')}</span><br>
+                Metoda płatności : <span>${escapeHtml(transformValue[payment])}</span>
+                Dodatkowe Opcje : <span>${escapeHtml(extraOptions ? 'Tak' : 'Nie')}</span>
                 </p>
                 <p>
                 Dodatkowe informacje : <span class="comments">
-                ${message.length ? message : '[Brak]'}</span>
+                ${escapeHtml(message.length ? message : '[Brak]')}</span>
                 </p>`;
 
             booking_general_details_wrapper.append(selected_option_list);
@@ -348,16 +349,16 @@ export const printPDFReport = (clientSummary: ISummaryClientBookings): void => {
                   const detail_paragraph_two = document.createElement('p');
 
                   detail_paragraph_one.innerHTML = `
-                 Dzień : <span>${formatDate(day)}</span>
-                 Godzina rozpoczęcia : <span>${formatTime(startHour)}</span>
-                 Godzina zakończenia : <span>${formatTime(endHour)}</span>
-                 Liczba uczestników : <span>${participants || '[Brak]'}</span>
-                 Status : <span>${transformValue[status]}</span>
+                 Dzień : <span>${escapeHtml(formatDate(day))}</span>
+                 Godzina rozpoczęcia : <span>${escapeHtml(formatTime(startHour))}</span>
+                 Godzina zakończenia : <span>${escapeHtml(formatTime(endHour))}</span>
+                 Liczba uczestników : <span>${escapeHtml(participants || '[Brak]')}</span>
+                 Status : <span>${escapeHtml(transformValue[status])}</span>
                  `;
 
                   detail_paragraph_two.innerHTML = `Uwagi :
             <span class="comments">
-            ${comments.length ? comments : '[Brak]'}
+            ${escapeHtml(comments.length ? comments : '[Brak]')}
             </span>`;
 
                   booking_detail_list_item.append(detail_paragraph_one, detail_paragraph_two);
@@ -377,32 +378,32 @@ export const printPDFReport = (clientSummary: ISummaryClientBookings): void => {
    const paragraph_citi_radwanice = document.createElement('p');
    paragraph_citi_radwanice.classList.add('city-details');
    const booking_detail_wrapper_radwanice = document.createElement('div');
-   paragraph_citi_radwanice.innerHTML = `<strong>Radwanice</strong> : ${summaryTotalBookingsNumber(
-      clientSummary.radwanice
+   paragraph_citi_radwanice.innerHTML = `<strong>Radwanice</strong> : ${escapeHtml(
+      summaryTotalBookingsNumber(clientSummary.radwanice)
    )}`;
    generateBookingCityDetails(clientSummary.radwanice, booking_detail_wrapper_radwanice);
 
    const paragraph_citi_siechnice = document.createElement('p');
    paragraph_citi_siechnice.classList.add('city-details');
    const booking_detail_wrapper_siechnice = document.createElement('div');
-   paragraph_citi_siechnice.innerHTML = `<strong>Siechnice</strong> : ${summaryTotalBookingsNumber(
-      clientSummary.siechnice
+   paragraph_citi_siechnice.innerHTML = `<strong>Siechnice</strong> : ${escapeHtml(
+      summaryTotalBookingsNumber(clientSummary.siechnice)
    )}`;
    generateBookingCityDetails(clientSummary.siechnice, booking_detail_wrapper_siechnice);
 
    const paragraph_citi_katarzyna = document.createElement('p');
    paragraph_citi_katarzyna.classList.add('city-details');
    const booking_detail_wrapper_katarzyna = document.createElement('div');
-   paragraph_citi_katarzyna.innerHTML = `<strong>Święta Katarzyna</strong> : ${summaryTotalBookingsNumber(
-      clientSummary['swieta-katarzyna']
+   paragraph_citi_katarzyna.innerHTML = `<strong>Święta Katarzyna</strong> : ${escapeHtml(
+      summaryTotalBookingsNumber(clientSummary['swieta-katarzyna'])
    )}`;
    generateBookingCityDetails(clientSummary['swieta-katarzyna'], booking_detail_wrapper_katarzyna);
 
    const paragraph_citi_zerniki = document.createElement('p');
    paragraph_citi_zerniki.classList.add('city-details');
    const booking_detail_wrapper_zerniki = document.createElement('div');
-   paragraph_citi_zerniki.innerHTML = `<strong>Żerniki Wrocławskie</strong> : ${summaryTotalBookingsNumber(
-      clientSummary['zerniki-wroclawskie']
+   paragraph_citi_zerniki.innerHTML = `<strong>Żerniki Wrocławskie</strong> : ${escapeHtml(
+      summaryTotalBookingsNumber(clientSummary['zerniki-wroclawskie'])
    )}`;
    generateBookingCityDetails(clientSummary['zerniki-wroclawskie'], booking_detail_wrapper_zerniki);
 

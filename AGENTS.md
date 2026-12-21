@@ -88,6 +88,11 @@ The CI job ends with `npm audit --omit=dev --audit-level=high` and copies the re
 - Theme typing for styled-components lives in `src/styled.d.ts`.
 - Styling props stay off the DOM through `withConfig({shouldForwardProp: omitProps(...)})` from `src/style/styledProps.ts`. styled-components only strips `$`-prefixed props, so without the filter React warns about `small`, `bold`, `secondary`, `active`, `invalid`, `empty`, `checked`, `isAccepted` and the like, and the attributes end up in the markup. Add a new styling prop to that component's `omitProps` list, and put the filter on the base element (`Paragraph`), not on a `styled(Paragraph)` wrapper, which would stop the prop from reaching the component that draws the styles. Transient props are not an option here for the same reason.
 
+## HTML templates
+
+- Any value interpolated into an HTML string — a template literal assigned to `innerHTML`, or passed to `document.write` — goes through `escapeHtml` from `src/utils/functions/html-functions.ts`. Booking messages, per-slot comments and client details come from the public form, and the printed report writes into a popup on the app's own origin, so unescaped text there runs as script with the admin session's access.
+- The report popup opens `new URL('#/raport-najmów', window.location.href).href`, so dev and staging print against themselves instead of the production deployment.
+
 ## Store conventions
 
 - Redux slices live in `src/store/<domain>/`; thunks return `AppThunk<Promise<void>>` (`src/models/store/store-models.ts`).

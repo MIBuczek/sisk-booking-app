@@ -3,7 +3,7 @@ import {useDispatch, useSelector} from 'react-redux';
 import * as StoreActions from 'store';
 import {IReduxState} from 'models';
 import {SAVING_STAGE} from 'utils';
-import {isEmpty} from 'lodash';
+import {isEmpty} from 'lodash-es';
 
 export interface IProps {
    children: React.ReactNode;

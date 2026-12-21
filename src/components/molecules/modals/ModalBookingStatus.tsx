@@ -1,6 +1,6 @@
 import * as React from 'react';
 import Header from 'components/atoms/Header';
-import {isNil} from 'lodash';
+import {isNil} from 'lodash-es';
 import {IBooking} from 'models';
 import {useDispatch} from 'react-redux';
 import {updateBooking} from 'store';

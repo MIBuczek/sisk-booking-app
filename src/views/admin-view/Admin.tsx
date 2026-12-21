@@ -25,7 +25,7 @@ import Modal from 'components/organisms/Modal';
 import ModalOutLogOut from 'components/molecules/modals/ModalOutLogOut';
 import ModalLoadBookings from 'components/molecules/modals/ModalLoadBookings';
 import {getClientsData, getUserData, openModal} from 'store';
-import {isEmpty} from 'lodash';
+import {isEmpty} from 'lodash-es';
 
 const AdminWrapper = styled.section`
    width: 100%;

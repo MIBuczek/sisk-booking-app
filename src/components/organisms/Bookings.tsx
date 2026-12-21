@@ -33,7 +33,7 @@ import ModalInfo from 'components/molecules/modals/ModalInfo';
 import ModalBookingStatus from 'components/molecules/modals/ModalBookingStatus';
 import {BsFillExclamationCircleFill} from 'react-icons/bs';
 import Paragraph from 'components/atoms/Paragraph';
-import {cloneDeep} from 'lodash';
+import {cloneDeep} from 'lodash-es';
 import ErrorMsgServer from 'components/atoms/ErrorMsgServer';
 import Modal from 'components/organisms/Modal';
 import ModalConflictDetails from 'components/molecules/modals/ModalConflictDetails';

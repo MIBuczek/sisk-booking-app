@@ -1,4 +1,4 @@
-import {debounce} from 'lodash';
+import {debounce} from 'lodash-es';
 import {IBooking, IClient} from 'models';
 import * as React from 'react';
 import {BsSearch, BsXLg} from 'react-icons/bs';

@@ -5,7 +5,7 @@ import omitProps from 'style/styledProps';
 import {Controller, SubmitHandler, useForm, useWatch} from 'react-hook-form';
 import {addMonths, setHours, setMinutes} from 'date-fns';
 import {BsFillFileTextFill, BsRepeat, BsTrashFill, BsXLg} from 'react-icons/bs';
-import {cloneDeep, isEmpty} from 'lodash';
+import {cloneDeep, isEmpty} from 'lodash-es';
 import {fadeIn} from 'style/animation';
 import {IBookingTimeForm, ISingleBookingDate, isNumber} from 'models';
 import Label from 'components/atoms/Label';

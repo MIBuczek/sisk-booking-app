@@ -23,7 +23,7 @@ import {
    RECORDS_CLIENTS_ROW_DETAILS,
    summaryTotalBookingsNumber
 } from 'utils';
-import {cloneDeep, isEmpty, isEqual} from 'lodash';
+import {cloneDeep, isEmpty, isEqual} from 'lodash-es';
 import Paragraph from 'components/atoms/Paragraph';
 import {fadeInLeft} from 'style/animation';
 import ErrorMsgServer from 'components/atoms/ErrorMsgServer';

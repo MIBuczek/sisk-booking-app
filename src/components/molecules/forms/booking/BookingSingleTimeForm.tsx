@@ -1,7 +1,7 @@
 import * as React from 'react';
 import {useDispatch} from 'react-redux';
 import {Controller, SubmitHandler, useForm, useWatch} from 'react-hook-form';
-import {cloneDeep} from 'lodash';
+import {cloneDeep} from 'lodash-es';
 import styled from 'styled-components';
 import {addMonths, setHours, setMinutes} from 'date-fns';
 import {DataPickerField} from 'components/atoms/DatapickerField';

@@ -1,5 +1,5 @@
 import {TBooking} from 'models';
-import {isNil} from 'lodash';
+import {isNil} from 'lodash-es';
 import {formatDate, formatTime} from 'utils';
 
 /**

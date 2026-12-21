@@ -1,4 +1,4 @@
-import {cloneDeep, uniq} from 'lodash';
+import {cloneDeep, uniq} from 'lodash-es';
 import {IBooking, ISingleBookingDate} from 'models';
 import {BOOKING_STATUS} from 'utils';
 

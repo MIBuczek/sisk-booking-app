@@ -1,7 +1,7 @@
 import React from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import styled from 'styled-components';
-import {isNil} from 'lodash';
+import {isNil} from 'lodash-es';
 import {clearCurrentBooking, closeModal} from 'store';
 import {fadeIn} from 'style/animation';
 import {IBookingsPayload, IReduxState} from 'models';

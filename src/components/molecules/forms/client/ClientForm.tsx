@@ -12,7 +12,7 @@ import {useDispatch} from 'react-redux';
 import {IClient, IClientForm} from 'models';
 import {addClient, closeModal, updateClient} from 'store';
 import ConfirmAction from 'components/molecules/ConfirmAction';
-import {cloneDeep} from 'lodash';
+import {cloneDeep} from 'lodash-es';
 
 const ClientWrapper = styled.section`
    display: flex;

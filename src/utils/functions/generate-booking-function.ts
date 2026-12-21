@@ -22,7 +22,7 @@ import {
    PAYMENTS_OPTIONS,
    SIZE_OPTIONS
 } from 'utils';
-import {isEqual, uniqWith} from 'lodash';
+import {isEqual, uniqWith} from 'lodash-es';
 
 /**
  * Function to overwrite booking day object and add one hour to be as in CET time zone

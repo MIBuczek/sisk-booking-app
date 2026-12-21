@@ -22,7 +22,7 @@ import {
 } from 'utils';
 import {IBooking, IBookingsAction, AppThunk} from 'models';
 import {openModal} from 'store';
-import {cloneDeep} from 'lodash';
+import {cloneDeep} from 'lodash-es';
 
 const BOOKING_COLLECTION_KEY: Readonly<'bookings'> = 'bookings';
 

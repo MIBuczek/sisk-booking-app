@@ -2,7 +2,7 @@ import * as React from 'react';
 import styled from 'styled-components';
 import {Controller, SubmitHandler, useForm} from 'react-hook-form';
 import {useDispatch} from 'react-redux';
-import {isNil} from 'lodash';
+import {isNil} from 'lodash-es';
 import {
    BOOKING_STATUS_OPTIONS,
    BOOKING_TIME_STATUS_INITIAL_VALUE,

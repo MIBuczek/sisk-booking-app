@@ -1,4 +1,4 @@
-import {cloneDeep, isEmpty} from 'lodash';
+import {cloneDeep, isEmpty} from 'lodash-es';
 import {
    CSVBookingKeys,
    CSVClientKeys,

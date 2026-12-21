@@ -1,7 +1,7 @@
 import * as React from 'react';
 import styled from 'styled-components';
 import {useDispatch, useSelector} from 'react-redux';
-import {isNil} from 'lodash';
+import {isNil} from 'lodash-es';
 import {IBooking, IReduxState} from 'models';
 import {updateBooking} from 'store';
 import Header from 'components/atoms/Header';

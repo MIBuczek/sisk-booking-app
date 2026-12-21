@@ -1,4 +1,4 @@
-import {isEmpty} from 'lodash';
+import {isEmpty} from 'lodash-es';
 import {IBooking, IClient, IDeleteHandler, IEditHandler, singleInstanceOfBookings} from 'models';
 import * as React from 'react';
 import {fadeInLeft} from 'style/animation';

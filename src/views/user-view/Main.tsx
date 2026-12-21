@@ -6,7 +6,7 @@ import SideNav from 'components/organisms/SideNav';
 import {fadeIn} from 'style/animation';
 import {IMainState, IReduxState, TSelect} from 'models';
 import {ADMIN_TABS, BUILDINGS_OPTIONS, initialMainState, MODAL_TYPES, SAVING_STAGE} from 'utils';
-import {cloneDeep, isEmpty} from 'lodash';
+import {cloneDeep, isEmpty} from 'lodash-es';
 import {useDispatch, useSelector} from 'react-redux';
 import Modal from 'components/organisms/Modal';
 import ModalInfo from 'components/molecules/modals/ModalInfo';

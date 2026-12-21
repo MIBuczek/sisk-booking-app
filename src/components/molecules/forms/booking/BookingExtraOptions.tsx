@@ -7,7 +7,7 @@ import styled from 'styled-components';
 import {setHours, setMinutes} from 'date-fns';
 import Checkbox from 'components/atoms/Checkbox';
 import {BsFillFileTextFill, BsTrashFill, BsXLg} from 'react-icons/bs';
-import {cloneDeep, isEmpty} from 'lodash';
+import {cloneDeep, isEmpty} from 'lodash-es';
 import {checkSelectedOption, INITIAL_EXTRA_OPTIONS, modelDisplayValue} from 'utils';
 import {IExtraOptionForm, ISelectedExtraOptions, isNumber} from 'models';
 import RoundButton from 'components/atoms/ButtonRound';

@@ -1,5 +1,4 @@
 import {initializeApp} from 'firebase/app';
-import {getAuth} from 'firebase/auth';
 import {getFirestore} from 'firebase/firestore';
 
 /* Personal config */
@@ -26,7 +25,6 @@ if (import.meta.env.PROD) {
 
 const firebaseApp = initializeApp(SKD);
 
-const auth = getAuth(firebaseApp);
 const db = getFirestore(firebaseApp);
 
-export {auth, db};
+export {db, firebaseApp};

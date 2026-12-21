@@ -101,6 +101,12 @@ The CI job ends with `npm audit --omit=dev --audit-level=high` and copies the re
 - Any value interpolated into an HTML string — a template literal assigned to `innerHTML`, or passed to `document.write` — goes through `escapeHtml` from `src/utils/functions/html-functions.ts`. Booking messages, per-slot comments and client details come from the public form, and the printed report writes into a popup on the app's own origin, so unescaped text there runs as script with the admin session's access.
 - The report popup opens `new URL('#/raport-najmów', window.location.href).href`, so dev and staging print against themselves instead of the production deployment.
 
+## Error handling
+
+- `ErrorBoundary` (`src/components/molecules/`) wraps the routed views only, so a view that throws shows the `ServerError` page with the nav and footer still usable. It sits inside `AppWrapper` deliberately: a boundary above `TopNav` would take the whole page down for a broken view, and one per route would need a boundary in every route element.
+- The boundary clears itself when `resetKey` (the router pathname) changes, so navigating away from a broken page recovers without a reload. Anything that renders a `Routes`/`Outlet` outside `RoutedViews` in `Root.tsx` loses that recovery.
+- Render errors are logged with `console.error`; there is no error reporting service, so the browser console is the only trace. `eslint` warns on `console` and the warning is accepted here.
+
 ## Store conventions
 
 - Redux slices live in `src/store/<domain>/`; thunks return `AppThunk<Promise<void>>` (`src/models/store/store-models.ts`).

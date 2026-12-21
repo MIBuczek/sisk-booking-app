@@ -3,6 +3,7 @@ import {BsEnvelope, BsExclamationSquare} from 'react-icons/bs';
 import styled from 'styled-components';
 
 import Anchor, {iconNormal} from 'components/atoms/Anchor';
+import Button from 'components/atoms/Button';
 import Header from 'components/atoms/Header';
 import Paragraph from 'components/atoms/Paragraph';
 
@@ -44,6 +45,9 @@ const ServerError = (): React.JSX.Element => (
             <BsEnvelope style={iconNormal} />
             biuro@sisk-siechnice.pl
          </Anchor>
+         <Button type="button" onClick={() => window.location.reload()}>
+            Odśwież stronę
+         </Button>
       </ServerErrorContent>
    </ServerErrorWrapper>
 );

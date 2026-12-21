@@ -1,8 +1,9 @@
 import React, {Suspense} from 'react';
-import {HashRouter, Route, Routes} from 'react-router-dom';
+import {HashRouter, Route, Routes, useLocation} from 'react-router-dom';
 import styled from 'styled-components';
 
 import Cookies from 'components/molecules/Cookies';
+import ErrorBoundary from 'components/molecules/ErrorBoundary';
 import Footer from 'components/organisms/Footer';
 import Loading from 'components/molecules/Loading';
 import TopNav from 'components/organisms/TopNav';
@@ -24,14 +25,15 @@ const AppWrapper = styled.div`
 `;
 
 /**
- * App component - Root application components
+ * Routed views behind an error boundary that survives a broken page.
  *
- * @returns {React.JSX.Element} Return entire application
+ * @returns {React.JSX.Element} Return routed views
  */
-const App: React.FC = (): React.JSX.Element => (
-   <HashRouter>
-      <AppWrapper>
-         <TopNav />
+const RoutedViews = (): React.JSX.Element => {
+   const {pathname} = useLocation();
+
+   return (
+      <ErrorBoundary resetKey={pathname}>
          <Routes>
             <Route
                path="/"
@@ -81,6 +83,20 @@ const App: React.FC = (): React.JSX.Element => (
                }
             />
          </Routes>
+      </ErrorBoundary>
+   );
+};
+
+/**
+ * App component - Root application components
+ *
+ * @returns {React.JSX.Element} Return entire application
+ */
+const App: React.FC = (): React.JSX.Element => (
+   <HashRouter>
+      <AppWrapper>
+         <TopNav />
+         <RoutedViews />
          <Cookies />
          <Footer />
       </AppWrapper>

@@ -86,7 +86,8 @@ The CI job ends with `npm audit --omit=dev --audit-level=high` and copies the re
 ## Bundle
 
 - Routes are lazy in `src/views/Root.tsx`, and so is the booking form: `Main` and `Bookings` load `ModalBooking`/`BookingForm` through `React.lazy` with a local `Suspense`. The booking tree is ~190K raw / 46K gzip, so importing it statically puts react-select and react-datepicker back into the first load.
-- The entry chunk still carries Firebase (~570K raw) and the full vendor set, because `src/utils/index.ts` re-exports `firebase-const` and every slice imports `utils`. #120-#122 and #126 are the tracked follow-ups.
+- The entry chunk carries `firebase/app` and `firestore` (~486K raw) plus the vendor set, because `src/utils/index.ts` re-exports `firebase-const` and every slice imports `utils`. `firebase/auth` is not in it: `store/auth/firebase-auth.ts` names the three SDK entry points it needs and `authAction` pulls that module in with `import()`, so its 84K chunk arrives on the first login or logout. Firestore on the anonymous path is the open decision in #132.
+- Do not `import('firebase/auth')` straight from a thunk. A dynamic import yields the package namespace, so rolldown keeps every export and the chunk grows from 84K to 132K; the wrapper module keeps the static named imports tree-shakeable.
 
 ## Theme
 

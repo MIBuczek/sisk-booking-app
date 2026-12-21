@@ -1,6 +1,9 @@
 import {IAuth, IAuthAction, AppThunk} from 'models';
-import {auth, LOGIN_STATE, SAVING_STAGE} from 'utils';
-import {signInWithEmailAndPassword, signOut} from 'firebase/auth';
+import {LOGIN_STATE, SAVING_STAGE} from 'utils';
+
+/* firebase/auth is ~84K raw and nothing on the public calendar needs it, so it loads on the first login or logout. */
+const loadFirebaseAuth = (): Promise<typeof import('store/auth/firebase-auth')> =>
+   import('store/auth/firebase-auth');
 
 /**
  * Generate redux payload fetching authentication user action.
@@ -60,7 +63,8 @@ export const logInUser =
    async (dispatch): Promise<void> => {
       dispatch(fetchingAuth());
       try {
-         const resp = (await signInWithEmailAndPassword(auth, email, password)).user?.uid;
+         const {signIn} = await loadFirebaseAuth();
+         const resp = await signIn(email, password);
          if (resp) {
             const credentials: IAuth = {
                email,
@@ -84,7 +88,8 @@ export const logOutUser =
    async (dispatch): Promise<void> => {
       dispatch(fetchingAuth());
       try {
-         await signOut(auth);
+         const {signOutUser} = await loadFirebaseAuth();
+         await signOutUser();
          dispatch(fetchingAuthDone(LOGIN_STATE.LOG_OUT, undefined));
          window.location.reload();
       } catch (err) {

@@ -85,6 +85,7 @@ The CI job ends with `npm audit --omit=dev --audit-level=high` and copies the re
 
 ## Bundle
 
+- `TopNav` and `Footer` are static imports. Lazy-loading the two elements that are always on screen bought 11K of code splitting and cost a spinner plus a layout shift on every load; static, they render in the first commit and rolldown collapses the `TextInputField`/`Modal`/`Checkbox` shared chunks into the entry, so the shell is one request instead of six at the same gzip size.
 - Routes are lazy in `src/views/Root.tsx`, and so is the booking form: `Main` and `Bookings` load `ModalBooking`/`BookingForm` through `React.lazy` with a local `Suspense`. The booking tree is ~190K raw / 46K gzip, so importing it statically puts react-select and react-datepicker back into the first load.
 - The entry chunk carries `firebase/app` and `firestore` (~486K raw) plus the vendor set, because `src/utils/index.ts` re-exports `firebase-const` and every slice imports `utils`. `firebase/auth` is not in it: `store/auth/firebase-auth.ts` names the three SDK entry points it needs and `authAction` pulls that module in with `import()`, so its 84K chunk arrives on the first login or logout. Firestore on the anonymous path is the open decision in #132.
 - Do not `import('firebase/auth')` straight from a thunk. A dynamic import yields the package namespace, so rolldown keeps every export and the chunk grows from 84K to 132K; the wrapper module keeps the static named imports tree-shakeable.

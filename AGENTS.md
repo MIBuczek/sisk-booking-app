@@ -82,6 +82,11 @@ The CI job ends with `npm audit --omit=dev --audit-level=high` and copies the re
 - Remaining `npm audit` findings are transitive (`websocket-driver` and `yaml` via firebase, `@babel/runtime`); tracked in #90.
 - Runtime dependencies are all maintained. The loading indicator is a styled-components keyframe spinner (`LoaderDots` in `components/molecules/Loading.tsx`) and CSV reports are built locally (`buildCsv`/`downloadCsv` in `utils/functions/csv-functions.ts`), so `react-loaders`, `loaders.css` and `react-csv` stay out.
 
+## Bundle
+
+- Routes are lazy in `src/views/Root.tsx`, and so is the booking form: `Main` and `Bookings` load `ModalBooking`/`BookingForm` through `React.lazy` with a local `Suspense`. The booking tree is ~190K raw / 46K gzip, so importing it statically puts react-select and react-datepicker back into the first load.
+- The entry chunk still carries Firebase (~570K raw) and the full vendor set, because `src/utils/index.ts` re-exports `firebase-const` and every slice imports `utils`. #120-#122 and #126 are the tracked follow-ups.
+
 ## Theme
 
 - `PrepareStore` sits above `ThemeProvider` in `src/index.tsx`, so anything it renders cannot read `theme.*`. `LoaderDots` is used there, which is why its dot colour falls back to `mainTheme.green` when no theme is in context.

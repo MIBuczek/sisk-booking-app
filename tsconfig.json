@@ -26,7 +26,6 @@
       "models/*": ["./src/models/*"],
       "providers": ["./src/providers"],
       "providers/*": ["./src/providers/*"],
-      "reportWebVitals": ["./src/reportWebVitals.js"],
       "store": ["./src/store"],
       "store/*": ["./src/store/*"],
       "style": ["./src/style"],

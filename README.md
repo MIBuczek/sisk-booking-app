@@ -88,7 +88,6 @@ Views available:
 ├── .dockerignore
 ├── .env
 ├── .gitignore
-├── .jshintrc
 ├── .nvmrc
 ├── .prettierignore
 ├── .prettierrc

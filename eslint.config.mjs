@@ -10,6 +10,7 @@ export default [
          'public/**',
          'eslint.config.mjs',
          'vite.config.mts',
+         'vitest.config.mts',
          'src/vite-env.d.ts'
       ]
    },

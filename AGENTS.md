@@ -11,6 +11,8 @@ Vite 8 + React 19 + TypeScript 6 booking calendar for SISK.
 - `npm run lint` - eslint 9 with the flat config in `eslint.config.mjs` (used by CI)
 - `npm run lint:fix` - same, with `--fix`
 - `npm run typecheck` - `tsc --noEmit` with the native TypeScript 7 compiler (used by CI). `npx tsc6 --noEmit` runs the 6.0 API compiler that eslint and editors use, for comparison.
+- `npm test` - vitest, one run, no watch (used by CI)
+- `npm run test:watch` - vitest in watch mode
 - `npm run format` - prettier `--write .` (reformats the whole repo; avoid in unrelated changes)
 - `npm run isready` - format, lint, build and `firebase deploy --only hosting`
 - `npm run docker:build` / `npm run docker:up` - build the multi-stage image and serve it on port 3000 (see Containers)
@@ -19,7 +21,17 @@ Commits run `lint-staged` from a husky 9 pre-commit hook (`.husky/pre-commit`): 
 
 ## CI
 
-`.github/workflows/ci.yml` runs `npm ci`, `format:check`, `lint`, `typecheck`, `build` and `npm audit` on Node 24 for every PR and push to `main`.
+`.github/workflows/ci.yml` runs `npm ci`, `format:check`, `lint`, `typecheck`, `test`, `build` and `npm audit` on Node 24 for every PR and push to `main`.
+
+## Tests
+
+`vitest.config.mts` runs the suite in the `node` environment with `resolve.tsconfigPaths`, so tests import through the same aliases as the app (`utils/functions/...`). `eslint.config.mjs` already allows devDependencies under `src/tests/**` and `**/*.test.ts`; the vitest config is added to the ignore list next to `vite.config.mts` because it sits outside `tsconfig.json`'s `include`.
+
+- `test.env.TZ` is pinned to `Europe/Warsaw`. The calendar helpers read local time (`getHours`, `getTimezoneOffset`), so without it a wall clock assertion passes here and fails on the UTC runner.
+- Tests cover the pure helpers only: `error-functions`, `csv-functions`, `calender-functions`, `generate-booking-function`, `summary-functions`. There is no DOM in the environment, so `downloadCsv` and the components stay untested until a component test needs `jsdom` and `@testing-library/react`.
+- Import the module under test directly (`utils/functions/csv-functions`), not the `utils` barrel, unless the module imports the barrel itself. The barrel initialises Firebase on import, which works in node but slows the suite.
+- Shared builders live in `src/tests/fixtures.ts` (`booking`, `client`, `singleBookingDate`, `extraOption`). Extend them instead of writing object literals per test.
+- Some tests pin behaviour that looks wrong on purpose, with a comment saying so: the cyclical booking adds a slot past the end day (rounding) and a second slot when the range is one day, and `prepareCalenderItem` reads 03:30 instead of 02:30 for the last hour of CEST. Fixing any of those should change its test.
 
 ## Lint policy
 
@@ -85,6 +97,7 @@ The CI job ends with `npm audit --omit=dev --audit-level=high` and copies the re
 
 ## Bundle
 
+- `TopNav` and `Footer` are static imports. Lazy-loading the two elements that are always on screen bought 11K of code splitting and cost a spinner plus a layout shift on every load; static, they render in the first commit and rolldown collapses the `TextInputField`/`Modal`/`Checkbox` shared chunks into the entry, so the shell is one request instead of six at the same gzip size.
 - Routes are lazy in `src/views/Root.tsx`, and so is the booking form: `Main` and `Bookings` load `ModalBooking`/`BookingForm` through `React.lazy` with a local `Suspense`. The booking tree is ~190K raw / 46K gzip, so importing it statically puts react-select and react-datepicker back into the first load.
 - The entry chunk carries `firebase/app` and `firestore` (~486K raw) plus the vendor set, because `src/utils/index.ts` re-exports `firebase-const` and every slice imports `utils`. `firebase/auth` is not in it: `store/auth/firebase-auth.ts` names the three SDK entry points it needs and `authAction` pulls that module in with `import()`, so its 84K chunk arrives on the first login or logout. Firestore on the anonymous path is the open decision in #132.
 - Do not `import('firebase/auth')` straight from a thunk. A dynamic import yields the package namespace, so rolldown keeps every export and the chunk grows from 84K to 132K; the wrapper module keeps the static named imports tree-shakeable.
@@ -100,7 +113,15 @@ The CI job ends with `npm audit --omit=dev --audit-level=high` and copies the re
 - Any value interpolated into an HTML string — a template literal assigned to `innerHTML`, or passed to `document.write` — goes through `escapeHtml` from `src/utils/functions/html-functions.ts`. Booking messages, per-slot comments and client details come from the public form, and the printed report writes into a popup on the app's own origin, so unescaped text there runs as script with the admin session's access.
 - The report popup opens `new URL('#/raport-najmów', window.location.href).href`, so dev and staging print against themselves instead of the production deployment.
 
+## Error handling
+
+- `ErrorBoundary` (`src/components/molecules/`) wraps the routed views only, so a view that throws shows the `ServerError` page with the nav and footer still usable. It sits inside `AppWrapper` deliberately: a boundary above `TopNav` would take the whole page down for a broken view, and one per route would need a boundary in every route element.
+- The boundary clears itself when `resetKey` (the router pathname) changes, so navigating away from a broken page recovers without a reload. Anything that renders a `Routes`/`Outlet` outside `RoutedViews` in `Root.tsx` loses that recovery.
+- Render errors are logged with `console.error`; there is no error reporting service, so the browser console is the only trace. `eslint` warns on `console` and the warning is accepted here.
+
 ## Store conventions
+
+- Failed actions end with `reportStoreError('<actionName>', err)` from `utils/functions/error-functions.ts`, not a rethrow. Every store action already dispatches its error state, so the failure is visible in the UI; nothing awaits `dispatch(...)` anywhere in `src` (no `await dispatch(`, no `.catch(`), which made the old `throw new Error(JSON.stringify(err))` an unhandled rejection carrying `"{}"` — `message`, `stack` and `name` are not enumerable. `toErrorMessage` is the pure half of the helper and is what a test runner should cover first.
 
 - Redux slices live in `src/store/<domain>/`; thunks return `AppThunk<Promise<void>>` (`src/models/store/store-models.ts`).
 - `src/store/dispatch.d.ts` augments `Dispatch` so `useDispatch()` accepts thunks.

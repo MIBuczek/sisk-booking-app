@@ -1,5 +1,5 @@
 import {IAuth, IAuthAction, AppThunk} from 'models';
-import {LOGIN_STATE, SAVING_STAGE} from 'utils';
+import {LOGIN_STATE, reportStoreError, SAVING_STAGE} from 'utils';
 
 /* firebase/auth is ~84K raw and nothing on the public calendar needs it, so it loads on the first login or logout. */
 const loadFirebaseAuth = (): Promise<typeof import('store/auth/firebase-auth')> =>
@@ -78,7 +78,7 @@ export const logInUser =
          dispatch(
             fetchingAuthError('Nie udane logowanie do aplikacji. Błedny adres e-mail lub hasło.')
          );
-         throw new Error(JSON.stringify(err));
+         reportStoreError('logInUser', err);
       }
    };
 
@@ -94,6 +94,6 @@ export const logOutUser =
          window.location.reload();
       } catch (err) {
          dispatch(fetchingAuthError('Problem z serwerem. Nieudane wylogowanie z aplikacji.'));
-         throw new Error(JSON.stringify(err));
+         reportStoreError('logOutUser', err);
       }
    };

@@ -1,5 +1,12 @@
 import {IClient, IClientsActions, AppThunk} from 'models';
-import {CLIENTS_STATE, db, MODAL_TYPES, parseFirebaseClientData, SAVING_STAGE} from 'utils';
+import {
+   CLIENTS_STATE,
+   db,
+   MODAL_TYPES,
+   parseFirebaseClientData,
+   reportStoreError,
+   SAVING_STAGE
+} from 'utils';
 import {openModal} from 'store';
 import {addDoc, collection, deleteDoc, doc, getDocs, updateDoc} from 'firebase/firestore';
 
@@ -69,7 +76,7 @@ export const getClientsData =
          dispatch(
             fetchingClientsError('Problem z serverem. Nie można pobrać bazy danych z klientami.')
          );
-         throw new Error(JSON.stringify(err));
+         reportStoreError('getClientsData', err);
       }
    };
 
@@ -93,7 +100,7 @@ export const addClient =
          dispatch(
             fetchingClientsError('Problem z serverem. Nie można dodać klienta do bazy danych')
          );
-         throw new Error(JSON.stringify(err));
+         reportStoreError('addClient', err);
       }
    };
 
@@ -115,7 +122,7 @@ export const updateClient =
          dispatch(
             fetchingClientsError('Problem z serverem. Nie można zaktualizować danych klienta.')
          );
-         throw new Error(JSON.stringify(err));
+         reportStoreError('updateClient', err);
       }
    };
 
@@ -135,6 +142,6 @@ export const deleteClient =
          );
       } catch (err) {
          dispatch(fetchingClientsError('Problem z serverem. Nie można skasować danych klienta.'));
-         throw new Error(JSON.stringify(err));
+         reportStoreError('deleteClient', err);
       }
    };

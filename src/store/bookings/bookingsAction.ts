@@ -17,6 +17,7 @@ import {
    db,
    MODAL_TYPES,
    parseFirebaseBookingData,
+   reportStoreError,
    SAVING_STAGE,
    storeEmailNotification
 } from 'utils';
@@ -203,7 +204,7 @@ export const getBookingsDataByDate =
          dispatch(
             fetchingBookingsError('Problem z serverem. Nie można pobrac danych rezerwacyjnych.')
          );
-         throw new Error(JSON.stringify(err));
+         reportStoreError('getBookingsDataByDate', err);
       }
    };
 
@@ -228,7 +229,7 @@ export const getBookingsData =
          dispatch(
             fetchingBookingsError('Problem z serverem. Nie można pobrac danych rezerwacyjnych.')
          );
-         throw new Error(JSON.stringify(err));
+         reportStoreError('getBookingsData', err);
       }
    };
 
@@ -251,7 +252,7 @@ export const getBookingDataForUser =
          dispatch(
             fetchingBookingsError('Problem z serverem. Nie można pobrac danych rezerwacyjnych.')
          );
-         throw new Error(JSON.stringify(err));
+         reportStoreError('getBookingDataForUser', err);
       }
    };
 
@@ -300,7 +301,7 @@ export const addBooking =
             openModal(MODAL_TYPES.ERROR, 'Problem z serverem. Nie można dodac Twojej rezerwacji.')
          );
 
-         throw new Error(JSON.stringify(err));
+         reportStoreError('addBooking', err);
       }
    };
 
@@ -350,7 +351,7 @@ export const updateBooking =
          dispatch(
             openModal(MODAL_TYPES.ERROR, 'Problem z serverem. Nie można zaktualizować rezerwacji.')
          );
-         throw new Error(JSON.stringify(err));
+         reportStoreError('updateBooking', err);
       }
    };
 
@@ -401,7 +402,7 @@ export const deleteBooking =
          dispatch(
             openModal(MODAL_TYPES.ERROR, 'Problem z serverem. Nie można skasować rezerwacji.')
          );
-         throw new Error(JSON.stringify(err));
+         reportStoreError('deleteBooking', err);
       }
    };
 

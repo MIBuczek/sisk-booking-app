@@ -1,9 +1,12 @@
 import React, {Suspense} from 'react';
-import {HashRouter, Route, Routes} from 'react-router-dom';
+import {HashRouter, Route, Routes, useLocation} from 'react-router-dom';
 import styled from 'styled-components';
 
 import Cookies from 'components/molecules/Cookies';
+import ErrorBoundary from 'components/molecules/ErrorBoundary';
+import Footer from 'components/organisms/Footer';
 import Loading from 'components/molecules/Loading';
+import TopNav from 'components/organisms/TopNav';
 import ServerError from 'views/user-view/ServerError';
 
 const Main = React.lazy(() => import('./user-view/Main'));
@@ -11,8 +14,6 @@ const Login = React.lazy(() => import('./admin-view/Login'));
 const Admin = React.lazy(() => import('./admin-view/Admin'));
 const NoMatch = React.lazy(() => import('./user-view/NoMatch'));
 const Contact = React.lazy(() => import('./user-view/Contact'));
-const TopNav = React.lazy(() => import('components/organisms/TopNav'));
-const Footer = React.lazy(() => import('components/organisms/Footer'));
 
 const AppWrapper = styled.div`
    width: 100%;
@@ -24,16 +25,15 @@ const AppWrapper = styled.div`
 `;
 
 /**
- * App component - Root application components
+ * Routed views behind an error boundary that survives a broken page.
  *
- * @returns {React.JSX.Element} Return entire application
+ * @returns {React.JSX.Element} Return routed views
  */
-const App: React.FC = (): React.JSX.Element => (
-   <HashRouter>
-      <AppWrapper>
-         <Suspense fallback={<Loading />}>
-            <TopNav />
-         </Suspense>
+const RoutedViews = (): React.JSX.Element => {
+   const {pathname} = useLocation();
+
+   return (
+      <ErrorBoundary resetKey={pathname}>
          <Routes>
             <Route
                path="/"
@@ -83,10 +83,22 @@ const App: React.FC = (): React.JSX.Element => (
                }
             />
          </Routes>
+      </ErrorBoundary>
+   );
+};
+
+/**
+ * App component - Root application components
+ *
+ * @returns {React.JSX.Element} Return entire application
+ */
+const App: React.FC = (): React.JSX.Element => (
+   <HashRouter>
+      <AppWrapper>
+         <TopNav />
+         <RoutedViews />
          <Cookies />
-         <Suspense fallback={<Loading />}>
-            <Footer />
-         </Suspense>
+         <Footer />
       </AppWrapper>
    </HashRouter>
 );

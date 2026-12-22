@@ -38,8 +38,7 @@
     "redux": "^5.0.1",
     "redux-thunk": "^3.1.0",
     "styled-components": "^6.7.0",
-    "temporal-polyfill": "^1.0.9",
-    "web-vitals": "^6.2.3"
+    "temporal-polyfill": "^1.0.9"
   },
   "devDependencies": {
     "@types/lodash-es": "^4.17.12",

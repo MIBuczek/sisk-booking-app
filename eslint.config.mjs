@@ -11,9 +11,7 @@ export default [
          'eslint.config.mjs',
          'vite.config.mts',
          'vitest.config.mts',
-         'src/vite-env.d.ts',
-         'src/serviceWorker.ts',
-         'src/reportWebVitals.js'
+         'src/vite-env.d.ts'
       ]
    },
    plugins.importX,

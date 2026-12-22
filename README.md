@@ -80,6 +80,7 @@ Views available:
 │   ├── providers
 │   ├── store
 │   ├── style
+│   ├── tests
 │   ├── theme
 │   ├── utils
 │   └── views
@@ -88,7 +89,6 @@ Views available:
 ├── .dockerignore
 ├── .env
 ├── .gitignore
-├── .jshintrc
 ├── .nvmrc
 ├── .prettierignore
 ├── .prettierrc
@@ -102,7 +102,8 @@ Views available:
 ├── README.md
 ├── storage.rules
 ├── tsconfig.json
-└── vite.config.mts
+├── vite.config.mts
+└── vitest.config.mts
 
 
 ```

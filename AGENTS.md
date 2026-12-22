@@ -11,6 +11,8 @@ Vite 8 + React 19 + TypeScript 6 booking calendar for SISK.
 - `npm run lint` - eslint 9 with the flat config in `eslint.config.mjs` (used by CI)
 - `npm run lint:fix` - same, with `--fix`
 - `npm run typecheck` - `tsc --noEmit` with the native TypeScript 7 compiler (used by CI). `npx tsc6 --noEmit` runs the 6.0 API compiler that eslint and editors use, for comparison.
+- `npm test` - vitest, one run, no watch (used by CI)
+- `npm run test:watch` - vitest in watch mode
 - `npm run format` - prettier `--write .` (reformats the whole repo; avoid in unrelated changes)
 - `npm run isready` - format, lint, build and `firebase deploy --only hosting`
 - `npm run docker:build` / `npm run docker:up` - build the multi-stage image and serve it on port 3000 (see Containers)
@@ -19,7 +21,17 @@ Commits run `lint-staged` from a husky 9 pre-commit hook (`.husky/pre-commit`): 
 
 ## CI
 
-`.github/workflows/ci.yml` runs `npm ci`, `format:check`, `lint`, `typecheck`, `build` and `npm audit` on Node 24 for every PR and push to `main`.
+`.github/workflows/ci.yml` runs `npm ci`, `format:check`, `lint`, `typecheck`, `test`, `build` and `npm audit` on Node 24 for every PR and push to `main`.
+
+## Tests
+
+`vitest.config.mts` runs the suite in the `node` environment with `resolve.tsconfigPaths`, so tests import through the same aliases as the app (`utils/functions/...`). `eslint.config.mjs` already allows devDependencies under `src/tests/**` and `**/*.test.ts`; the vitest config is added to the ignore list next to `vite.config.mts` because it sits outside `tsconfig.json`'s `include`.
+
+- `test.env.TZ` is pinned to `Europe/Warsaw`. The calendar helpers read local time (`getHours`, `getTimezoneOffset`), so without it a wall clock assertion passes here and fails on the UTC runner.
+- Tests cover the pure helpers only: `error-functions`, `csv-functions`, `calender-functions`, `generate-booking-function`, `summary-functions`. There is no DOM in the environment, so `downloadCsv` and the components stay untested until a component test needs `jsdom` and `@testing-library/react`.
+- Import the module under test directly (`utils/functions/csv-functions`), not the `utils` barrel, unless the module imports the barrel itself. The barrel initialises Firebase on import, which works in node but slows the suite.
+- Shared builders live in `src/tests/fixtures.ts` (`booking`, `client`, `singleBookingDate`, `extraOption`). Extend them instead of writing object literals per test.
+- Some tests pin behaviour that looks wrong on purpose, with a comment saying so: the cyclical booking adds a slot past the end day (rounding) and a second slot when the range is one day, and `prepareCalenderItem` reads 03:30 instead of 02:30 for the last hour of CEST. Fixing any of those should change its test.
 
 ## Lint policy
 

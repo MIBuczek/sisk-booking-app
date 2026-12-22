@@ -23,6 +23,8 @@ import {
    generateBookingDetails,
    generateBookingFormDetails,
    generateBuildingOptions,
+   lengthRules,
+   requiredRules,
    PAYMENTS_OPTIONS,
    selectClientOptions,
    selectedClientIdOption,
@@ -32,12 +34,10 @@ import {
 } from 'utils';
 import Header from 'components/atoms/Header';
 import TextAreaField from 'components/atoms/TextAreaField';
-import SelectInputField, {customStyles, SelectWrapper} from 'components/atoms/SelectInputField';
+import {SelectWrapper} from 'components/atoms/SelectInputField';
 import Label from 'components/atoms/Label';
-import ErrorMsg from 'components/atoms/ErrorMsg';
 import ButtonGroup from 'components/atoms/ButtonGroup';
 import Checkbox from 'components/atoms/Checkbox';
-import TextInputField from 'components/atoms/TextInputField';
 import Anchor from 'components/atoms/Anchor';
 import Button from 'components/atoms/Button';
 import {pl} from 'date-fns/locale';
@@ -50,6 +50,10 @@ import BookingTimeForm from 'components/molecules/forms/booking/BookingTimeForm'
 import WarningMsg from 'components/atoms/WarningMsg';
 import TimeStamps from 'components/molecules/TimeStamp';
 import AutocompleteTextInput from 'components/atoms/AutocompleteTextInput';
+import FormField from 'components/molecules/forms/fields/FormField';
+import SelectController from 'components/molecules/forms/fields/SelectController';
+import TextController from 'components/molecules/forms/fields/TextController';
+import CheckboxController from 'components/molecules/forms/fields/CheckboxController';
 
 registerLocale('pl', pl);
 
@@ -534,43 +538,24 @@ const BookingForm: React.FunctionComponent<IProps> = ({
          <BookingHeader>{bookingFormTitle()}</BookingHeader>
          {isSISKEmployee && (
             <AcceptWrapper>
-               <SelectWrapper>
-                  <Label>Dodaj najemcę</Label>
-                  <Controller
+               <FormField label="Dodaj najemcę">
+                  <SelectController
                      name="clientId"
                      control={control}
+                     options={selectClientOptions(clients)}
                      defaultValue={{label: '', value: ''}}
-                     render={({field: {onChange, onBlur, value}}) => (
-                        <SelectInputField
-                           options={selectClientOptions(clients)}
-                           placeholder="Wybierz"
-                           onChange={onChange}
-                           onBlur={onBlur}
-                           value={value}
-                           isDisabled={displayConfirmation}
-                           blurInputOnSelect
-                        />
-                     )}
+                     disabled={displayConfirmation}
                   />
-               </SelectWrapper>
+               </FormField>
                {isAdmin && (
-                  <SelectWrapper>
-                     <Label>Zakceptuj rezerwację</Label>
-                     <Controller
+                  <FormField label="Zakceptuj rezerwację">
+                     <CheckboxController
                         name="accepted"
-                        defaultValue={false}
                         control={control}
-                        render={({field: {onChange, value}}) => (
-                           <Checkbox
-                              checked={value}
-                              className="checkbox"
-                              name="accepted"
-                              changeHandler={onChange}
-                              disabled={displayConfirmation}
-                           />
-                        )}
+                        defaultValue={false}
+                        disabled={displayConfirmation}
                      />
-                  </SelectWrapper>
+                  </FormField>
                )}
                {compareClientIds() && (
                   <AutoFillContent>
@@ -582,66 +567,33 @@ const BookingForm: React.FunctionComponent<IProps> = ({
                )}
             </AcceptWrapper>
          )}
-         <SelectWrapper>
-            <Label>Miejscowość</Label>
-            <Controller
+         <FormField label="Miejscowość" error={errors.city}>
+            <SelectController
                name="city"
+               control={control}
+               options={CITY_OPTIONS}
                defaultValue={city}
-               control={control}
-               rules={{
-                  required: {
-                     value: true,
-                     message: 'Pole nie może być puste'
-                  }
-               }}
-               render={({field: {onChange, onBlur, value}}) => (
-                  <SelectInputField
-                     options={CITY_OPTIONS}
-                     styles={customStyles(!!errors.city)}
-                     placeholder="Wybierz"
-                     onChange={onChange}
-                     onBlur={onBlur}
-                     value={value}
-                     defaultValue={city}
-                     isDisabled={displayConfirmation}
-                     blurInputOnSelect
-                     isSearchable={false}
-                  />
-               )}
+               error={errors.city}
+               rules={requiredRules()}
+               disabled={displayConfirmation}
+               isSearchable={false}
+               withCustomStyles
             />
-            {errors.city && <ErrorMsg innerText={errors.city.message} />}
-         </SelectWrapper>
-         <SelectWrapper>
-            <Label>Obiekt</Label>
-            <Controller
+         </FormField>
+         <FormField label="Obiekt" error={errors.building}>
+            <SelectController
                name="building"
-               defaultValue={building}
                control={control}
-               rules={{
-                  required: {
-                     value: true,
-                     message: 'Pole nie może być puste'
-                  }
-               }}
-               render={({field: {onChange, onBlur, value}}) => (
-                  <SelectInputField
-                     options={selectBuildingOptions(cityValue.value, building)}
-                     styles={customStyles(!!errors.building)}
-                     placeholder="Wybierz"
-                     onChange={onChange}
-                     onBlur={onBlur}
-                     value={value}
-                     isDisabled={!cityValue || displayConfirmation}
-                     defaultValue={building}
-                     blurInputOnSelect
-                     isSearchable={false}
-                  />
-               )}
+               options={selectBuildingOptions(cityValue.value, building)}
+               defaultValue={building}
+               error={errors.building}
+               rules={requiredRules()}
+               disabled={!cityValue || displayConfirmation}
+               isSearchable={false}
+               withCustomStyles
             />
-            {errors.building && <ErrorMsg innerText={errors.building.message} />}
-         </SelectWrapper>
-         <SelectWrapper>
-            <Label>Rezerwowana powierzchnia</Label>
+         </FormField>
+         <FormField label="Rezerwowana powierzchnia">
             <ButtonWrapper>
                <ButtonGroup
                   options={sizeOptions}
@@ -650,71 +602,32 @@ const BookingForm: React.FunctionComponent<IProps> = ({
                   disabled={displayConfirmation}
                />
             </ButtonWrapper>
-         </SelectWrapper>
-         <SelectWrapper>
-            <Label>Płatność</Label>
-            <Controller
+         </FormField>
+         <FormField label="Płatność" error={errors.payment}>
+            <SelectController
                name="payment"
-               defaultValue={PAYMENTS_OPTIONS[0]}
                control={control}
-               rules={{
-                  required: {
-                     value: true,
-                     message: 'Pole nie może być puste'
-                  }
-               }}
-               render={({field: {onChange, onBlur, value}}) => (
-                  <SelectInputField
-                     options={PAYMENTS_OPTIONS}
-                     styles={customStyles(!!errors.payment)}
-                     placeholder="Wybierz"
-                     onChange={onChange}
-                     onBlur={onBlur}
-                     value={value}
-                     defaultValue={PAYMENTS_OPTIONS[0]}
-                     isDisabled={displayConfirmation}
-                     blurInputOnSelect
-                     isSearchable={false}
-                  />
-               )}
+               options={PAYMENTS_OPTIONS}
+               defaultValue={PAYMENTS_OPTIONS[0]}
+               error={errors.payment}
+               rules={requiredRules()}
+               disabled={displayConfirmation}
+               isSearchable={false}
+               withCustomStyles
             />
-            {errors.payment && <ErrorMsg innerText={errors.payment.message} />}
-         </SelectWrapper>
+         </FormField>
          <InputContainer className="info">
-            <InputWrapper>
-               <Label>Nick</Label>
-               <Controller
+            <FormField wrapper={InputWrapper} label="Nick" error={errors.nick}>
+               <TextController
                   name="nick"
-                  defaultValue={'Rezerwacja'}
                   control={control}
-                  rules={{
-                     required: {
-                        value: true,
-                        message: 'Pole nie może być puste'
-                     },
-                     minLength: {
-                        value: 3,
-                        message: 'Minimalna ilość znaków to 3'
-                     },
-                     maxLength: {
-                        value: 100,
-                        message: 'Maksymalna ilość znaków to 100'
-                     }
-                  }}
-                  render={({field: {onChange, onBlur, value}}) => (
-                     <TextInputField
-                        onBlur={onBlur}
-                        value={value}
-                        onChange={onChange}
-                        invalid={!!errors.nick}
-                        className="input"
-                        placeholder="Wpisz"
-                        disabled={displayConfirmation}
-                     />
-                  )}
+                  defaultValue="Rezerwacja"
+                  error={errors.nick}
+                  rules={lengthRules(3, 100)}
+                  placeholder="Wpisz"
+                  disabled={displayConfirmation}
                />
-               {errors.nick && <ErrorMsg innerText={errors.nick.message} />}
-            </InputWrapper>
+            </FormField>
             <InputWrapper>
                <WarningMsg
                   innerText="Pole [Nick] bedzie wyświetlane w głównym kalendarzu przy rezerwacji."
@@ -723,116 +636,53 @@ const BookingForm: React.FunctionComponent<IProps> = ({
             </InputWrapper>
          </InputContainer>
          <InputContainer>
-            <InputWrapper>
-               <Label>Imię i nazwisko</Label>
-               <Controller
+            <FormField wrapper={InputWrapper} label="Imię i nazwisko" error={errors.person}>
+               <TextController
                   name="person"
-                  defaultValue={''}
                   control={control}
-                  rules={{
-                     required: {
-                        value: true,
-                        message: 'Pole nie może być puste'
-                     },
-                     minLength: {
-                        value: 3,
-                        message: 'Minimalna ilość znaków to 3'
-                     },
-                     maxLength: {
-                        value: 100,
-                        message: 'Maksymalna ilość znaków to 100'
-                     }
-                  }}
-                  render={({field: {onChange, onBlur, value}}) => (
-                     <TextInputField
-                        onBlur={onBlur}
-                        value={value}
-                        onChange={onChange}
-                        invalid={!!errors.person}
-                        className="input"
-                        placeholder="Wpisz"
-                        disabled={displayConfirmation}
-                     />
-                  )}
+                  defaultValue=""
+                  error={errors.person}
+                  rules={lengthRules(3, 100)}
+                  placeholder="Wpisz"
+                  disabled={displayConfirmation}
                />
-               {errors.person && <ErrorMsg innerText={errors.person.message} />}
-            </InputWrapper>
-            <InputWrapper>
-               <Label>E-mail</Label>
-               <Controller
+            </FormField>
+            <FormField wrapper={InputWrapper} label="E-mail" error={errors.email}>
+               <TextController
                   name="email"
-                  defaultValue={''}
                   control={control}
+                  defaultValue=""
+                  error={errors.email}
                   rules={{
-                     required: {
-                        value: true,
-                        message: 'Pole nie może być puste'
-                     },
-                     minLength: {
-                        value: 8,
-                        message: 'Minimalna ilość znaków to 8'
-                     },
-                     maxLength: {
-                        value: 100,
-                        message: 'Maksymalna ilość znaków to 100'
-                     },
+                     ...lengthRules(8, 100),
                      validate: () =>
                         getValues('email').includes('@') || 'Adres email musi zawierać @'
                   }}
-                  render={({field: {onChange, onBlur, value}}) => (
-                     <TextInputField
-                        onBlur={onBlur}
-                        value={value}
-                        onChange={onChange}
-                        invalid={!!errors.email}
-                        className="input"
-                        placeholder="Wpisz"
-                        disabled={displayConfirmation}
-                     />
-                  )}
+                  placeholder="Wpisz"
+                  disabled={displayConfirmation}
                />
-               {errors.email && <ErrorMsg innerText={errors.email.message} />}
-            </InputWrapper>
-            <InputWrapper>
-               <Label>Telefon</Label>
-               <Controller
+            </FormField>
+            <FormField wrapper={InputWrapper} label="Telefon" error={errors.phone}>
+               <TextController
                   name="phone"
-                  defaultValue={''}
                   control={control}
+                  defaultValue=""
+                  error={errors.phone}
                   rules={{
-                     required: {
-                        value: true,
-                        message: 'Pole nie może być puste'
-                     },
-                     minLength: {
-                        value: 9,
-                        message: 'Minimalna ilość znaków to 9'
-                     },
-                     maxLength: {
-                        value: 15,
-                        message: 'Maksymalna ilość znaków to 15'
-                     },
+                     ...lengthRules(9, 15),
                      pattern: {
                         value: /^[0-9\s-]+$/,
                         message: 'Pole może zawierać tylko liczby,myślnik lub spacje'
                      }
                   }}
-                  render={({field: {onChange, onBlur, value}}) => (
-                     <TextInputField
-                        onBlur={onBlur}
-                        value={value}
-                        onChange={onChange}
-                        invalid={!!errors.phone}
-                        className="input"
-                        placeholder="000-000-000"
-                        disabled={displayConfirmation}
-                     />
-                  )}
+                  placeholder="000-000-000"
+                  disabled={displayConfirmation}
                />
-               {errors.phone && <ErrorMsg innerText={errors.phone.message} />}
-            </InputWrapper>
-            <AutocompleteWrapper>
-               <Label>Udzielony rabat</Label>
+            </FormField>
+            <FormField
+               wrapper={AutocompleteWrapper}
+               label="Udzielony rabat"
+               error={errors.discount}>
                <Controller
                   name="discount"
                   defaultValue={DISCOUNT_OPTIONS[0]}
@@ -879,8 +729,7 @@ const BookingForm: React.FunctionComponent<IProps> = ({
                      />
                   )}
                />
-               {errors.discount && <ErrorMsg innerText={errors.discount.message} />}
-            </AutocompleteWrapper>
+            </FormField>
          </InputContainer>
          <BookingTimeForm
             isAdmin={isAdmin}
@@ -912,23 +761,14 @@ const BookingForm: React.FunctionComponent<IProps> = ({
             )}
          />
          {isAdmin && isEditing && (
-            <ArchiveWrapper>
-               <Label>Zarchiwizować rezerwacje</Label>
-               <Controller
+            <FormField wrapper={ArchiveWrapper} label="Zarchiwizować rezerwacje">
+               <CheckboxController
                   name="archive"
-                  defaultValue={false}
                   control={control}
-                  render={({field: {onChange, value}}) => (
-                     <Checkbox
-                        checked={value}
-                        className="checkbox"
-                        name="archive"
-                        changeHandler={onChange}
-                        disabled={displayConfirmation}
-                     />
-                  )}
+                  defaultValue={false}
+                  disabled={displayConfirmation}
                />
-            </ArchiveWrapper>
+            </FormField>
          )}
          {isAdmin && (
             <RodoWrapper>

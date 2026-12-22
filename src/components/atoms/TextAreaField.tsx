@@ -1,3 +1,4 @@
+import * as React from 'react';
 import styled from 'styled-components';
 import omitProps from 'style/styledProps';
 
@@ -8,9 +9,11 @@ interface TextAreaType {
 /**
  * Textarea Input HTML Element.
  */
-const TextAreaField = styled.textarea.withConfig({
-   shouldForwardProp: omitProps('invalid')
-})<TextAreaType>`
+const TextAreaField = styled.textarea
+   .attrs((props: React.TextareaHTMLAttributes<HTMLTextAreaElement> & TextAreaType) => ({
+      'aria-invalid': props.invalid || undefined
+   }))
+   .withConfig({shouldForwardProp: omitProps('invalid')})<TextAreaType>`
    width: 390px;
    height: 135px;
    border-radius: 5px;

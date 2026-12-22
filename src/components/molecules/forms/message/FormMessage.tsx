@@ -166,7 +166,7 @@ const FormMessage = (): React.JSX.Element => {
             </ErrorServer>
          )}
          <MessageContent>
-            <Label>Imię i nazwisko</Label>
+            <Label htmlFor="message-person">Imię i nazwisko</Label>
             <Controller
                name="person"
                defaultValue={''}
@@ -187,6 +187,7 @@ const FormMessage = (): React.JSX.Element => {
                }}
                render={({field: {onChange, onBlur, value}}) => (
                   <TextInputField
+                     id="message-person"
                      onBlur={onBlur}
                      value={value}
                      onChange={onChange}
@@ -198,7 +199,7 @@ const FormMessage = (): React.JSX.Element => {
                )}
             />
             {errors.person && <ErrorMsg innerText={errors.person.message} />}
-            <Label>E-mail</Label>
+            <Label htmlFor="message-email">E-mail</Label>
             <Controller
                name="email"
                defaultValue={''}
@@ -220,6 +221,7 @@ const FormMessage = (): React.JSX.Element => {
                }}
                render={({field: {onChange, onBlur, value}}) => (
                   <TextInputField
+                     id="message-email"
                      onBlur={onBlur}
                      value={value}
                      onChange={onChange}
@@ -231,7 +233,7 @@ const FormMessage = (): React.JSX.Element => {
                )}
             />
             {errors.email && <ErrorMsg innerText={errors.email.message} />}
-            <Label>Telefon</Label>
+            <Label htmlFor="message-phone">Telefon</Label>
             <Controller
                name="phone"
                defaultValue={''}
@@ -256,6 +258,7 @@ const FormMessage = (): React.JSX.Element => {
                }}
                render={({field: {onChange, onBlur, value}}) => (
                   <TextInputField
+                     id="message-phone"
                      onBlur={onBlur}
                      value={value}
                      onChange={onChange}
@@ -267,7 +270,7 @@ const FormMessage = (): React.JSX.Element => {
                )}
             />
             {errors.phone && <ErrorMsg innerText={errors.phone.message} />}
-            <Label>Wiadomość</Label>
+            <Label htmlFor="message-message">Wiadomość</Label>
             <Controller
                name="message"
                defaultValue={''}
@@ -288,6 +291,7 @@ const FormMessage = (): React.JSX.Element => {
                }}
                render={({field: {onChange, onBlur, value}}) => (
                   <TextAreaField
+                     id="message-message"
                      onBlur={onBlur}
                      value={value}
                      onChange={onChange}
@@ -304,6 +308,7 @@ const FormMessage = (): React.JSX.Element => {
                   checked={police}
                   className="checkbox"
                   name="police"
+                  ariaLabel="Akceptuję klauzulę informacyjną"
                   disabled={displayConfirmation}
                   changeHandler={() => setPolice(displayConfirmation ? police : !police)}
                />

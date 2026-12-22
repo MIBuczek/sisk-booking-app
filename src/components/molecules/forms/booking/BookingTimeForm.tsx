@@ -321,13 +321,14 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
             </TimeOptionHeader>
             <TimeOptionsForm>
                <CheckboxWrapper>
-                  <Label>Rezerwacja cykliczna</Label>
+                  <Label htmlFor="booking-time-cyclical">Rezerwacja cykliczna</Label>
                   <Controller
                      name="cyclical"
                      defaultValue={false}
                      control={control}
                      render={({field: {onChange, value}}) => (
                         <Checkbox
+                           id="booking-time-cyclical"
                            checked={value}
                            className="checkbox"
                            name="cyclical"
@@ -338,7 +339,7 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                   />
                </CheckboxWrapper>
                <SingleOption small={cyclical}>
-                  <Label>Kiedy</Label>
+                  <Label htmlFor="booking-time-startDay">Kiedy</Label>
                   <Controller
                      name="startDay"
                      defaultValue={new Date()}
@@ -351,6 +352,7 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                      }}
                      render={({field: {onChange, onBlur, value}}) => (
                         <DatePicker
+                           id="booking-time-startDay"
                            small={cyclical}
                            showTimeSelect={false}
                            shouldCloseOnSelect
@@ -360,6 +362,7 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                            maxDate={addMonths(generateMaxRangDate(isAdmin), 8)}
                            dateFormat="dd-MM-yyyy"
                            invalid={!!errors.startDay}
+                           aria-invalid={errors.startDay ? 'true' : undefined}
                            onChange={onChange}
                            onBlur={onBlur}
                            selected={value}
@@ -371,7 +374,7 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                </SingleOption>
                {cyclical && (
                   <SingleOption small={cyclical}>
-                     <Label>Do kiedy</Label>
+                     <Label htmlFor="booking-time-endDay">Do kiedy</Label>
                      <Controller
                         name="endDay"
                         defaultValue={new Date()}
@@ -384,6 +387,7 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                         }}
                         render={({field: {onChange, onBlur, value}}) => (
                            <DatePicker
+                              id="booking-time-endDay"
                               small={cyclical}
                               showTimeSelect={false}
                               shouldCloseOnSelect
@@ -393,6 +397,7 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                               maxDate={addMonths(generateMaxRangDate(isAdmin), 8)}
                               dateFormat="dd-MM-yyyy"
                               invalid={!!errors.endDay}
+                              aria-invalid={errors.endDay ? 'true' : undefined}
                               onChange={onChange}
                               onBlur={onBlur}
                               selected={value}
@@ -404,7 +409,7 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                   </SingleOption>
                )}
                <SingleOption small={cyclical}>
-                  <Label>Od godziny</Label>
+                  <Label htmlFor="booking-time-startHour">Od godziny</Label>
                   <Controller
                      name="startHour"
                      defaultValue={new Date()}
@@ -417,6 +422,7 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                      }}
                      render={({field: {onChange, onBlur, value}}) => (
                         <DatePicker
+                           id="booking-time-startHour"
                            small={cyclical}
                            placeholderText="Wybierz"
                            showTimeSelect
@@ -425,6 +431,7 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                            minTime={setHours(setMinutes(new Date(), 0), 9)}
                            maxTime={setHours(setMinutes(new Date(), 30), 22)}
                            invalid={!!errors.startHour}
+                           aria-invalid={errors.startHour ? 'true' : undefined}
                            timeIntervals={15}
                            timeCaption="Godzina"
                            dateFormat="HH:mm"
@@ -439,7 +446,7 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                   {errors.startHour && <ErrorMsg innerText={errors.startHour.message} />}
                </SingleOption>
                <SingleOption small={cyclical}>
-                  <Label>Do godziny</Label>
+                  <Label htmlFor="booking-time-endHour">Do godziny</Label>
                   <Controller
                      name="endHour"
                      defaultValue={new Date()}
@@ -452,6 +459,7 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                      }}
                      render={({field: {onChange, onBlur, value}}) => (
                         <DatePicker
+                           id="booking-time-endHour"
                            small={cyclical}
                            placeholderText="Wybierz"
                            showTimeSelect
@@ -460,6 +468,7 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                            minTime={setHours(setMinutes(new Date(), 0), 9)}
                            maxTime={setHours(setMinutes(new Date(), 30), 22)}
                            invalid={!!errors.endHour}
+                           aria-invalid={errors.endHour ? 'true' : undefined}
                            timeIntervals={15}
                            timeCaption="Godzina"
                            dateFormat="HH:mm"
@@ -475,6 +484,7 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                </SingleOption>
                <ButtonWrapper small={false}>
                   <RoundButton
+                     aria-label={isNumber(editedIndex) ? 'Zmień godzinę' : 'Dodaj godzinę'}
                      disabled={!!(timeError || errorMsg) || disabled}
                      onClick={handleSubmit(onSubmit)}>
                      {isNumber(editedIndex) ? <BsRepeat /> : <BsXLg />}
@@ -501,11 +511,13 @@ const BookingTimeForm: React.FunctionComponent<IProps> = ({
                         </RecordDetailSpan>
                         <RecordDetailsBtnPanel>
                            <RoundButton
+                              aria-label="Edytuj godzinę"
                               disabled={handlerDisabled(sbt.status)}
                               onClick={(e) => editBookingTime(e, index)}>
                               <BsFillFileTextFill />
                            </RoundButton>
                            <RoundButton
+                              aria-label="Usuń godzinę"
                               disabled={handlerDisabled(sbt.status)}
                               onClick={(e) => deleteBookingTime(e, index)}>
                               <BsTrashFill />

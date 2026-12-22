@@ -45,6 +45,7 @@ const OptionButton = styled.button`
 `;
 
 interface IProps {
+   id?: string;
    placeholder: string;
    disabled: boolean;
    onChange: (value: string) => void;
@@ -55,7 +56,7 @@ interface IProps {
 }
 
 const AutocompleteTextInput = (props: IProps) => {
-   const {onChange, onSelect, value, disabled, invalid, options, placeholder} = props;
+   const {id, onChange, onSelect, value, disabled, invalid, options, placeholder} = props;
    const [openOptions, setOpenOptions] = React.useState<boolean>(false);
    const [hintOptions, setHintOptions] = React.useState<string[]>(options);
 
@@ -88,6 +89,7 @@ const AutocompleteTextInput = (props: IProps) => {
    return (
       <AutocompleteWrapper>
          <TextInputField
+            id={id}
             placeholder={placeholder}
             onChange={onChangeHandler}
             onFocus={() => setOpenOptions(true)}

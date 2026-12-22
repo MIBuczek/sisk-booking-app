@@ -214,13 +214,14 @@ const BookingExtraOptions: React.FunctionComponent<IProps> = ({
             <ExtraOptionHeader>Dodatkowe opcje wynajmu</ExtraOptionHeader>
             <ExtraOptionsForm>
                <SingleOption>
-                  <Label>Oświetlenie</Label>
+                  <Label htmlFor="booking-extra-lights">Oświetlenie</Label>
                   <Controller
                      name="lights"
                      defaultValue={false}
                      control={control}
                      render={({field: {onChange, value}}) => (
                         <Checkbox
+                           id="booking-extra-lights"
                            checked={value}
                            className="checkbox"
                            name="lights"
@@ -231,13 +232,14 @@ const BookingExtraOptions: React.FunctionComponent<IProps> = ({
                   />
                </SingleOption>
                <SingleOption>
-                  <Label>Zaplecze sanitarne</Label>
+                  <Label htmlFor="booking-extra-toilets">Zaplecze sanitarne</Label>
                   <Controller
                      name="toilets"
                      defaultValue={false}
                      control={control}
                      render={({field: {onChange, value}}) => (
                         <Checkbox
+                           id="booking-extra-toilets"
                            checked={value}
                            className="checkbox"
                            name="toilets"
@@ -248,13 +250,14 @@ const BookingExtraOptions: React.FunctionComponent<IProps> = ({
                   />
                </SingleOption>
                <InputWrapper>
-                  <Label>Od której godziny</Label>
+                  <Label htmlFor="booking-extra-fromHour">Od której godziny</Label>
                   <Controller
                      name="fromHour"
                      defaultValue={new Date()}
                      control={control}
                      render={({field: {onChange, onBlur, value}}) => (
                         <HourPickerField
+                           id="booking-extra-fromHour"
                            placeholderText="Wybierz"
                            showTimeSelect
                            showTimeSelectOnly
@@ -273,7 +276,7 @@ const BookingExtraOptions: React.FunctionComponent<IProps> = ({
                   />
                </InputWrapper>
                <InputWrapper>
-                  <Label>Do której godziny</Label>
+                  <Label htmlFor="booking-extra-toHour">Do której godziny</Label>
                   <Controller
                      name="toHour"
                      defaultValue={new Date()}
@@ -281,6 +284,7 @@ const BookingExtraOptions: React.FunctionComponent<IProps> = ({
                      rules={{required: true}}
                      render={({field: {onChange, onBlur, value}}) => (
                         <HourPickerField
+                           id="booking-extra-toHour"
                            placeholderText="Wybierz"
                            showTimeSelect
                            showTimeSelectOnly

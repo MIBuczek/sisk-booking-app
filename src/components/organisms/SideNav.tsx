@@ -137,8 +137,9 @@ const SideNav: React.FunctionComponent<IProps> = ({
       <SideWrapper>
          <InnerNavigationPanel style={{paddingBottom: '0px'}}>
             <SideSelectWrapper>
-               <Label>Miejscowość</Label>
+               <Label htmlFor="nav-city">Miejscowość</Label>
                <SelectInputField
+                  inputId="nav-city"
                   defaultValue={city}
                   options={CITY_OPTIONS}
                   styles={customStyles(false)}
@@ -151,8 +152,9 @@ const SideNav: React.FunctionComponent<IProps> = ({
                />
             </SideSelectWrapper>
             <SideSelectWrapper>
-               <Label>Obiekt</Label>
+               <Label htmlFor="nav-building">Obiekt</Label>
                <SelectInputField
+                  inputId="nav-building"
                   defaultValue={building}
                   value={building}
                   options={selectBuilding()}

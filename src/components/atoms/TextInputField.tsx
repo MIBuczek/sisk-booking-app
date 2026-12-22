@@ -1,3 +1,4 @@
+import * as React from 'react';
 import styled from 'styled-components';
 import omitProps from 'style/styledProps';
 
@@ -8,9 +9,11 @@ interface InputType {
 /**
  * Input type text - HTML Element.
  */
-const TextInputField = styled.input.withConfig({
-   shouldForwardProp: omitProps('invalid')
-})<InputType>`
+const TextInputField = styled.input
+   .attrs((props: React.InputHTMLAttributes<HTMLInputElement> & InputType) => ({
+      'aria-invalid': props.invalid || undefined
+   }))
+   .withConfig({shouldForwardProp: omitProps('invalid')})<InputType>`
    width: 290px;
    height: 35px;
    border-radius: 5px;

@@ -125,6 +125,7 @@ The CI job ends with `npm audit --omit=dev --audit-level=high` and copies the re
 - `FormField` defaults to `SelectWrapper`; pass `wrapper` for the other wrappers (`InputWrapper`, `AutocompleteWrapper`, `ArchiveWrapper`).
 - `SelectController` only applies `customStyles` when `withCustomStyles` is set, because the client picker keeps react-select's default look.
 - Shared validation rules come from `utils/variables/form-rules.ts` (`requiredRules()`, `lengthRules(min, max)`); their messages are what the forms show, so keep them byte-identical when editing.
+- `Label` is a real `<label>`; `FormField` gives its control an id through `field-context.ts`, which the controllers read with `useFieldIds()`. A field built by hand (a raw `Controller`, `MonthPicker`, `AutocompleteTextInput`, `Checkbox`) needs `htmlFor` on the `Label` and the same `id` on the control. Non-control children (a `ButtonGroup`, a `Paragraph`) must not get an `htmlFor`; label the group with `ariaLabelledBy` instead.
 
 ## Store conventions
 

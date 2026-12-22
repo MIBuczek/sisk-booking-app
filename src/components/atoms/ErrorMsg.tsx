@@ -21,6 +21,7 @@ const ErrorTextContent = styled.span`
 `;
 
 interface IProps {
+   id?: string;
    innerText?: string;
 }
 
@@ -30,8 +31,8 @@ interface IProps {
  * @param {IProps} props
  * @returns {React.JSX.Element}
  */
-const ErrorMsg: React.FC<IProps> = ({innerText = ''}): React.JSX.Element => (
-   <ErrorTextContent>
+const ErrorMsg: React.FC<IProps> = ({id, innerText = ''}): React.JSX.Element => (
+   <ErrorTextContent id={id}>
       {innerText} <BsExclamationCircle />
    </ErrorTextContent>
 );

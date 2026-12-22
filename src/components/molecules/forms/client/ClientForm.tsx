@@ -164,7 +164,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
          </ClientSubHeader>
          <ClientInnerContent>
             <ClientSelectWrapper>
-               <Label>Typ klienta</Label>
+               <Label htmlFor="client-type">Typ klienta</Label>
                <Controller
                   name="type"
                   defaultValue={CLIENT_OPTIONS[0]}
@@ -177,6 +177,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
                   }}
                   render={({field: {onChange, onBlur, value}}) => (
                      <SelectInputField
+                        inputId="client-type"
                         options={CLIENT_OPTIONS}
                         styles={customStyles(!!errors.type)}
                         placeholder="Wybierz"
@@ -192,7 +193,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
                />
                {errors.type && <ErrorMsg innerText={errors.type.message} />}
             </ClientSelectWrapper>
-            <Label>
+            <Label htmlFor="client-name">
                {clientType?.value === CLIENT_TYPE.COMPANY ? 'Nazwa firmy' : 'Imię i nazwisko'}
             </Label>
             <Controller
@@ -215,6 +216,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
                }}
                render={({field: {onChange, onBlur, value}}) => (
                   <TextInputField
+                     id="client-name"
                      onBlur={onBlur}
                      value={value}
                      onChange={onChange}
@@ -228,7 +230,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
             {errors.name && <ErrorMsg innerText={errors.name.message} />}
             {clientType?.value === CLIENT_TYPE.COMPANY && (
                <>
-                  <Label>NIP</Label>
+                  <Label htmlFor="client-nip">NIP</Label>
                   <Controller
                      name="nip"
                      defaultValue={''}
@@ -253,6 +255,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
                      }}
                      render={({field: {onChange, onBlur, value}}) => (
                         <TextInputField
+                           id="client-nip"
                            onBlur={onBlur}
                            value={value}
                            onChange={onChange}
@@ -266,7 +269,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
                   {errors.nip && <ErrorMsg innerText={errors.nip.message} />}
                </>
             )}
-            <Label>Telefon</Label>
+            <Label htmlFor="client-phone">Telefon</Label>
             <Controller
                name="phone"
                defaultValue={''}
@@ -291,6 +294,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
                }}
                render={({field: {onChange, onBlur, value}}) => (
                   <TextInputField
+                     id="client-phone"
                      onBlur={onBlur}
                      value={value}
                      onChange={onChange}
@@ -302,7 +306,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
                )}
             />
             {errors.phone && <ErrorMsg innerText={errors.phone.message} />}
-            <Label>E-mail</Label>
+            <Label htmlFor="client-email">E-mail</Label>
             <Controller
                name="email"
                defaultValue={''}
@@ -324,6 +328,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
                }}
                render={({field: {onChange, onBlur, value}}) => (
                   <TextInputField
+                     id="client-email"
                      onBlur={onBlur}
                      value={value}
                      onChange={onChange}
@@ -339,7 +344,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
          <ClientInnerContent>
             {clientType?.value === CLIENT_TYPE.COMPANY && (
                <>
-                  <Label>Osoba kontaktowa</Label>
+                  <Label htmlFor="client-contactPerson">Osoba kontaktowa</Label>
                   <Controller
                      name="contactPerson"
                      defaultValue={''}
@@ -360,6 +365,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
                      }}
                      render={({field: {onChange, onBlur, value}}) => (
                         <TextInputField
+                           id="client-contactPerson"
                            onBlur={onBlur}
                            value={value}
                            onChange={onChange}
@@ -373,7 +379,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
                   {errors.contactPerson && <ErrorMsg innerText={errors.contactPerson.message} />}
                </>
             )}
-            <Label>Ulica</Label>
+            <Label htmlFor="client-street">Ulica</Label>
             <Controller
                name="street"
                defaultValue={''}
@@ -394,6 +400,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
                }}
                render={({field: {onChange, onBlur, value}}) => (
                   <TextInputField
+                     id="client-street"
                      onBlur={onBlur}
                      value={value}
                      onChange={onChange}
@@ -405,7 +412,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
                )}
             />
             {errors.street && <ErrorMsg innerText={errors.street.message} />}
-            <Label>Miasto</Label>
+            <Label htmlFor="client-city">Miasto</Label>
             <Controller
                name="city"
                defaultValue={''}
@@ -426,6 +433,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
                }}
                render={({field: {onChange, onBlur, value}}) => (
                   <TextInputField
+                     id="client-city"
                      onBlur={onBlur}
                      value={value}
                      onChange={onChange}
@@ -437,7 +445,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
                )}
             />
             {errors.city && <ErrorMsg innerText={errors.city.message} />}
-            <Label>Kod pocztowy</Label>
+            <Label htmlFor="client-zipCode">Kod pocztowy</Label>
             <Controller
                name="zipCode"
                defaultValue={''}
@@ -462,6 +470,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
                }}
                render={({field: {onChange, onBlur, value}}) => (
                   <TextInputField
+                     id="client-zipCode"
                      onBlur={onBlur}
                      value={value}
                      onChange={onChange}
@@ -473,7 +482,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
                )}
             />
             {errors.zipCode && <ErrorMsg innerText={errors.zipCode.message} />}
-            <Label>Nick</Label>
+            <Label htmlFor="client-nick">Nick</Label>
             <Controller
                name="nick"
                defaultValue={''}
@@ -494,6 +503,7 @@ const ClientForm: React.FunctionComponent<IProps> = ({
                }}
                render={({field: {onChange, onBlur, value}}) => (
                   <TextInputField
+                     id="client-nick"
                      onBlur={onBlur}
                      value={value}
                      onChange={onChange}

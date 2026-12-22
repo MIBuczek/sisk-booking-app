@@ -593,16 +593,20 @@ const BookingForm: React.FunctionComponent<IProps> = ({
                withCustomStyles
             />
          </FormField>
-         <FormField label="Rezerwowana powierzchnia">
+         <SelectWrapper>
+            <Label as="span" id="booking-size-label">
+               Rezerwowana powierzchnia
+            </Label>
             <ButtonWrapper>
                <ButtonGroup
+                  ariaLabelledBy="booking-size-label"
                   options={sizeOptions}
                   value={selectedSize}
                   optionsHandler={selectedSizeHandler}
                   disabled={displayConfirmation}
                />
             </ButtonWrapper>
-         </FormField>
+         </SelectWrapper>
          <FormField label="Płatność" error={errors.payment}>
             <SelectController
                name="payment"
@@ -682,6 +686,7 @@ const BookingForm: React.FunctionComponent<IProps> = ({
             <FormField
                wrapper={AutocompleteWrapper}
                label="Udzielony rabat"
+               id="booking-discount"
                error={errors.discount}>
                <Controller
                   name="discount"
@@ -717,6 +722,7 @@ const BookingForm: React.FunctionComponent<IProps> = ({
                   }}
                   render={({field: {onChange, value}}) => (
                      <AutocompleteTextInput
+                        id="booking-discount"
                         placeholder="0%"
                         value={value}
                         options={DISCOUNT_OPTIONS}
@@ -744,7 +750,7 @@ const BookingForm: React.FunctionComponent<IProps> = ({
                setExtraOptions={setExtraOptions}
             />
          )}
-         <TextAreaLabel>Dodatkowe informacje</TextAreaLabel>
+         <TextAreaLabel htmlFor="booking-message">Dodatkowe informacje</TextAreaLabel>
          <Controller
             name="message"
             defaultValue={''}
@@ -752,6 +758,7 @@ const BookingForm: React.FunctionComponent<IProps> = ({
             rules={{required: false}}
             render={({field: {onChange, onBlur, value}}) => (
                <MessageTextArea
+                  id="booking-message"
                   placeholder="Wiadomość"
                   onChange={onChange}
                   onBlur={onBlur}
@@ -776,6 +783,7 @@ const BookingForm: React.FunctionComponent<IProps> = ({
                   checked={sendEmailNotification}
                   className="checkbox"
                   name="sendEmail"
+                  ariaLabel="Wyślij e-mail do pracownika z informacją o rezerwacji"
                   changeHandler={() => setSendEmailNotification(!sendEmailNotification)}
                   disabled={displayConfirmation}
                />
@@ -791,6 +799,7 @@ const BookingForm: React.FunctionComponent<IProps> = ({
                   checked={police}
                   className="checkbox"
                   name="police"
+                  ariaLabel="Akceptuję klauzulę informacyjną"
                   changeHandler={() => setPolice(displayConfirmation ? police : !police)}
                   disabled={displayConfirmation}
                />

@@ -178,7 +178,7 @@ const BookingSingleTimeForm: React.FunctionComponent<IProps> = ({
          )}
          <SingleBookingTimeWrapper>
             <SingleOption>
-               <Label>Kiedy</Label>
+               <Label htmlFor="booking-single-time-day">Kiedy</Label>
                <Controller
                   name="day"
                   defaultValue={new Date()}
@@ -191,6 +191,7 @@ const BookingSingleTimeForm: React.FunctionComponent<IProps> = ({
                   }}
                   render={({field: {onChange, onBlur, value}}) => (
                      <DataPickerField
+                        id="booking-single-time-day"
                         showTimeSelect={false}
                         shouldCloseOnSelect
                         placeholderText="Wybierz"
@@ -198,6 +199,7 @@ const BookingSingleTimeForm: React.FunctionComponent<IProps> = ({
                         maxDate={addMonths(generateMaxRangDate(hasRights), 8)}
                         dateFormat="dd-MM-yyyy"
                         invalid={!!errors.day}
+                        aria-invalid={errors.day ? 'true' : undefined}
                         onChange={onChange}
                         onBlur={onBlur}
                         selected={value}
@@ -208,7 +210,7 @@ const BookingSingleTimeForm: React.FunctionComponent<IProps> = ({
                {errors.day && <ErrorMsg innerText={errors.day.message} />}
             </SingleOption>
             <SingleOption>
-               <Label>Od godziny</Label>
+               <Label htmlFor="booking-single-time-startHour">Od godziny</Label>
                <Controller
                   name="startHour"
                   defaultValue={undefined}
@@ -221,6 +223,7 @@ const BookingSingleTimeForm: React.FunctionComponent<IProps> = ({
                   }}
                   render={({field: {onChange, onBlur, value}}) => (
                      <DataPickerField
+                        id="booking-single-time-startHour"
                         placeholderText="Wybierz"
                         showTimeSelect
                         showTimeSelectOnly
@@ -228,6 +231,7 @@ const BookingSingleTimeForm: React.FunctionComponent<IProps> = ({
                         minTime={setHours(setMinutes(new Date(), 0), 9)}
                         maxTime={setHours(setMinutes(new Date(), 30), 22)}
                         invalid={!!errors.startHour}
+                        aria-invalid={errors.startHour ? 'true' : undefined}
                         timeIntervals={15}
                         timeCaption="Godzina"
                         dateFormat="HH:mm"
@@ -242,7 +246,7 @@ const BookingSingleTimeForm: React.FunctionComponent<IProps> = ({
                {errors.startHour && <ErrorMsg innerText={errors.startHour.message} />}
             </SingleOption>
             <SingleOption>
-               <Label>Do godziny</Label>
+               <Label htmlFor="booking-single-time-endHour">Do godziny</Label>
                <Controller
                   name="endHour"
                   defaultValue={undefined}
@@ -255,6 +259,7 @@ const BookingSingleTimeForm: React.FunctionComponent<IProps> = ({
                   }}
                   render={({field: {onChange, onBlur, value}}) => (
                      <DataPickerField
+                        id="booking-single-time-endHour"
                         placeholderText="Wybierz"
                         showTimeSelect
                         showTimeSelectOnly
@@ -262,6 +267,7 @@ const BookingSingleTimeForm: React.FunctionComponent<IProps> = ({
                         minTime={setHours(setMinutes(new Date(), 0), 9)}
                         maxTime={setHours(setMinutes(new Date(), 30), 22)}
                         invalid={!!errors.endHour}
+                        aria-invalid={errors.endHour ? 'true' : undefined}
                         timeIntervals={15}
                         timeCaption="Godzina"
                         dateFormat="HH:mm"

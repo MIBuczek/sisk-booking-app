@@ -1,5 +1,5 @@
 import {IBuilding, IBuildingAction, AppThunk} from 'models';
-import {BUILDING_STATE, db, parseFirebaseBuildingData, SAVING_STAGE} from 'utils';
+import {BUILDING_STATE, db, parseFirebaseBuildingData, reportStoreError, SAVING_STAGE} from 'utils';
 import {collection, getDocs} from 'firebase/firestore';
 
 const BUILDINGS_COLLECTION_KEY: Readonly<'buildings'> = 'buildings';
@@ -67,7 +67,7 @@ const getBuildingsData =
          dispatch(
             fetchingBuildingsError('Problem z serverem. Nie można pobrac danych o budynkach.')
          );
-         throw new Error(JSON.stringify(err));
+         reportStoreError('getBuildingsData', err);
       }
    };
 

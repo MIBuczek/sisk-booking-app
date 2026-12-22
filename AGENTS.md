@@ -109,6 +109,8 @@ The CI job ends with `npm audit --omit=dev --audit-level=high` and copies the re
 
 ## Store conventions
 
+- Failed actions end with `reportStoreError('<actionName>', err)` from `utils/functions/error-functions.ts`, not a rethrow. Every store action already dispatches its error state, so the failure is visible in the UI; nothing awaits `dispatch(...)` anywhere in `src` (no `await dispatch(`, no `.catch(`), which made the old `throw new Error(JSON.stringify(err))` an unhandled rejection carrying `"{}"` — `message`, `stack` and `name` are not enumerable. `toErrorMessage` is the pure half of the helper and is what a test runner should cover first.
+
 - Redux slices live in `src/store/<domain>/`; thunks return `AppThunk<Promise<void>>` (`src/models/store/store-models.ts`).
 - `src/store/dispatch.d.ts` augments `Dispatch` so `useDispatch()` accepts thunks.
 - Action types are declared as type aliases (not interfaces) so they stay assignable to redux's `UnknownAction`.

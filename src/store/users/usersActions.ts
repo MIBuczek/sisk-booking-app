@@ -1,5 +1,5 @@
 import {IUser, IUserAction, AppThunk} from 'models';
-import {db, SAVING_STAGE, USER_STATE} from 'utils';
+import {db, reportStoreError, SAVING_STAGE, USER_STATE} from 'utils';
 import {doc, getDoc} from 'firebase/firestore';
 
 const USER_COLLECTION_KEY: Readonly<'users'> = 'users';
@@ -69,7 +69,7 @@ const getUserData =
          dispatch(fetchingUserDone({...(currentUser.data() as IUser)}));
       } catch (err) {
          dispatch(fetchingUserError('Problem z serverem. Nie można pobrac danych użytkownika.'));
-         throw new Error(JSON.stringify(err));
+         reportStoreError('getUserData', err);
       }
    };
 

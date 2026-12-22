@@ -27,3 +27,4 @@ export * from 'utils/functions/email-services';
 export * from 'utils/functions/load-bookings-functions';
 export * from 'utils/functions/csv-functions';
 export * from 'utils/functions/html-functions';
+export * from 'utils/functions/error-functions';

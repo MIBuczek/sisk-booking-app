@@ -74,7 +74,7 @@ const ModalLoadBookings = () => {
       <LoadBookingWrapper>
          <MessageHeader> Pobierz Rezerwacji</MessageHeader>
          <SelectLoadDataWrapper>
-            <Label>Wybierz zakres daty które chesz pobrac</Label>
+            <Label htmlFor="load-bookings-dateRange">Wybierz zakres daty które chesz pobrac</Label>
             <Controller
                name="dateRange"
                defaultValue={defaultOption}
@@ -87,6 +87,7 @@ const ModalLoadBookings = () => {
                }}
                render={({field: {onChange, onBlur, value}}) => (
                   <SelectInputField
+                     inputId="load-bookings-dateRange"
                      options={dateOptions}
                      styles={customStyles(!!errors.dateRange)}
                      placeholder="Wybierz"

@@ -503,7 +503,7 @@ const Summary = (): React.JSX.Element => {
          )}
          <SummaryInputContent>
             <SelectWrapper>
-               <Label>Wybrany klient</Label>
+               <Label htmlFor="summary-client">Wybrany klient</Label>
                <Controller
                   name="client"
                   defaultValue={{label: '', value: ''}}
@@ -511,6 +511,7 @@ const Summary = (): React.JSX.Element => {
                   rules={{required: true}}
                   render={({field: {onChange, onBlur, value}}) => (
                      <SelectInputField
+                        inputId="summary-client"
                         options={generateClientsOptions()}
                         styles={customStyles(false)}
                         placeholder="Wybierz"
@@ -524,7 +525,7 @@ const Summary = (): React.JSX.Element => {
                {errors.client && <ErrorMsg innerText="Pole nie może być puste" />}
             </SelectWrapper>
             <MonthPickerWrapper>
-               <Label>Wybierz zakres daty</Label>
+               <Label htmlFor="summary-fromMonth">Wybierz zakres daty</Label>
                <Controller
                   name="fromMonth"
                   defaultValue={new Date()}
@@ -532,6 +533,7 @@ const Summary = (): React.JSX.Element => {
                   rules={{required: true}}
                   render={({field: {onChange, onBlur, value}}) => (
                      <MonthPicker
+                        id="summary-fromMonth"
                         placeholderText="Wybierz"
                         dateFormat="MM/yyyy"
                         showMonthYearPicker
@@ -551,6 +553,8 @@ const Summary = (): React.JSX.Element => {
                   rules={{required: true}}
                   render={({field: {onChange, onBlur, value}}) => (
                      <MonthPicker
+                        id="summary-toMonth"
+                        aria-label="Do miesiąca"
                         placeholderText="Wybierz"
                         dateFormat="MM/yyyy"
                         showMonthYearPicker
@@ -565,13 +569,14 @@ const Summary = (): React.JSX.Element => {
                />
             </MonthPickerWrapper>
             <InputWrapper>
-               <Label>Podsumowanie całościowe</Label>
+               <Label htmlFor="summary-fromTheBeginning">Podsumowanie całościowe</Label>
                <Controller
                   name="fromTheBeginning"
                   defaultValue={false}
                   control={control}
                   render={({field: {onChange, value}}) => (
                      <Checkbox
+                        id="summary-fromTheBeginning"
                         checked={value}
                         className="checkbox"
                         name="fromTheBeginning"

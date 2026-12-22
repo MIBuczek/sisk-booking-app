@@ -240,7 +240,7 @@ const Building: React.FunctionComponent<IProps> = ({mainState}) => {
          </InnerContent>
          <InnerContent>
             <BuildingSubHeader>Wyślij wiadomość pracownikowi</BuildingSubHeader>
-            <Label>Imię i nazwisko</Label>
+            <Label htmlFor="building-person">Imię i nazwisko</Label>
             <Controller
                name="person"
                defaultValue={{label: '', value: ''}}
@@ -248,6 +248,7 @@ const Building: React.FunctionComponent<IProps> = ({mainState}) => {
                rules={{required: true}}
                render={({field: {onChange, onBlur, value}}) => (
                   <SelectInputField
+                     inputId="building-person"
                      options={getEmployeesOptions(currentCity)}
                      styles={customStyles(!!errors.person)}
                      placeholder="Wybierz"
@@ -261,7 +262,7 @@ const Building: React.FunctionComponent<IProps> = ({mainState}) => {
                )}
             />
             {errors.person && <ErrorMsg innerText="Pole nie może być puste" />}
-            <Label>E-mail</Label>
+            <Label htmlFor="building-email">E-mail</Label>
             <Controller
                name="email"
                defaultValue={currentCity.email || ''}
@@ -269,6 +270,7 @@ const Building: React.FunctionComponent<IProps> = ({mainState}) => {
                rules={{required: true}}
                render={({field: {onChange, onBlur, value}}) => (
                   <TextInputField
+                     id="building-email"
                      onBlur={onBlur}
                      value={value}
                      onChange={onChange}
@@ -280,7 +282,7 @@ const Building: React.FunctionComponent<IProps> = ({mainState}) => {
                )}
             />
             {errors.email && <ErrorMsg innerText="Pole nie może być puste" />}
-            <Label>Wiadomość</Label>
+            <Label htmlFor="building-message">Wiadomość</Label>
             <Controller
                name="message"
                defaultValue={''}
@@ -288,6 +290,7 @@ const Building: React.FunctionComponent<IProps> = ({mainState}) => {
                rules={{required: true}}
                render={({field: {onChange, onBlur, value}}) => (
                   <EmployeeTextArea
+                     id="building-message"
                      onBlur={onBlur}
                      value={value}
                      onChange={onChange}

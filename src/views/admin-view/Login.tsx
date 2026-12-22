@@ -84,7 +84,7 @@ const Login: React.FC = (): React.JSX.Element => {
             <LoginHeader>
                Panel logowania dla administratora kalendarza rezerwacji obiektów
             </LoginHeader>
-            <Label>Adres e-mail</Label>
+            <Label htmlFor="login-email">Adres e-mail</Label>
             <Controller
                name="email"
                defaultValue={''}
@@ -106,6 +106,7 @@ const Login: React.FC = (): React.JSX.Element => {
                }}
                render={({field: {onChange, onBlur, value}}) => (
                   <LoginTextInputs
+                     id="login-email"
                      onBlur={onBlur}
                      value={value}
                      onChange={onChange}
@@ -116,7 +117,7 @@ const Login: React.FC = (): React.JSX.Element => {
                )}
             />
             {errors.email && <ErrorMsg innerText={errors.email?.message} />}
-            <Label>Hasło</Label>
+            <Label htmlFor="login-password">Hasło</Label>
             <Controller
                name="password"
                defaultValue={''}
@@ -137,6 +138,7 @@ const Login: React.FC = (): React.JSX.Element => {
                }}
                render={({field: {onChange, onBlur, value}}) => (
                   <LoginTextInputs
+                     id="login-password"
                      onBlur={onBlur}
                      value={value}
                      onChange={onChange}

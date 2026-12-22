@@ -44,6 +44,8 @@ const GroupBtn = styled(Button).withConfig({shouldForwardProp: omitProps('active
 `;
 
 export interface TProps<T> {
+   ariaLabel?: string;
+   ariaLabelledBy?: string;
    itemPerPage?: boolean;
    value: T;
    options: T[];
@@ -58,13 +60,19 @@ export interface TProps<T> {
  * @returns {React.JSX.Element}
  */
 const ButtonGroup: React.FunctionComponent<TProps<SIZE_OPTIONS | number>> = ({
+   ariaLabel,
+   ariaLabelledBy,
    itemPerPage = false,
    value,
    options,
    disabled,
    optionsHandler
 }): React.JSX.Element => (
-   <ButtonGroupWrapper className={itemPerPage ? 'itemPerPageContainer' : ''}>
+   <ButtonGroupWrapper
+      className={itemPerPage ? 'itemPerPageContainer' : ''}
+      role="group"
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}>
       {!isEmpty(options)
          ? options.map((option): React.JSX.Element => (
               <GroupBtn

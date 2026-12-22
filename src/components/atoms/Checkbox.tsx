@@ -94,6 +94,8 @@ interface IProps {
    className: string;
    checked: boolean;
    name: string;
+   id?: string;
+   ariaLabel?: string;
    disabled: boolean;
    changeHandler: (value: string | boolean, name: string) => void;
 }
@@ -108,13 +110,23 @@ const Checkbox: React.FC<IProps> = ({
    className,
    checked,
    name,
+   id = name,
+   ariaLabel,
    disabled,
    changeHandler
 }): React.JSX.Element => (
    <CheckboxContainer
       className={className}
       onClick={() => changeHandler(disabled ? checked : !checked, name)}>
-      <HiddenCheckbox checked={checked} disabled={disabled} name={name} type="checkbox" readOnly />
+      <HiddenCheckbox
+         id={id}
+         aria-label={ariaLabel}
+         checked={checked}
+         disabled={disabled}
+         name={name}
+         type="checkbox"
+         readOnly
+      />
       <StyledCheckbox isAccepted={name === 'accepted'} checked={checked} disabled={disabled}>
          <Icon viewBox="0 0 24 24">
             <polyline points="20 6 9 17 4 12" />

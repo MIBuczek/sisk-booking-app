@@ -163,7 +163,7 @@ const BookingTimeStatusForm: React.FunctionComponent<IProp> = ({
 
    return (
       <BookingTimeStatusWrapper className={confirmationClass}>
-         <Label>Status</Label>
+         <Label htmlFor="booking-time-status-bookingStatus">Status</Label>
          <Controller
             name="bookingStatus"
             defaultValue={BOOKING_STATUS_OPTIONS[0]}
@@ -176,6 +176,7 @@ const BookingTimeStatusForm: React.FunctionComponent<IProp> = ({
             }}
             render={({field: {onChange, onBlur, value}}) => (
                <SelectInputField
+                  inputId="booking-time-status-bookingStatus"
                   options={BOOKING_STATUS_OPTIONS}
                   styles={customStyles(false)}
                   placeholder="Wybierz"
@@ -189,7 +190,7 @@ const BookingTimeStatusForm: React.FunctionComponent<IProp> = ({
             )}
          />
          {errors.bookingStatus && <ErrorMsg innerText={errors.bookingStatus.message} />}
-         <Label>Liczba uczestników</Label>
+         <Label htmlFor="booking-time-status-bookingParticipants">Liczba uczestników</Label>
          <Controller
             name="bookingParticipants"
             defaultValue={''}
@@ -206,6 +207,7 @@ const BookingTimeStatusForm: React.FunctionComponent<IProp> = ({
             }}
             render={({field: {onChange, onBlur, value}}) => (
                <ParticipantInput
+                  id="booking-time-status-bookingParticipants"
                   placeholder="Wpisz liczbe"
                   onChange={onChange}
                   onBlur={onBlur}
@@ -215,7 +217,7 @@ const BookingTimeStatusForm: React.FunctionComponent<IProp> = ({
             )}
          />
          {errors.bookingParticipants && <ErrorMsg innerText={errors.bookingParticipants.message} />}
-         <Label>Uwagi</Label>
+         <Label htmlFor="booking-time-status-bookingComments">Uwagi</Label>
          <Controller
             name="bookingComments"
             defaultValue={''}
@@ -223,6 +225,7 @@ const BookingTimeStatusForm: React.FunctionComponent<IProp> = ({
             rules={{required: false}}
             render={({field: {onChange, onBlur, value}}) => (
                <TextAreaField
+                  id="booking-time-status-bookingComments"
                   placeholder="Wiadomość"
                   onChange={onChange}
                   onBlur={onBlur}

@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {Control, Controller, FieldPath, FieldPathValue, FieldValues} from 'react-hook-form';
 import Checkbox from 'components/atoms/Checkbox';
+import {useFieldIds} from 'components/molecules/forms/fields/field-context';
 
 interface IProps<T extends FieldValues> {
    name: FieldPath<T>;
@@ -20,21 +21,26 @@ const CheckboxController = <T extends FieldValues>({
    control,
    defaultValue,
    disabled
-}: IProps<T>): React.JSX.Element => (
-   <Controller
-      name={name}
-      control={control}
-      defaultValue={defaultValue}
-      render={({field: {onChange, value}}) => (
-         <Checkbox
-            checked={value}
-            className="checkbox"
-            name={name}
-            changeHandler={onChange}
-            disabled={!!disabled}
-         />
-      )}
-   />
-);
+}: IProps<T>): React.JSX.Element => {
+   const ids = useFieldIds();
+
+   return (
+      <Controller
+         name={name}
+         control={control}
+         defaultValue={defaultValue}
+         render={({field: {onChange, value}}) => (
+            <Checkbox
+               checked={value}
+               className="checkbox"
+               name={name}
+               id={ids?.id}
+               changeHandler={onChange}
+               disabled={!!disabled}
+            />
+         )}
+      />
+   );
+};
 
 export default CheckboxController;

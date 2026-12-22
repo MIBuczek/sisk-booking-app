@@ -119,6 +119,13 @@ The CI job ends with `npm audit --omit=dev --audit-level=high` and copies the re
 - The boundary clears itself when `resetKey` (the router pathname) changes, so navigating away from a broken page recovers without a reload. Anything that renders a `Routes`/`Outlet` outside `RoutedViews` in `Root.tsx` loses that recovery.
 - Render errors are logged with `console.error`; there is no error reporting service, so the browser console is the only trace. `eslint` warns on `console` and the warning is accepted here.
 
+## Form fields
+
+- Form fields are built from `src/components/molecules/forms/fields/`: `FormField` renders the wrapper, label and error line, and `SelectController` / `TextController` / `CheckboxController` wire react-hook-form's `Controller` to the matching atom. A new field is a `FormField` plus one controller, not a hand-written `Controller` block.
+- `FormField` defaults to `SelectWrapper`; pass `wrapper` for the other wrappers (`InputWrapper`, `AutocompleteWrapper`, `ArchiveWrapper`).
+- `SelectController` only applies `customStyles` when `withCustomStyles` is set, because the client picker keeps react-select's default look.
+- Shared validation rules come from `utils/variables/form-rules.ts` (`requiredRules()`, `lengthRules(min, max)`); their messages are what the forms show, so keep them byte-identical when editing.
+
 ## Store conventions
 
 - Failed actions end with `reportStoreError('<actionName>', err)` from `utils/functions/error-functions.ts`, not a rethrow. Every store action already dispatches its error state, so the failure is visible in the UI; nothing awaits `dispatch(...)` anywhere in `src` (no `await dispatch(`, no `.catch(`), which made the old `throw new Error(JSON.stringify(err))` an unhandled rejection carrying `"{}"` — `message`, `stack` and `name` are not enumerable. `toErrorMessage` is the pure half of the helper and is what a test runner should cover first.

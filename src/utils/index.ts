@@ -12,6 +12,7 @@ export * from 'utils/variables/employee-message-const';
 export * from 'utils/variables/summary-data-const';
 export * from 'utils/variables/email-service-data';
 export * from 'utils/variables/csv-file-headers';
+export * from 'utils/variables/form-rules';
 
 export * from 'utils/functions/api-functions';
 export * from 'utils/functions/calender-functions';

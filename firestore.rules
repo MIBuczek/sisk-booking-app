@@ -9,6 +9,7 @@ rules_version = '2';
 //   clients    admin panel      read for staff, write for admin and office
 //   buildings  every visitor    read at boot (PrepareStore)
 //   users      signed in        read only the caller's own document
+//   settings   every visitor    read the day-range marker, staff write it after the backfill
 //
 // Roles live in users/{uid} as the boolean flags the app checks
 // (utils/functions/credentials-function.ts), so the rules read that document.
@@ -67,6 +68,12 @@ service cloud.firestore {
 
       match /users/{userId} {
          allow get, list: if signedIn() && request.auth.uid == userId;
+      }
+
+      match /settings/{settingId} {
+         // The public calendar reads one marker document by id; only staff write it, during the backfill.
+         allow get: if true;
+         allow write: if isStaff();
       }
    }
 }

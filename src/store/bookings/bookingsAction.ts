@@ -4,28 +4,154 @@ import {
    deleteDoc,
    doc,
    endAt,
+   getDoc,
    getDocs,
+   limit,
    query,
+   setDoc,
    startAt,
    updateDoc,
    where,
    orderBy,
    and
 } from 'firebase/firestore';
+import type {QuerySnapshot} from 'firebase/firestore';
 import {
    BOOKING_STATE,
+   BOOKING_WINDOW_LIMIT,
+   BOOKING_WINDOW_MARGIN_DAYS,
+   expandBookingWindow,
+   FULL_BOOKING_WINDOW,
+   getBookingDayRange,
    MODAL_TYPES,
    parseFirebaseBookingData,
    reportStoreError,
+   reportStoreWarning,
    SAVING_STAGE,
    storeEmailNotification
 } from 'utils';
 import {db} from 'utils/variables/firebase-const';
-import {IBooking, IBookingsAction, AppThunk} from 'models';
+import {IBooking, IBookingWindow, IBookingsAction, AppThunk} from 'models';
 import {openModal} from 'store';
 import {cloneDeep} from 'lodash-es';
 
 const BOOKING_COLLECTION_KEY: Readonly<'bookings'> = 'bookings';
+const SETTINGS_COLLECTION_KEY: Readonly<'settings'> = 'settings';
+const BOOKING_RANGES_DOC_KEY: Readonly<'bookingRanges'> = 'bookingRanges';
+
+/* Session caches: the marker is read once, and a windowed query that fails disables it for the tab. */
+let bookingRangesReady: boolean | undefined;
+let bookingWindowUnavailable = false;
+let backfillInFlight: Promise<void> | undefined;
+
+/**
+ * Whether the collection carries the firstDay/lastDay range the windowed query filters on.
+ * Until an admin has run the backfill it does not, and the public path keeps the full read.
+ *
+ * @returns {Promise<Boolean>}
+ */
+const areBookingRangesReady = async (): Promise<boolean> => {
+   if (bookingRangesReady === undefined) {
+      try {
+         const settings = await getDoc(doc(db, SETTINGS_COLLECTION_KEY, BOOKING_RANGES_DOC_KEY));
+         bookingRangesReady = settings.data()?.ready === true;
+      } catch (err) {
+         reportStoreError('areBookingRangesReady', err);
+         bookingRangesReady = false;
+      }
+   }
+   return bookingRangesReady;
+};
+
+/**
+ * Accepted, unarchived bookings whose day range overlaps the window.
+ *
+ * @param {Object<IBookingWindow>} window
+ * @returns {Promise<Array<IBooking>>}
+ */
+const fetchBookingWindow = async (window: IBookingWindow): Promise<IBooking[]> => {
+   const bookingsQuery = query(
+      collection(db, BOOKING_COLLECTION_KEY),
+      and(
+         where('accepted', '==', true),
+         where('archive', '==', false),
+         where('lastDay', '>=', window.start),
+         where('firstDay', '<', window.end)
+      ),
+      orderBy('lastDay'),
+      orderBy('firstDay'),
+      limit(BOOKING_WINDOW_LIMIT)
+   );
+   const documents = await getDocs(bookingsQuery);
+   if (documents.docs.length === BOOKING_WINDOW_LIMIT) {
+      reportStoreWarning(
+         'getBookingDataForUser',
+         `The window reached the ${BOOKING_WINDOW_LIMIT} document cap and is incomplete.`
+      );
+   }
+   return documents.docs.reduce(parseFirebaseBookingData, []);
+};
+
+/**
+ * Every accepted, unarchived booking: the pre-window query, kept as the fallback path.
+ *
+ * @returns {Promise<Array<IBooking>>}
+ */
+const fetchAllAcceptedBookings = async (): Promise<IBooking[]> => {
+   const bookingsQuery = query(
+      collection(db, BOOKING_COLLECTION_KEY),
+      and(where('accepted', '==', true), where('archive', '==', false))
+   );
+   const documents = await getDocs(bookingsQuery);
+   return documents.docs.reduce(parseFirebaseBookingData, []);
+};
+
+/**
+ * Writes firstDay/lastDay onto every booking that lacks them, then marks the collection as ready.
+ * Runs once per deployment, driven by the admin panel, and is idempotent.
+ */
+const runBookingRangeBackfill = async (): Promise<void> => {
+   try {
+      const documents: QuerySnapshot = await getDocs(collection(db, BOOKING_COLLECTION_KEY));
+      const pending = documents.docs.filter(
+         (document) => !document.data().firstDay || !document.data().lastDay
+      );
+
+      await Promise.all(
+         pending.map((document) => {
+            const days: Date[] = (
+               document.data().bookingTime as {
+                  day: {toDate: () => Date};
+               }[]
+            ).map((item) => item.day.toDate());
+            const range = getBookingDayRange(days);
+            return range ? updateDoc(document.ref, range) : null;
+         })
+      );
+
+      await setDoc(
+         doc(db, SETTINGS_COLLECTION_KEY, BOOKING_RANGES_DOC_KEY),
+         {ready: true, updatedAt: new Date().toISOString(), updatedCount: pending.length},
+         {merge: true}
+      );
+      bookingRangesReady = true;
+   } catch (err) {
+      reportStoreError('backfillBookingRanges', err);
+   } finally {
+      backfillInFlight = undefined;
+   }
+};
+
+/**
+ * Day range of a booking document, so the windowed query can find it without reading bookingTime.
+ *
+ * @param {Object<IBooking>} booking
+ * @returns {Object<IBooking>}
+ */
+const withBookingDayRange = (booking: IBooking): IBooking => {
+   const range = getBookingDayRange(booking.bookingTime.map((item) => item.day));
+   return range ? {...booking, ...range} : booking;
+};
 
 /**
  * Generate redux payload fetching bookings data action.
@@ -88,6 +214,57 @@ export const fetchingBookingsError = (errorMessage: string): IBookingsAction => 
       bookings: [],
       conflictedBookings: [],
       selectedLoadedPeriod: '[N/A]'
+   }
+});
+
+/**
+ * Redux action that marks a window fetch as running without dropping the events already on screen.
+ *
+ * @param {Array<IBooking>} bookings
+ * @param {String} selectedLoadedPeriod
+ * @returns {IBookingsAction}
+ */
+export const fetchingBookingsWindow = (
+   bookings: IBooking[],
+   selectedLoadedPeriod: string
+): IBookingsAction => ({
+   type: BOOKING_STATE.INITIAL_BOOKING,
+   payload: {
+      isFetching: true,
+      savingStage: SAVING_STAGE.INITIAL,
+      errorMessage: '',
+      booking: undefined,
+      bookingTimeIndex: null,
+      bookings,
+      conflictedBookings: [],
+      selectedLoadedPeriod
+   }
+});
+
+/**
+ * Redux action with the bookings of one window and the window they cover.
+ *
+ * @param {Array<IBooking>} bookings
+ * @param {Object<IBookingWindow>} loadedBookingWindow
+ * @param {String} selectedLoadedPeriod
+ * @returns {IBookingsAction}
+ */
+export const fetchingBookingsWindowDone = (
+   bookings: IBooking[],
+   loadedBookingWindow: IBookingWindow,
+   selectedLoadedPeriod: string
+): IBookingsAction => ({
+   type: BOOKING_STATE.GET_BOOKING,
+   payload: {
+      isFetching: false,
+      savingStage: SAVING_STAGE.SUCCESS,
+      errorMessage: '',
+      booking: undefined,
+      bookingTimeIndex: null,
+      bookings,
+      conflictedBookings: [],
+      selectedLoadedPeriod,
+      loadedBookingWindow
    }
 });
 
@@ -234,20 +411,38 @@ export const getBookingsData =
    };
 
 /**
- * Booking store action to get records form firebase in user view.
+ * Booking store action to get the bookings the public calendar shows for one window.
+ *
+ * The window is widened by BOOKING_WINDOW_MARGIN_DAYS so a few weeks of navigation stay cached.
+ * While the collection has no day ranges, or when the range query cannot run (missing composite
+ * index, rules not deployed), the action falls back to the full read and marks the whole
+ * collection as loaded, so the calendar behaves exactly as before.
+ *
+ * @param {Object<IBookingWindow>} requested
  */
 export const getBookingDataForUser =
-   (): AppThunk<Promise<void>> =>
-   async (dispatch): Promise<void> => {
-      dispatch(fetchingBookings());
+   (requested: IBookingWindow): AppThunk<Promise<void>> =>
+   async (dispatch, getStore): Promise<void> => {
+      const {bookings: loadedBookings, selectedLoadedPeriod} = getStore().bookingStore;
+      dispatch(fetchingBookingsWindow(loadedBookings, selectedLoadedPeriod));
+
+      const window = expandBookingWindow(requested, BOOKING_WINDOW_MARGIN_DAYS);
+
       try {
-         const bookingsQuery = query(
-            collection(db, BOOKING_COLLECTION_KEY),
-            and(where('accepted', '==', true), where('archive', '==', false))
-         );
-         const documents = await getDocs(bookingsQuery);
-         const bookings: IBooking[] = documents.docs.reduce(parseFirebaseBookingData, []);
-         dispatch(fetchingBookingsDone(BOOKING_STATE.GET_BOOKING, bookings, '[Od początku]'));
+         if (!bookingWindowUnavailable && (await areBookingRangesReady())) {
+            try {
+               const bookings = await fetchBookingWindow(window);
+               dispatch(fetchingBookingsWindowDone(bookings, window, selectedLoadedPeriod));
+               return;
+            } catch (err) {
+               /* A missing index must not empty the calendar, so the full read takes over for this tab. */
+               bookingWindowUnavailable = true;
+               reportStoreError('getBookingDataForUser', err);
+            }
+         }
+
+         const bookings = await fetchAllAcceptedBookings();
+         dispatch(fetchingBookingsWindowDone(bookings, FULL_BOOKING_WINDOW, selectedLoadedPeriod));
       } catch (err) {
          dispatch(
             fetchingBookingsError('Problem z serverem. Nie można pobrac danych rezerwacyjnych.')
@@ -255,6 +450,21 @@ export const getBookingDataForUser =
          reportStoreError('getBookingDataForUser', err);
       }
    };
+
+/**
+ * One-time migration for documents written before the day range existed: stores firstDay/lastDay
+ * on every booking that lacks them and then marks the collection as ready. Idempotent, and the
+ * admin panel calls it after sign-in; it needs staff write access, which the rules grant.
+ */
+export const backfillBookingRanges = (): AppThunk<Promise<void>> => async (): Promise<void> => {
+   if (bookingRangesReady === true) {
+      return;
+   }
+
+   backfillInFlight = backfillInFlight ?? runBookingRangeBackfill();
+
+   await backfillInFlight;
+};
 
 /**
  * Booking store action to add records to firebase database bookings collection.
@@ -267,7 +477,10 @@ export const addBooking =
    ): AppThunk<Promise<void>> =>
    async (dispatch, getStore): Promise<void> => {
       try {
-         const addedDocument = await addDoc(collection(db, BOOKING_COLLECTION_KEY), bookingData);
+         const addedDocument = await addDoc(
+            collection(db, BOOKING_COLLECTION_KEY),
+            withBookingDayRange(bookingData)
+         );
 
          const {
             bookingStore: {bookings, selectedLoadedPeriod},
@@ -316,7 +529,10 @@ export const updateBooking =
    ): AppThunk<Promise<void>> =>
    async (dispatch, getStore): Promise<void> => {
       try {
-         await updateDoc(doc(db, BOOKING_COLLECTION_KEY, bookingData.id), bookingData);
+         await updateDoc(
+            doc(db, BOOKING_COLLECTION_KEY, bookingData.id),
+            withBookingDayRange(bookingData)
+         );
 
          const {
             bookingStore: {bookings, selectedLoadedPeriod},

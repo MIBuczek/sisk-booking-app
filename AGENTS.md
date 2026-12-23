@@ -144,3 +144,11 @@ The CI job ends with `npm audit --omit=dev --audit-level=high` and copies the re
 - Action types are declared as type aliases (not interfaces) so they stay assignable to redux's `UnknownAction`.
 - `useSelector` selects one slice (`(state: IReduxState) => state.bookingStore`), never the whole state. Returning the root state subscribes the component to every action in the app, which react-redux reports as `Selector unknown returned the root state`; a slice keeps its reference until it changes, so no `shallowEqual` is needed.
 - Theme typing for styled-components lives in `src/styled.d.ts`.
+
+## Booking window
+
+- The public calendar loads a window, not the collection: `getBookingDataForUser` filters on `lastDay >= start` and `firstDay < end` (half-open `YYYY-MM-DD` keys), widened by `BOOKING_WINDOW_MARGIN_DAYS` (31) and capped by `BOOKING_WINDOW_LIMIT` (1000, logged when reached). `Calender` drives it: one fetch on mount for the week around today, then `datesSet` refetches only when the visible range leaves `loadedBookingWindow`.
+- Documents carry `firstDay`/`lastDay`, written by `addBooking`/`updateBooking` through `getBookingDayRange(bookingTime)`. `bookingTime` is an array of maps, so Firestore cannot range-query it; these two scalar keys are what make the window possible, and every new write path has to keep them in sync.
+- `settings/bookingRanges` is the rollout marker. Staff write it after `backfillBookingRanges` - dispatched by `Admin` once the user document has staff rights - has filled the keys on older documents. Until the marker exists, or when the windowed query throws (composite index not deployed, rules older than the code), `getBookingDataForUser` falls back to the full read and marks the whole collection as loaded, so the calendar never shows less than it did before.
+- The composite index lives in `firestore.indexes.json` (`accepted`, `archive`, `lastDay`, `firstDay`) and is wired through `firebase.json`. `npm run isready` deploys hosting only; the index needs `npx firebase-tools deploy --only firestore:indexes`.
+- The admin panel still reads every booking (`getBookingsData`, `getBookingsDataByDate`): approvals, conflict checks and CSV exports need the whole set.

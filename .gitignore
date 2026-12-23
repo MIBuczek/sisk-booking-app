@@ -116,7 +116,6 @@ lerna-debug.log
 # Firebase
 /.firebase
 .firebaserc
-firebase.json
 
 # Github
 /.github/*

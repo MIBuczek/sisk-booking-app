@@ -94,6 +94,10 @@ Views available:
 ├── .prettierrc
 ├── docker-compose.yml
 ├── Dockerfile
+├── docs
+│   └── firestore-rules.md
+├── firebase.json
+├── firestore.rules
 ├── nginx.conf
 ├── eslint.config.mjs
 ├── index.html
@@ -158,6 +162,14 @@ npm run docker:up      # docker compose up, app on http://localhost:3000
 
 `nginx.conf` adds the SPA fallback, gzip and long-lived caching for the fingerprinted
 `assets/` bundles.
+
+### Firestore rules
+
+`firestore.rules` is tracked and `firebase.json` wires it (plus `storage.rules`) into the
+Firebase CLI, so changes to who may read or write the database are reviewed like code instead
+of living only in the console. Read [docs/firestore-rules.md](docs/firestore-rules.md) before
+deploying: the live rules have to be reconciled with the file first, and the deploy command is
+`npx firebase-tools deploy --only firestore:rules`.
 
 <!-- CHECKS -->
 

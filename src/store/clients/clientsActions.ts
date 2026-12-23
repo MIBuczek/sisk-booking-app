@@ -1,12 +1,12 @@
 import {IClient, IClientsActions, AppThunk} from 'models';
 import {
    CLIENTS_STATE,
-   db,
    MODAL_TYPES,
    parseFirebaseClientData,
    reportStoreError,
    SAVING_STAGE
 } from 'utils';
+import {db} from 'utils/variables/firebase-const';
 import {openModal} from 'store';
 import {addDoc, collection, deleteDoc, doc, getDocs, updateDoc} from 'firebase/firestore';
 

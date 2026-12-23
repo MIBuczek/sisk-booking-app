@@ -14,13 +14,13 @@ import {
 } from 'firebase/firestore';
 import {
    BOOKING_STATE,
-   db,
    MODAL_TYPES,
    parseFirebaseBookingData,
    reportStoreError,
    SAVING_STAGE,
    storeEmailNotification
 } from 'utils';
+import {db} from 'utils/variables/firebase-const';
 import {IBooking, IBookingsAction, AppThunk} from 'models';
 import {openModal} from 'store';
 import {cloneDeep} from 'lodash-es';

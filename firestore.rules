@@ -1,0 +1,72 @@
+rules_version = '2';
+
+// Firestore rules for the booking app, derived from the client's own access
+// paths in src/store. Anything not matched below is denied.
+//
+//   bookings   public calendar  list where accepted == true && archive == false
+//              booking form     create a pending request (accepted/archive false)
+//              admin panel      read all, update, delete
+//   clients    admin panel      read for staff, write for admin and office
+//   buildings  every visitor    read at boot (PrepareStore)
+//   users      signed in        read only the caller's own document
+//
+// Roles live in users/{uid} as the boolean flags the app checks
+// (utils/functions/credentials-function.ts), so the rules read that document.
+
+service cloud.firestore {
+   match /databases/{database}/documents {
+      function signedIn() {
+         return request.auth != null;
+      }
+
+      function account() {
+         return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+      }
+
+      function isStaff() {
+         return (
+            signedIn() &&
+            (account().isAdmin == true ||
+               account().isEmployee == true ||
+               account().isOffice == true)
+         );
+      }
+
+      function hasCredentials() {
+         return signedIn() && (account().isAdmin == true || account().isOffice == true);
+      }
+
+      match /bookings/{bookingId} {
+         // A visitor reads the calendar, which only shows accepted, unarchived rows.
+         allow get, list: if resource.data.accepted == true && resource.data.archive == false;
+
+         // Staff read every row, including the pending requests they approve.
+         allow get, list: if isStaff();
+
+         // The one write anonymous visitors get: a pending request. Approving it
+         // needs a staff account, so a created document has to start pending.
+         allow create: if request.resource.data.accepted == false &&
+            request.resource.data.archive == false &&
+            request.resource.data.person is string &&
+            request.resource.data.email is string &&
+            request.resource.data.phone is string &&
+            request.resource.data.building is string &&
+            request.resource.data.bookingTime is list;
+
+         allow create, update, delete: if isStaff();
+      }
+
+      match /clients/{clientId} {
+         allow read: if isStaff();
+         allow create, update, delete: if hasCredentials();
+      }
+
+      match /buildings/{buildingId} {
+         allow read: if true;
+      }
+
+      match /users/{userId} {
+         allow get, list: if signedIn() && request.auth.uid == userId;
+      }
+   }
+}

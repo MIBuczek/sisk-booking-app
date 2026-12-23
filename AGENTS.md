@@ -127,6 +127,12 @@ The CI job ends with `npm audit --omit=dev --audit-level=high` and copies the re
 - Shared validation rules come from `utils/variables/form-rules.ts` (`requiredRules()`, `lengthRules(min, max)`); their messages are what the forms show, so keep them byte-identical when editing.
 - `Label` is a real `<label>`; `FormField` gives its control an id through `field-context.ts`, which the controllers read with `useFieldIds()`. A field built by hand (a raw `Controller`, `MonthPicker`, `AutocompleteTextInput`, `Checkbox`) needs `htmlFor` on the `Label` and the same `id` on the control. Non-control children (a `ButtonGroup`, a `Paragraph`) must not get an `htmlFor`; label the group with `ariaLabelledBy` instead.
 
+## Firestore rules
+
+- `firestore.rules` is tracked, `firebase.json` wires it and `storage.rules`, and `.firebaserc` stays ignored. The deploy path plus the reconcile-with-console step are in `docs/firestore-rules.md`.
+- The rules follow the client's real paths: `buildings` is read at boot by every visitor (`PrepareStore`), `bookings` is public for accepted non-archived rows, anonymous create is limited to `accepted == false && archive == false` with the calendar fields, `clients` are readable by staff and writable by admin/office, and `users/{uid}` is readable only by its owner. Roles are the `users/{uid}` flags, which the rules read with `get()`.
+- `parseFirebaseBookingData` maps `bookingTime` and `selectedOptions`, so a document created without those arrays breaks the list for every reader; that is why the anonymous create rule checks the field types.
+
 ## Store conventions
 
 - Failed actions end with `reportStoreError('<actionName>', err)` from `utils/functions/error-functions.ts`, not a rethrow. Every store action already dispatches its error state, so the failure is visible in the UI; nothing awaits `dispatch(...)` anywhere in `src` (no `await dispatch(`, no `.catch(`), which made the old `throw new Error(JSON.stringify(err))` an unhandled rejection carrying `"{}"` — `message`, `stack` and `name` are not enumerable. `toErrorMessage` is the pure half of the helper and is what a test runner should cover first.

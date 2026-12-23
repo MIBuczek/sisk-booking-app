@@ -88,6 +88,7 @@ Views available:
 │       └── user-view
 ├── .dockerignore
 ├── .env
+├── .env.example
 ├── .gitignore
 ├── .nvmrc
 ├── .prettierignore
@@ -149,6 +150,32 @@ _The following instruction allows you to launch the application locally, but for
    npm start
    ```
 
+### Environment variables
+
+The Firebase web config is read from the environment, so a local, preview or staging build can
+point at a different Firebase project. Copy the example file and fill the six values in from
+Firebase console -> Project settings -> Your apps:
+
+```sh
+cp .env.example .env.local
+```
+
+| Variable                            | Firebase field      |
+| ----------------------------------- | ------------------- |
+| `VITE_FIREBASE_API_KEY`             | `apiKey`            |
+| `VITE_FIREBASE_AUTH_DOMAIN`         | `authDomain`        |
+| `VITE_FIREBASE_PROJECT_ID`          | `projectId`         |
+| `VITE_FIREBASE_STORAGE_BUCKET`      | `storageBucket`     |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | `messagingSenderId` |
+| `VITE_FIREBASE_APP_ID`              | `appId`             |
+
+These are public identifiers rather than secrets (they end up in the browser bundle), but every
+deployment has its own set, so they stay out of git: `.env.local` is ignored and `.env` keeps
+only `VITE_APP_NAME` and `VITE_APP_VERSION`. `vite.config.mts` stops the dev server and the
+build when a value is missing, and `src/utils/variables/firebase-config.ts` throws at boot
+naming what is missing. CI (`.github/workflows/ci.yml`) passes the production project's values
+to the build.
+
 ### Docker
 
 The image is multi-stage: `node:24-alpine` runs `npm ci` and `npm run build`, then `nginx:alpine`
@@ -158,6 +185,13 @@ no dev server.
 ```sh
 npm run docker:build   # docker compose build
 npm run docker:up      # docker compose up, app on http://localhost:3000
+```
+
+The build needs the same six `VITE_FIREBASE_*` values, passed as build args. `docker-compose.yml`
+marks them required, so export them first or point compose at a file that holds them:
+
+```sh
+docker compose --env-file .env.production build
 ```
 
 `nginx.conf` adds the SPA fallback, gzip and long-lived caching for the fingerprinted

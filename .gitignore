@@ -101,6 +101,10 @@ jspm_packages/
 
 NODE_ENV.cmd
 
+# Local Vite overrides (Firebase config), see .env.example
+.env.local
+.env.*.local
+
 # next.js build output
 
 .next

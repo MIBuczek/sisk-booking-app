@@ -1,5 +1,5 @@
 import {getAuth, signInWithEmailAndPassword, signOut} from 'firebase/auth';
-import {firebaseApp} from 'utils';
+import {firebaseApp} from 'utils/variables/firebase-const';
 
 /* Loaded through `import()` from authAction, so only these three entry points of the SDK reach the bundle. */
 const auth = () => getAuth(firebaseApp);

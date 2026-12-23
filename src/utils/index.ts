@@ -1,4 +1,4 @@
-export * from 'utils/variables/firebase-const';
+export * from 'utils/variables/firebase-config';
 export * from 'utils/variables/options-const';
 export * from 'utils/variables/store-const';
 export * from 'utils/variables/initial-states-const';

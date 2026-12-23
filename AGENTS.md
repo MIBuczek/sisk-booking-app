@@ -65,6 +65,7 @@ The CI job ends with `npm audit --omit=dev --audit-level=high` and copies the re
 
 - Node 24 is the supported runtime: `.nvmrc` pins it and `package.json` declares `"engines": {"node": ">=24"}`. Vite 8 itself would accept `^20.19`/`>=22.12`, but the repo standardises on 24 (that is also what CI and the Docker build stage use).
 - `.env` interpolates `$npm_package_name` / `$npm_package_version`, so it is expanded by npm, not by Vite. Build through `npm run build` / `npm start`; a bare `vite build` bakes empty strings into the footer version.
+- The Firebase web config comes from six `VITE_FIREBASE_*` variables, listed once in `utils/variables/firebase-config.ts`. `vite.config.mts` throws before `serve` and `build` when one is missing and `firebase-const.ts` throws at boot, so neither the dev server nor a bundle starts half configured. `firebase-const` is imported directly (`utils/variables/firebase-const`), never through the `utils` barrel: it calls `initializeApp`, and the pure unit tests import that barrel. `.env.example` lists the variables, `.env.local` is ignored, and `.env` keeps only the app name and version.
 
 ## Containers
 
@@ -72,7 +73,8 @@ The CI job ends with `npm audit --omit=dev --audit-level=high` and copies the re
 - `nginx.conf` replaces the default site config: `try_files` fallback to `index.html` (hash routing means only the shell is needed), gzip for css/js/json/svg, `immutable` caching for `/assets/` (Vite fingerprints those names) and `no-cache` for `index.html` so a deploy is picked up.
 - `docker compose` publishes the container's port 80 on host 3000, matching the dev server. It no longer bind-mounts the source over the built assets.
 - Compose also reads `.env` for interpolation, so running `docker compose ...` directly warns about unset `npm_package_*`. Use `npm run docker:build` / `npm run docker:up`, where npm supplies those variables.
-- `firebase.json` and `.firebaserc` are gitignored on purpose, so hosting config stays local. If `npm run isready` deploys, the local `firebase.json` must point `public` at `dist/` (it was `build/` before the Vite migration).
+- The build stage takes the six `VITE_FIREBASE_*` values as build args (`ARG` to `ENV` before `npm run build`), and `docker-compose.yml` requires them with `${VAR:?}`: a build without them stops with a readable message instead of shipping a bundle that throws on boot.
+- `firebase.json` is tracked: it serves `dist/` with an SPA rewrite for `npm run isready` (`firebase deploy --only hosting`) and wires `firestore.rules` / `storage.rules` into the CLI. `.firebaserc` stays local, since it only names the project.
 
 ## Dependency constraints
 

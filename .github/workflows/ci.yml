@@ -18,6 +18,15 @@ jobs:
       name: Lint, typecheck and build
       runs-on: ubuntu-latest
       timeout-minutes: 15
+      # Public web config for the production project: the build refuses to run
+      # without it, and this is the artifact the container and hosting ship.
+      env:
+         VITE_FIREBASE_API_KEY: AIzaSyBkpuumjGC7moYF4Nn9EFAf87WcbnHvWMQ
+         VITE_FIREBASE_AUTH_DOMAIN: sisk-booking-app.firebaseapp.com
+         VITE_FIREBASE_PROJECT_ID: sisk-booking-app
+         VITE_FIREBASE_STORAGE_BUCKET: sisk-booking-app.appspot.com
+         VITE_FIREBASE_MESSAGING_SENDER_ID: '81448700590'
+         VITE_FIREBASE_APP_ID: '1:81448700590:web:55f96a17b053cf64997b3f'
       steps:
          - name: Checkout
            uses: actions/checkout@v7

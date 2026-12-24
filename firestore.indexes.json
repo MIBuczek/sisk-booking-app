@@ -1,0 +1,15 @@
+{
+   "indexes": [
+      {
+         "collectionGroup": "bookings",
+         "queryScope": "COLLECTION",
+         "fields": [
+            {"fieldPath": "accepted", "order": "ASCENDING"},
+            {"fieldPath": "archive", "order": "ASCENDING"},
+            {"fieldPath": "lastDay", "order": "ASCENDING"},
+            {"fieldPath": "firstDay", "order": "ASCENDING"}
+         ]
+      }
+   ],
+   "fieldOverrides": []
+}

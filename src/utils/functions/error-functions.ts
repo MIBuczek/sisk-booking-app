@@ -19,3 +19,14 @@ export const reportStoreError = (context: string, err: unknown): void => {
    // eslint-disable-next-line no-console
    console.error(`[${context}] ${toErrorMessage(err)}`, err);
 };
+
+/**
+ * Reports a store condition the user cannot see, such as a defensive cap being reached.
+ *
+ * @param {String} context Name of the action that raised it
+ * @param {String} message
+ */
+export const reportStoreWarning = (context: string, message: string): void => {
+   // eslint-disable-next-line no-console
+   console.warn(`[${context}] ${message}`);
+};

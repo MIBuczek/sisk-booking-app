@@ -1,7 +1,7 @@
 import * as React from 'react';
 import styled from 'styled-components';
 import FullCalendar from '@fullcalendar/react';
-import type {ButtonInfo, EventClickInfo, EventInput} from '@fullcalendar/react';
+import type {ButtonInfo, DatesSetInfo, EventClickInfo, EventInput} from '@fullcalendar/react';
 import listPlugin from '@fullcalendar/react/list';
 import dayGridPlugin from '@fullcalendar/react/daygrid';
 import timeGridPlugin from '@fullcalendar/react/timegrid';
@@ -14,10 +14,17 @@ import '@fullcalendar/react/themes/classic/palette.css';
 import {useDispatch, useSelector} from 'react-redux';
 import Paragraph from 'components/atoms/Paragraph';
 import {BsFillExclamationCircleFill} from 'react-icons/bs';
-import {IAdminState, IBooking, IMainState, IReduxState} from 'models';
+import {IAdminState, IBooking, IBookingWindow, IMainState, IReduxState} from 'models';
 import ErrorMsgServer from 'components/atoms/ErrorMsgServer';
-import {BOOKING_STATUS, MODAL_TYPES, prepareCalenderItem} from 'utils';
-import {getCurrentBooking, openModal} from 'store';
+import {
+   BOOKING_STATUS,
+   getCurrentBookingWindow,
+   isWindowLoaded,
+   MODAL_TYPES,
+   prepareCalenderItem,
+   SAVING_STAGE
+} from 'utils';
+import {getBookingDataForUser, getCurrentBooking, openModal} from 'store';
 import RenderEventContent from 'components/atoms/CalenderEvent';
 import ModalResolveBooking from 'components/molecules/modals/ModalResolveBooking';
 import Modal from 'components/organisms/Modal';
@@ -149,6 +156,8 @@ const LoadingWrapper = styled.div`
 interface IProps {
    mainState?: IMainState | IAdminState;
    hasRights?: boolean;
+   /** The public calendar loads one window at a time; the admin panel loads every booking. */
+   isPublicCalendar?: boolean;
 }
 
 const VIEW_BUTTONS = ['timeGridWeek', 'dayGridDay', 'listWeek'];
@@ -176,15 +185,22 @@ const getButtonClass = ({name, isSelected}: ButtonInfo): string => {
  */
 const BookingCalender: React.FunctionComponent<IProps> = ({
    mainState,
-   hasRights
+   hasRights,
+   isPublicCalendar
 }): React.JSX.Element => {
    const [loading, setLoading] = React.useState(true);
+   const [visibleWindow, setVisibleWindow] = React.useState<IBookingWindow | null>(null);
 
    const dispatch = useDispatch();
    const {isOpen, type} = useSelector((state: IReduxState) => state.modal);
-   const {bookings, errorMessage, selectedLoadedPeriod} = useSelector(
-      (state: IReduxState) => state.bookingStore
-   );
+   const {
+      bookings,
+      errorMessage,
+      isFetching,
+      loadedBookingWindow,
+      savingStage,
+      selectedLoadedPeriod
+   } = useSelector((state: IReduxState) => state.bookingStore);
 
    /**
     * Calendar events built from the bookings of the picked city and building.
@@ -221,6 +237,39 @@ const BookingCalender: React.FunctionComponent<IProps> = ({
          dispatch(openModal(MODAL_TYPES.BOOKINGS_CALENDER_STATUS));
       }
    };
+
+   /**
+    * Keep the visible range of the calendar, so the public view can load just that window.
+    *
+    * @param {DatesSetInfo} info
+    */
+   const handleDatesSet = (info: DatesSetInfo): void => {
+      setVisibleWindow({start: info.startStr.slice(0, 10), end: info.endStr.slice(0, 10)});
+   };
+
+   /**
+    * Start the first public fetch on mount instead of waiting for the calendar to report its
+    * range, which happens after the loading state. The margin covers the week it opens on.
+    */
+   React.useEffect(() => {
+      if (isPublicCalendar) {
+         dispatch(getBookingDataForUser(getCurrentBookingWindow()));
+      }
+   }, []);
+
+   /**
+    * Load the visible window when the store does not cover it yet. One fetch runs at a time:
+    * while isFetching is set the effect bails out, and the finished fetch updates the window.
+    */
+   React.useEffect(() => {
+      if (!isPublicCalendar || !visibleWindow || isFetching || savingStage === SAVING_STAGE.ERROR) {
+         return;
+      }
+      if (isWindowLoaded(loadedBookingWindow, visibleWindow)) {
+         return;
+      }
+      dispatch(getBookingDataForUser(visibleWindow));
+   }, [visibleWindow, loadedBookingWindow, isFetching, savingStage, isPublicCalendar]);
 
    /**
     * Block initial view go get final events objects.
@@ -281,6 +330,7 @@ const BookingCalender: React.FunctionComponent<IProps> = ({
                   buttonClass={getButtonClass}
                   eventContent={RenderEventContent}
                   eventClick={handleEventClick}
+                  datesSet={handleDatesSet}
                   timeZone="local"
                />
                {!hasRights && (

@@ -24,7 +24,7 @@ import Summary from 'components/organisms/Summary';
 import Modal from 'components/organisms/Modal';
 import ModalOutLogOut from 'components/molecules/modals/ModalOutLogOut';
 import ModalLoadBookings from 'components/molecules/modals/ModalLoadBookings';
-import {getClientsData, getUserData, openModal} from 'store';
+import {backfillBookingRanges, getClientsData, getUserData, openModal} from 'store';
 import {isEmpty} from 'lodash-es';
 
 const AdminWrapper = styled.section`
@@ -115,6 +115,16 @@ const Admin = (): React.JSX.Element => {
          dispatch(getClientsData());
       }
    }, []);
+
+   /**
+    * One-time migration of the booking day ranges. It needs staff write access, so it waits for
+    * the user document instead of running on mount.
+    */
+   React.useEffect(() => {
+      if (hasRightsToSeeContent(user)) {
+         dispatch(backfillBookingRanges());
+      }
+   }, [user]);
 
    /**
     * Effect set city from user assigned work place

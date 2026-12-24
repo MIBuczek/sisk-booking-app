@@ -205,6 +205,22 @@ of living only in the console. Read [docs/firestore-rules.md](docs/firestore-rul
 deploying: the live rules have to be reconciled with the file first, and the deploy command is
 `npx firebase-tools deploy --only firestore:rules`.
 
+### Booking window
+
+The public calendar does not read the whole collection. `getBookingDataForUser` asks for the
+bookings whose `firstDay`/`lastDay` range overlaps the visible window plus a month on each side,
+so a first visit costs what the current month holds instead of everything ever booked. Navigation
+refetches only when the visible range leaves what is already loaded, and the admin panel keeps its
+full reads for approvals, conflicts and CSV exports.
+
+Two one-time steps switch it on. Both are optional: without them the public calendar falls back
+to the old full read, so a half-finished rollout never hides a booking.
+
+1. Deploy the composite index: `npx firebase-tools deploy --only firestore:indexes`.
+2. Sign in as staff once. The admin panel writes `firstDay`/`lastDay` onto the bookings that
+   predate them and then marks `settings/bookingRanges`; until that marker exists the public
+   calendar keeps using the full read.
+
 <!-- CHECKS -->
 
 ### Checks

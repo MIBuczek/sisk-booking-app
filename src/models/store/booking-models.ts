@@ -9,6 +9,14 @@ interface BookingDataLoadOptions {
    };
 }
 
+/**
+ * Half-open day range [start, end) of 'YYYY-MM-DD' keys, as Firestore compares them.
+ */
+interface IBookingWindow {
+   start: string;
+   end: string;
+}
+
 interface ISingleBookingDate {
    day: Date;
    startHour: Date;
@@ -75,6 +83,7 @@ interface IBookingsPayload extends IPayload {
    bookings: IBooking[];
    conflictedBookings: IBooking[];
    selectedLoadedPeriod: string;
+   loadedBookingWindow?: IBookingWindow;
 }
 
 // Redux's UnknownAction requires the implicit index signature that only a type alias gets.
@@ -86,6 +95,7 @@ type IBookingsAction = {
 
 export type {
    BookingDataLoadOptions,
+   IBookingWindow,
    ISingleBookingDate,
    IBooking,
    IBookingToApprove,

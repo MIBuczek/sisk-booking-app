@@ -12,6 +12,7 @@
 | `clients`   | nothing                                                            | read                                           | create, update, delete |
 | `buildings` | read                                                               | read                                           | read                   |
 | `users`     | nothing                                                            | read own document only                         | read own document only |
+| `settings`  | get (by id)                                                        | get                                            | get, write             |
 
 Roles are the boolean flags the app already checks (`utils/functions/credentials-function.ts`), stored in `users/{uid}`; the rules read that document for the caller. Anonymous writes are limited to one shape: a booking with `accepted == false`, `archive == false` and the fields the calendar needs, so a visitor cannot publish an accepted booking or touch an existing one.
 
@@ -31,8 +32,13 @@ Needs an account with Owner or Editor on the Firebase project:
 npx firebase-tools login
 npx firebase-tools use --add          # pick the project once, writes .firebaserc
 npx firebase-tools deploy --only firestore:rules
+npx firebase-tools deploy --only firestore:indexes   # firestore.indexes.json, when it changes
 npx firebase-tools deploy --only storage      # storage.rules, when it changes
 ```
+
+`settings/bookingRanges` is the only document in `settings`. Staff write it once, when the admin
+panel backfills the booking day ranges; every visitor reads it to know whether the windowed
+booking query can be used.
 
 After deploying, check the three paths the app depends on: the public calendar lists accepted bookings, the booking form still saves a pending request, and the admin panel loads every booking and can approve one.
 

@@ -1,5 +1,9 @@
 import {describe, expect, it, vi} from 'vitest';
-import {reportStoreError, toErrorMessage} from 'utils/functions/error-functions';
+import {
+   reportStoreError,
+   reportStoreWarning,
+   toErrorMessage
+} from 'utils/functions/error-functions';
 
 describe('toErrorMessage', () => {
    it('returns the message of an Error', () => {
@@ -33,6 +37,18 @@ describe('reportStoreError', () => {
 
       expect(spy).toHaveBeenCalledTimes(1);
       expect(spy).toHaveBeenCalledWith('[addBooking] permission-denied', error);
+      spy.mockRestore();
+   });
+});
+
+describe('reportStoreWarning', () => {
+   it('logs the action name and the message', () => {
+      const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+      reportStoreWarning('getBookingDataForUser', 'window cap reached');
+
+      expect(spy).toHaveBeenCalledTimes(1);
+      expect(spy).toHaveBeenCalledWith('[getBookingDataForUser] window cap reached');
       spy.mockRestore();
    });
 });

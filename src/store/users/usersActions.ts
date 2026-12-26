@@ -1,6 +1,6 @@
 import {IUser, IUserAction, AppThunk} from 'models';
 import {reportStoreError, SAVING_STAGE, USER_STATE} from 'utils';
-import {doc, getDoc} from 'firebase/firestore';
+import {doc, getDoc} from 'firebase/firestore/lite';
 import {db} from 'utils/variables/firebase-const';
 
 const USER_COLLECTION_KEY: Readonly<'users'> = 'users';

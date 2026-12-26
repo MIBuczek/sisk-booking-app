@@ -14,8 +14,8 @@ import {
    where,
    orderBy,
    and
-} from 'firebase/firestore';
-import type {QuerySnapshot} from 'firebase/firestore';
+} from 'firebase/firestore/lite';
+import type {QuerySnapshot} from 'firebase/firestore/lite';
 import {
    BOOKING_STATE,
    BOOKING_WINDOW_LIMIT,

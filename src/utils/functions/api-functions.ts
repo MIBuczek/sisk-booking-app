@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import {DocumentData} from 'firebase/firestore';
+import {DocumentData} from 'firebase/firestore/lite';
 import {IBuilding, IClient, ISelectedExtraOptions, IBooking, ISingleBookingDate} from 'models';
 
 /**
@@ -72,9 +72,7 @@ const parseFirebaseBookingData = (acc: IBooking[], doc: DocumentData) => {
          discount: doc.data().discount || '',
          archive: doc.data().archive,
          createdBy: doc.data().createdBy || 'michal.hoffman@sisk-siechnice.pl',
-         createdAt:
-            doc.data().createdAt ||
-            new Date(doc._document.createTime.timestamp.toDate()).toISOString(),
+         createdAt: doc.data().createdAt || doc.data().modifiedAt || '',
          modifiedBy: doc.data().modifiedBy || 'Unknown',
          modifiedAt: doc.data().modifiedAt || '',
          id: doc.id

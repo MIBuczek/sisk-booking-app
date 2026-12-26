@@ -1,7 +1,7 @@
 import {IBuilding, IBuildingAction, AppThunk} from 'models';
 import {BUILDING_STATE, parseFirebaseBuildingData, reportStoreError, SAVING_STAGE} from 'utils';
 import {db} from 'utils/variables/firebase-const';
-import {collection, getDocs} from 'firebase/firestore';
+import {collection, getDocs} from 'firebase/firestore/lite';
 
 const BUILDINGS_COLLECTION_KEY: Readonly<'buildings'> = 'buildings';
 

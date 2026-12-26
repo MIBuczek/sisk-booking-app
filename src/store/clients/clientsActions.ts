@@ -8,7 +8,7 @@ import {
 } from 'utils';
 import {db} from 'utils/variables/firebase-const';
 import {openModal} from 'store';
-import {addDoc, collection, deleteDoc, doc, getDocs, updateDoc} from 'firebase/firestore';
+import {addDoc, collection, deleteDoc, doc, getDocs, updateDoc} from 'firebase/firestore/lite';
 
 const CLIENT_COLLECTION_KEY: Readonly<'clients'> = 'clients';
 
